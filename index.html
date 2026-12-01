@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CODE( ) — AI Academy Campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm product site for a real campus — quiet, precise, generous air.
+   IDEA: the campus is software; dot-matrix titles like a display, thin node lines like a system diagram.
+   PICTURE: typed CODE( AI ACADEMY CAMPUS ) over a node diagram; a live 3D mass you click to book.
+   COLOUR+TYPE: warm light grey ground, white cards, black ink, one orange spark; CALM / CONNECT / BOOST as small dots. Doto + Geist + Noto Sans KR.
+   LAYOUT: tabbed site (Home, Intro, Spaces, Book, Location, My campus); cards in a 1240 grid. */
+:root{color-scheme:light dark;
+--bg:light-dark(#efeeea,#131312);--card:light-dark(#f8f8f6,#1b1b1a);--white:light-dark(#ffffff,#222220);
+--ink:light-dark(#111111,#ecebe6);--mute:light-dark(#7c7c77,#9a9994);--soft:light-dark(#a9a8a2,#6f6e69);
+--line:light-dark(#d9d8d2,#2f2f2c);--faint:light-dark(#e6e5e0,#262624);
+--spark:#e2613b;--calm:#7e9cc8;--conn:#a7c23a;--boost:#3557e0;--garden:#8fb58a;
+--sans:"Geist","Noto Sans KR",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--dot:"Doto","Geist Mono",monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px)}
+.m{font-family:var(--mono)}
+.mute{color:var(--mute)}
+.dotf{font-family:var(--dot);font-weight:800;letter-spacing:.02em}
+h1,h2,h3{margin:0;font-weight:500;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,3.8vw,48px)}
+h2 .g,h3 .g{color:var(--soft)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0}
+/* header */
+.top{position:sticky;top:10px;z-index:30;margin:10px max(1vw,8px) 0}
+.bar{background:var(--white);border-radius:14px;height:58px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding:0 10px 0 16px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 13px var(--mono);white-space:nowrap}
+.mark{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+.nav{display:flex;gap:4px;justify-self:center;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:9px;color:var(--ink)}
+.nav a:hover{background:var(--faint)}
+.nav a[aria-current=page]{background:var(--faint)}
+.bar .act{display:flex;gap:6px;align-items:center;justify-self:end}
+.btn.lime{background:#c6f24e;color:#111;font-weight:500}.btn.lime:hover{background:#b6e63a}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font:500 14px var(--sans);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.light{background:var(--white);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn .ic{width:30px;height:30px;border-radius:7px;background:var(--spark);display:grid;place-items:center;margin-left:-8px}
+.btn.big{min-height:52px;padding:0 18px 0 12px;border-radius:12px;font-size:15px;box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 18%,transparent)}
+.btn .ic.k{background:#111}
+:focus-visible{outline:2px solid var(--boost);outline-offset:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;font:12px var(--mono);padding:3px 10px;border-radius:999px;background:var(--white);box-shadow:0 0 0 1px var(--line);white-space:nowrap}
+.zd{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.z-calm{background:var(--calm)}.z-connect{background:var(--conn)}.z-boost{background:var(--boost)}.z-support{background:var(--soft)}.z-garden{background:var(--garden)}
+/* views */
+.view{display:none;padding:28px 0 80px}
+.view.on{display:block;animation:fi .35s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.head{padding:40px 0 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:30px;align-items:end}
+.head .t{font:800 clamp(44px,7vw,88px)/.9 var(--dot)}
+.head p{color:var(--mute);font-size:15px}
+.card{background:var(--card);border-radius:18px;padding:clamp(18px,2.4vw,30px)}
+.card.w{background:var(--white)}
+/* HOME */
+.hero{text-align:center;padding:clamp(40px,7vw,90px) 0 20px}
+.type{font:800 clamp(22px,5.3vw,74px)/1 var(--dot);display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.08em;min-height:1.1em}
+.type .tx{white-space:pre}
+.cur{display:inline-block;width:.5em;height:.92em;background:var(--ink);margin-left:.06em;animation:bl 1s steps(1) infinite;vertical-align:-.06em}
+@keyframes bl{50%{opacity:0}}
+.nodes{position:relative;max-width:1060px;margin:26px auto 0;aspect-ratio:1060/300}
+.nodes svg{position:absolute;inset:0;width:100%;height:100%}
+.nodes .core{position:absolute;left:50%;top:50%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:24px;background:var(--faint);padding:7%;display:grid}
+.nodes .core div{background:var(--white);border-radius:16px;display:grid;place-items:center}
+.lede{max-width:520px;margin:24px auto 26px;color:var(--mute);font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border-radius:20px;margin-top:50px}
+.stats>div{padding:26px 28px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:210px}
+.stats>div:last-child{border-right:0}
+.stats .n{font:800 clamp(40px,4.4vw,56px)/1 var(--dot)}
+.stats .k{font:12px var(--mono);color:var(--mute)}
+.intro2{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:30px;align-items:center;padding:clamp(40px,7vw,90px) 0 50px;min-height:calc(100vh - 160px)}
+.nw{white-space:nowrap}
+.intro2 h2{font-size:clamp(30px,4.3vw,60px)}
+.intro2 p{color:var(--ink);max-width:36ch;margin:40px 0 20px;font-size:16px}
+.asc{position:relative;aspect-ratio:1/1;max-height:72vh}
+.asc canvas{position:absolute;inset:0;width:100%;height:100%}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.feat a{text-decoration:none;background:var(--card);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:60px;transition:background .2s}
+.feat a:hover{background:var(--white)}
+.feat .ar{font:14px var(--mono);color:var(--mute)}
+/* INTRO */
+.split{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.side{position:sticky;top:90px;display:flex;flex-direction:column;gap:2px}
+.side a{text-decoration:none;padding:10px 12px;border-radius:10px;font-size:14px;display:flex;justify-content:space-between;color:var(--mute)}
+.side a span{font:12px var(--mono)}
+.side a:hover{color:var(--ink)}
+.side a[aria-current=true]{background:var(--white);color:var(--ink)}
+.sub{display:none}.sub.on{display:block;animation:fi .3s ease}
+.sub>h2{margin-bottom:16px;font-size:clamp(28px,3.4vw,46px)}
+.sub .nw{white-space:normal}@media(min-width:720px){.sub .nw{white-space:nowrap}}
+.fig{margin:0}.fig img{width:100%;height:auto;display:block;border-radius:10px}.fig figcaption{font:12px var(--mono);color:var(--mute);margin-top:10px}
+.sub>.lead{color:var(--mute);max-width:66ch;margin-bottom:26px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.big{font:800 clamp(34px,3.6vw,48px)/1 var(--dot)}
+.small{font-size:14px;color:var(--mute);margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px var(--mono);color:var(--mute)}
+td.m,th.m{white-space:nowrap}
+.code{font:14px/1.8 var(--mono);background:var(--white);border-radius:14px;padding:20px 22px;overflow-x:auto;white-space:pre}
+.code i{font-style:normal;color:var(--soft)}
+.code b{font-weight:500;color:var(--boost)}
+.lex svg{width:100%;height:120px;display:block;margin:14px 0}
+.lex .o{font:12px var(--mono);color:var(--soft)}
+.bars{display:flex;height:44px;border-radius:10px;overflow:hidden;margin:6px 0 10px}
+.bars div{display:flex;align-items:center;padding-left:12px;font:12px var(--mono);color:#fff}
+.seqbar{display:flex;align-items:flex-end;gap:2px;height:120px;margin:10px 0}
+.seqbar i{flex:1;border-radius:2px}
+.steps{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;font-size:12px}
+.steps div{border-top:1px solid var(--ink);padding-top:6px}
+.steps b{display:block;font:500 12px var(--mono)}
+.steps span{color:var(--mute);font:11px var(--mono)}
+.prob .card h3{margin:22px 0 8px}
+.ft{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ft s{color:var(--soft)}
+/* SPACES */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:0;background:var(--card);cursor:pointer;font-size:13px;display:inline-flex;align-items:center;gap:7px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sp{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.media{position:relative;aspect-ratio:16/10;background:var(--white);margin:8px 8px 0;border-radius:14px;overflow:hidden}
+.media svg,.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media .tabs{position:absolute;left:10px;top:10px;display:flex;gap:4px;z-index:2}
+.media .tabs button{font:12px var(--mono);border:0;border-radius:999px;padding:5px 10px;background:var(--card);cursor:pointer;min-height:30px}
+.media .tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.media .up{position:absolute;right:10px;top:10px;z-index:2;font:12px var(--mono);border:0;border-radius:999px;padding:5px 10px;background:var(--white);box-shadow:0 0 0 1px var(--line);cursor:pointer;min-height:30px}
+.media .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--soft);font:13px var(--mono);background:repeating-linear-gradient(135deg,transparent 0 9px,var(--faint) 9px 10px)}
+.sp .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.sp .row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.sp .kr{color:var(--mute);font-size:14px}
+.facts{display:flex;gap:18px;flex-wrap:wrap;font:13px var(--mono)}
+.facts span{color:var(--mute);display:block;font-size:11px}
+.sp ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.sp li{font-size:13px;background:var(--white);border-radius:8px;padding:4px 9px}
+.sp .cta{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+/* BOOK */
+.bookg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px;align-items:start}
+.viewer{position:relative;background:var(--white);border-radius:20px;height:min(640px,78vh);overflow:hidden;touch-action:none}
+.viewer canvas{display:block;width:100%;height:100%;cursor:grab}
+.viewer .lv{position:absolute;left:14px;top:14px;display:flex;gap:4px;flex-wrap:wrap;z-index:2}
+.viewer .lv button{font:12px var(--mono);min-height:34px;padding:0 12px;border-radius:999px;border:0;background:var(--card);cursor:pointer}
+.viewer .lv button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.viewer .hint{position:absolute;left:14px;bottom:12px;font:12px var(--mono);color:var(--mute);z-index:2;pointer-events:none}
+.viewer .leg{position:absolute;right:14px;bottom:12px;display:flex;gap:12px;font:12px var(--mono);color:var(--mute);z-index:2}
+.viewer .tip{position:absolute;z-index:3;pointer-events:none;background:var(--ink);color:var(--bg);font:12px var(--mono);padding:5px 9px;border-radius:8px;transform:translate(-50%,-130%);display:none;white-space:nowrap}
+.viewer .nogl{position:absolute;inset:0;display:none;place-items:center;color:var(--mute);font:13px var(--mono);text-align:center;padding:20px}
+.panel{background:var(--card);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.panel h3{font-size:24px}
+.rsc{display:flex;gap:6px;flex-wrap:wrap}
+.dates{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.dates button{flex:none;border:0;border-radius:12px;background:var(--white);cursor:pointer;min-height:56px;width:62px;font:12px var(--mono);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.dates button b{font:600 17px var(--sans)}
+.dates button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.slot{min-height:48px;border-radius:10px;border:0;background:var(--white);cursor:pointer;font:13px var(--mono);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.slot small{font-size:10px;color:var(--mute)}
+.slot.taken{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--soft);cursor:default}
+.slot.mine{background:var(--ink);color:var(--bg)}.slot.mine small{color:var(--soft)}
+.slot.sel{box-shadow:inset 0 0 0 2px var(--boost);color:var(--boost)}
+.slot.past{opacity:.35;cursor:not-allowed}
+label.f{display:block;font:12px var(--mono);color:var(--mute);margin-bottom:5px}
+input,select{width:100%;min-height:46px;border:0;border-radius:10px;background:var(--white);color:var(--ink);font:16px var(--sans);padding:0 12px;box-shadow:inset 0 0 0 1px var(--line)}
+.info{font-size:14px;color:var(--mute)}
+.board{margin-top:14px}
+.tb{overflow-x:auto}
+.avail{border-collapse:separate;border-spacing:3px;min-width:640px;font:12px var(--mono)}
+.avail th,.avail td{border:0;padding:0;text-align:center}
+.avail th{color:var(--mute);font-weight:400;padding:4px 0}
+.avail td.n{text-align:left;padding:0 12px 0 0;white-space:nowrap;font-family:var(--sans);font-size:13px}
+.avail td.n button{background:none;border:0;cursor:pointer;padding:6px 0;text-align:left;display:flex;align-items:center;gap:7px}
+.av{height:26px;border-radius:6px;background:var(--white)}
+.av.t{background:var(--line)}.av.me{background:var(--ink)}.av.p{opacity:.35}
+.av.s{font-size:10px;line-height:26px;color:var(--mute)}
+/* ME */
+.meg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:start}
+.zp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.zp button{min-height:64px;border:0;border-radius:12px;background:var(--white);cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 12px;gap:4px;font-size:14px}
+.zp button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.zp small{font:11px var(--mono);color:var(--mute)}
+.occ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.occ div{background:var(--white);border-radius:12px;padding:14px}
+.occ b{font:800 40px/1 var(--dot);display:block;margin:6px 0}
+.who,.log,.mine{list-style:none;margin:0;padding:0}
+.mbk .mine{margin-top:8px}
+.mine li.bk{padding:0;border-bottom:1px solid var(--line)}
+.mine li.bk button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:12px;align-items:center;width:100%;padding:13px 4px;cursor:pointer;border-radius:8px}
+.mine li.bk button:hover{background:var(--white)}
+.mine li.bk button:focus-visible{outline:2px solid var(--boost)}
+.mine .t1{font-size:15px;display:block}.mine .t2{font:12px var(--mono);color:var(--mute);display:block;margin-top:2px}
+.mbox.one{grid-template-columns:minmax(0,1fr);width:min(520px,100%)}
+.bkd{padding:28px 26px 24px}
+.bkd dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px 12px;margin:18px 0 20px;font-size:15px}
+.bkd dt{font:12px var(--mono);color:var(--mute);padding-top:3px}
+.bkd dd{margin:0}
+.share{background:var(--card);border-radius:12px;padding:14px 16px;font:13px/1.7 var(--mono);white-space:pre-wrap;margin:0 0 14px;user-select:all}
+.bkd .acts{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:960px){.mbk,.meg>div{grid-column:auto!important;grid-row:auto!important}}
+.who li,.log li,.mine li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:baseline}
+.who .m,.log .m,.mine .m{font-size:12px;color:var(--mute);white-space:nowrap}
+.log .h{font:12px var(--mono);color:var(--boost)}
+.lnk{background:none;border:0;cursor:pointer;font:12px var(--mono);color:var(--mute);text-decoration:underline;min-height:32px}
+.empty{color:var(--soft);font:13px var(--mono);padding:14px 0}
+.status{display:inline-flex;align-items:center;gap:7px;font:12px var(--mono);color:var(--mute)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--soft)}
+.status i.on{background:#2fb164}
+/* LOCATION */
+.locg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px;align-items:stretch}
+.map{background:var(--white);border-radius:20px;position:relative;min-height:520px;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.tr{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:baseline}
+.tr .m{color:var(--mute);font-size:12px}
+.tr b{font:500 14px var(--mono);white-space:nowrap}
+footer{padding:40px 0 60px;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+.toast{visibility:hidden;position:fixed;left:50%;bottom:22px;transform:translate(-50%,140px);background:var(--ink);color:var(--bg);font:13px var(--mono);padding:12px 16px;border-radius:12px;z-index:50;transition:transform .25s;pointer-events:none;max-width:90vw}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.note{font:12px var(--mono);color:var(--soft)}
+/* full-screen views */
+body.isfull .top,body.isfull footer{display:none}
+.full{display:none;position:fixed;inset:0;z-index:40}
+.full.on{display:block}
+.hide-s{}
+/* splash */
+.splash{background:#0c0d10;color:#e9e8e3}
+.ed{position:absolute;inset:0;display:flex;flex-direction:column;font-family:var(--mono)}
+.ed-top{display:flex;align-items:center;gap:16px;height:44px;padding:0 18px;border-bottom:1px solid #1f2126;font-size:12px;color:#7c7f88}
+.ed-top .fn{flex:1;text-align:center}
+.dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;background:#2a2c33}
+.skip{color:#7c7f88;text-decoration:none;font-size:12px}
+.skip:hover{color:#e9e8e3}
+.ed-body{flex:1;display:grid;grid-template-columns:56px minmax(0,1fr);overflow:auto}
+.gut{padding:clamp(30px,8vh,90px) 14px 0 0;text-align:right;color:#3a3d45;font-size:13px;line-height:2.15;user-select:none}
+.src{padding:clamp(30px,8vh,90px) clamp(12px,4vw,60px) 40px 16px;font-size:13px;line-height:2.15}
+.cmt{color:#5d616b}
+.hc{font:500 clamp(30px,6.2vw,96px)/1.15 var(--mono);letter-spacing:-.03em;margin:clamp(24px,7vh,70px) 0 clamp(28px,7vh,70px);color:#f2f1ec}
+.hc .kw{color:#f2f1ec}
+.hc .pa{color:#6f737c;margin:0 .08em}
+.hc .arg{color:#f2f1ec}
+.cur2{display:inline-block;width:.52em;height:.9em;background:#c6f24e;vertical-align:-.08em;margin-left:.04em;animation:bl 1s steps(1) infinite;box-shadow:0 0 24px rgba(198,242,78,.35)}
+.menu{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;max-width:640px}
+.menu.on{opacity:1;transform:none}
+.opt{display:grid;grid-template-columns:34px 120px minmax(0,1fr) 28px;gap:10px;align-items:center;width:100%;min-height:52px;background:transparent;border:0;border-bottom:1px solid #1d1f24;color:#e9e8e3;font:15px var(--mono);text-align:left;cursor:pointer;padding:0 10px;border-radius:8px}
+.opt:hover,.opt:focus-visible{background:#16181d}.opt:focus-visible{outline:1px solid #c6f24e;outline-offset:0}
+.opt .no{color:#4b4f58;font-size:12px}
+.opt .fx{color:#c6f24e}
+.opt[data-go=search] .fx{color:#8aa6ff}
+.opt[data-go=login] .fx{color:#e9e8e3}
+.opt .ds{color:#8b8f98;font:14px var(--sans)}
+.opt .ky{color:#4b4f58;font-size:12px;text-align:center;border:1px solid #2a2c33;border-radius:5px;line-height:22px}
+.ed-foot{height:28px;display:flex;gap:22px;align-items:center;padding:0 18px;font-size:11px;color:#5d616b;border-top:1px solid #1f2126;background:#0a0b0d}
+/* explore */
+.explore{background:var(--bg)}
+.xf{position:absolute;inset:10px;background:var(--white);border-radius:16px;display:flex;flex-direction:column;padding:0 12px 12px}
+.xtop{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;font-size:13px}
+.xtop a{text-decoration:none}
+.xs{border:0;background:var(--card);border-radius:999px;font:12px var(--mono);min-height:32px;padding:0 12px;cursor:pointer}
+.spm{height:min(680px,74vh);border-radius:20px}
+.spm .xmeta span{width:auto;margin-right:12px;color:var(--mute)}
+.xpanel{position:relative;flex:1;background:light-dark(#e3e3de,#1d1d1c);border-radius:14px;overflow:hidden;touch-action:none}
+.xpanel canvas{display:block;width:100%;height:100%;cursor:grab}
+.xsteps{position:absolute;left:20px;top:22px;color:var(--mute);margin:0;padding:0;list-style:none;font-size:13px;z-index:3;line-height:1.75}
+.xsteps li{color:light-dark(#b4b3ad,#55544f)}.xsteps li.on{color:var(--ink)}
+.xsteps b{font-weight:500;display:inline-block;width:56px}
+.xright{position:absolute;right:16px;top:14px;z-index:3}
+.xbtn{display:inline-flex;align-items:center;gap:10px;border:0;background:transparent;font-size:12px;cursor:pointer;min-height:40px;padding:0 6px;border-radius:10px}
+.xbtn[aria-pressed=true]{background:var(--white)}
+.xlabels{position:absolute;inset:0;z-index:2;pointer-events:none}
+.xl{position:absolute;left:0;top:0;border:0;background:var(--white);color:var(--ink);font:12px var(--sans);padding:6px 12px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.08);cursor:pointer;white-space:nowrap;transition:opacity .2s}
+.xl.on{background:var(--ink);color:var(--bg)}
+.xlv{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:4px;z-index:3;background:var(--white);padding:4px;border-radius:999px}
+.xlv button{border:0;background:transparent;border-radius:999px;min-height:34px;padding:0 13px;font:12px var(--mono);cursor:pointer}
+.xlv button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.xmeta{position:absolute;left:20px;bottom:18px;z-index:3;font-size:11px;line-height:1.9}
+.xmeta span{display:inline-block;width:72px;color:var(--mute)}
+.xnext{position:absolute;right:16px;bottom:16px;z-index:3;background:#262624;color:#f4f3ee;text-decoration:none;font-size:clamp(18px,1.8vw,24px);padding:10px 22px;border-radius:999px}
+.xnext:hover{background:#000}
+.xcard{position:absolute;right:16px;top:64px;z-index:4;width:min(320px,calc(100% - 32px));background:var(--white);border-radius:14px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.xcard ul{list-style:none;margin:10px 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:5px}
+.xcard li{font-size:12px;background:var(--card);border-radius:7px;padding:3px 8px}
+.xx{position:absolute;right:8px;top:6px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--mute);min-width:36px;min-height:36px}
+.explore .nogl{position:absolute;inset:0;display:none;place-items:center;color:var(--mute);font:13px var(--mono)}
+/* palette */
+.pal{position:fixed;inset:0;z-index:60;background:rgba(10,10,12,.5);display:grid;place-items:start center;padding-top:12vh}
+.pal[hidden]{display:none}
+.pal-box{width:min(620px,calc(100vw - 24px));background:#121317;color:#e9e8e3;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.pal-in{display:flex;align-items:center;gap:8px;padding:0 18px;border-bottom:1px solid #22242a;color:#6f737c}
+.pal-in input{background:transparent;box-shadow:none;color:#f2f1ec;font:17px var(--sans);min-height:58px;padding:0}
+.pal-in input:focus-visible{outline:none}
+#palR{list-style:none;margin:0;padding:6px;max-height:52vh;overflow:auto}
+#palR li{display:flex;justify-content:space-between;gap:12px;padding:11px 12px;border-radius:9px;cursor:pointer;font-size:14px}
+#palR li[aria-selected=true]{background:#1d1f25}
+#palR li span{color:#7c7f88;font:12px var(--mono);white-space:nowrap}
+.pal-f{font-size:11px;color:#5d616b;padding:10px 18px;border-top:1px solid #22242a}
+@media(max-width:720px){.hide-s{display:none}.ed-body{grid-template-columns:30px minmax(0,1fr)}.gut{padding-right:6px;font-size:11px}.opt{grid-template-columns:26px 90px minmax(0,1fr);font-size:14px}.opt .ky{display:none}.xmeta{display:none}.xlv{bottom:14px}.xsteps{font-size:12px}.xright{top:70px}.xf{inset:6px}.xnext{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.cur2{animation:none}.menu{transition:none}}
+.sa button.card{border:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:10px;font:inherit;color:inherit;transition:background .2s}
+.sa button.card:hover{background:var(--white)}
+.sa h3{margin-top:18px}
+.sa .more{font-size:12px;color:var(--mute);margin-top:auto;padding-top:10px}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(17,17,17,.45);display:grid;place-items:center;padding:16px}
+.mbox{position:relative;width:min(1180px,100%);max-height:calc(100vh - 32px);background:var(--white);border-radius:20px;overflow:auto;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+.mimg{background:var(--card);display:grid;place-items:center;min-height:300px}
+.mimg img{width:100%;height:100%;object-fit:contain;display:block}
+.mtx{padding:28px 26px;display:flex;flex-direction:column}
+.mtx ul{margin:0;padding-left:18px;font-size:15px;line-height:1.7}
+.mtx li{margin-bottom:6px}
+.mtx p{font-size:15px;color:var(--mute);margin-bottom:12px}
+.mnav{display:flex;gap:6px;margin-top:auto;padding-top:20px}
+.mx{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:var(--white);font-size:22px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+@media(max-width:860px){.mbox{grid-template-columns:minmax(0,1fr)}.mimg{min-height:0}}
+.login .hc.lg{display:flex;align-items:baseline;flex-wrap:wrap;cursor:text}
+.login .hc.lg input{background:transparent;border:0;box-shadow:none;color:#c6f24e;font:inherit;letter-spacing:.04em;width:10.6ch;min-height:0;padding:0;border-radius:0;caret-color:#c6f24e}
+.login .hc.lg input::placeholder{color:#2f3238}
+.login .hc.lg input:focus-visible{outline:none}
+.lgmsg{min-height:28px;margin:-20px 0 26px;font-size:14px}
+.lgmsg .err{color:#ff7b6b}.lgmsg .ok{color:#c6f24e}
+.lgbtn{max-width:420px;grid-template-columns:34px 120px minmax(0,1fr)}
+.login.shake .hc.lg{animation:sh .32s}
+@keyframes sh{25%{transform:translateX(-8px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+@media(max-width:720px){.login .hc.lg{font-size:clamp(26px,9vw,40px)}.login .hc.lg input{width:100%;order:3;margin:6px 0}}
+@media (prefers-reduced-motion:reduce){.login.shake .hc.lg{animation:none}}
+@media (prefers-reduced-motion:reduce){.view.on,.sub.on{animation:none}.cur{animation:none}.toast{transition:none}}
+@media(max-width:960px){.split,.bookg,.meg,.locg,.intro2,.head{grid-template-columns:minmax(0,1fr)}.side{position:static;flex-direction:row;overflow-x:auto}.side a{flex:none}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.viewer{height:460px}}
+@media(max-width:720px){.bar{grid-template-columns:auto minmax(0,1fr)}.nav{position:fixed;left:8px;right:8px;bottom:10px;margin:0;background:var(--white);border-radius:14px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.12);justify-content:space-between}.nav a{padding:8px 10px;font-size:13px}body{padding-bottom:70px}.stats,.feat,.g2,.g3,.sgrid,.occ{grid-template-columns:minmax(0,1fr)}.stats>div{border-right:0;border-bottom:1px solid var(--line);min-height:150px}.g4{grid-template-columns:minmax(0,1fr)}.tr{grid-template-columns:90px minmax(0,1fr) auto}.nodes{aspect-ratio:1060/420}.map{min-height:420px}.viewer .hint{display:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="bar">
+  <a class="brand" href="#start" aria-label="로그인 페이지로 이동">
+    <span class="mark"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><g fill="#fff"><circle cx="4" cy="3" r="1.4"/><circle cx="2.5" cy="7" r="1.4"/><circle cx="2.5" cy="11" r="1.4"/><circle cx="4" cy="15" r="1.4"/><circle cx="14" cy="3" r="1.4"/><circle cx="15.5" cy="7" r="1.4"/><circle cx="15.5" cy="11" r="1.4"/><circle cx="14" cy="15" r="1.4"/><circle cx="9" cy="9" r="1.6" fill="#e2613b"/></g></svg></span>
+    <span class="hide-s">AI ACADEMY<br>CAMPUS</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="주요 메뉴">
+    <a href="#home">Home</a><a href="#intro">About</a><a href="#spaces">Spaces</a><a href="#book">Book</a><a href="#location">Location</a>
+  </nav>
+  <div class="act"><a class="btn lime" href="#me">My campus</a></div>
+</div></div>
+
+<!-- START: editor splash -->
+<section class="full splash" id="v-start" aria-label="시작 화면">
+  <div class="ed">
+    <div class="ed-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fn">campus.code — AI ACADEMY CAMPUS</span><a class="skip" href="#home">skip ›</a></div>
+    <div class="ed-body">
+      <div class="gut" aria-hidden="true">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12</div>
+      <div class="src">
+        <div class="cmt">// AI ACADEMY CAMPUS — learn, build, show</div>
+        <div class="cmt">// Juyoung Lee</div>
+        <div class="hc" aria-label="CODE( AI ACADEMY CAMPUS )"><span class="kw">CODE</span><span class="pa">(</span><span class="arg" id="arg"></span><span class="cur2" aria-hidden="true"></span><span class="pa">)</span></div>
+        <div class="menu" id="menu">
+          <div class="cmt">// select an entry point</div>
+          <button class="opt" data-go="search"><span class="no">01</span><span class="fx">search()</span><span class="ds">캠퍼스 소개 · 공간 정보 보기</span><span class="ky">↵</span></button>
+          <button class="opt" data-go="explore"><span class="no">02</span><span class="fx">explore()</span><span class="ds">3D 모형으로 캠퍼스 둘러보기</span><span class="ky">E</span></button>
+          <button class="opt" data-go="login"><span class="no">03</span><span class="fx">log_in()</span><span class="ds">체크인 · 공간 예약</span><span class="ky">L</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="ed-foot"><span>● main</span><span id="edPos">Ln 3, Col 6</span><span class="hide-s">UTF-8 · campus</span></div>
+  </div>
+</section>
+
+<!-- LOGIN -->
+<section class="full splash login" id="v-login" aria-label="로그인">
+  <div class="ed">
+    <div class="ed-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="fn">login.code — WEB CAMPUS</span><a class="skip" href="#home">← back</a></div>
+    <div class="ed-body">
+      <div class="gut" aria-hidden="true">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10</div>
+      <form class="src" id="lgForm" autocomplete="off">
+        <div class="cmt">// AI ACADEMY CAMPUS — web campus</div>
+        <div class="cmt">// 사원번호를 입력하고 Enter</div>
+        <label class="hc lg" for="lgId"><span class="kw">log_in</span><span class="pa">(</span><input id="lgId" inputmode="numeric" maxlength="10" placeholder="__________" aria-label="사원번호" spellcheck="false"><span class="pa">)</span></label>
+        <div class="lgmsg" id="lgMsg" aria-live="polite"><span class="cmt">// 사원번호 10자리</span></div>
+        <button class="opt lgbtn" type="submit"><span class="no">↵</span><span class="fx">enter</span><span class="ds">My campus로 이동</span></button>
+      </form>
+    </div>
+    <div class="ed-foot"><span>● main</span><span>WEB CAMPUS · log in / log out</span></div>
+  </div>
+</section>
+
+<!-- booking detail -->
+<div class="modal" id="bkModal" hidden>
+  <div class="mbox one" role="dialog" aria-modal="true" aria-labelledby="bkT">
+    <button class="mx" id="bkX" aria-label="닫기">×</button>
+    <div class="bkd">
+      <span class="pill" id="bkZ"></span>
+      <h2 id="bkT" style="font-size:28px;margin-top:12px"></h2><p class="info" id="bkK"></p>
+      <dl id="bkDl"></dl>
+      <span class="note">SHARE WITH TEAM</span>
+      <pre class="share" id="bkShare" style="margin-top:8px"></pre>
+      <div class="acts">
+        <button class="btn" id="bkCopy">공유 문구 복사</button>
+        <button class="btn light" id="bk3d">3D에서 위치 보기</button>
+        <button class="btn light" id="bkCancel">예약 취소</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH palette -->
+<div class="pal" id="pal" hidden>
+  <div class="pal-box" role="dialog" aria-label="검색">
+    <div class="pal-in"><span class="m">search(</span><input id="palQ" placeholder="LAB, 멘토링, 3D 프린터, 위치…" autocomplete="off" aria-label="검색어"><span class="m">)</span></div>
+    <ul id="palR"></ul>
+    <div class="pal-f m">↑↓ 이동 · ↵ 열기 · esc 닫기</div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="intro2">
+    <div>
+      <h2><span class="nw">Introducing CODE( )</span><br><span class="g nw">코드를 배우는 캠퍼스는</span><br><span class="nw">코드처럼 짜인다</span></h2>
+      <p>교육생은 매일 코드를 쓰고, 실행하고, 테스트하고, 고친다. 그 하루의 리듬을 loop · merge · indent · call 네 개의 문법으로 공간에 옮겼다.</p>
+      <a class="btn light" href="#intro-concept"><span class="ic k"><svg width="14" height="14" viewBox="0 0 14 14"><g fill="#fff"><circle cx="3" cy="3" r="1"/><circle cx="7" cy="3" r="1"/><circle cx="11" cy="3" r="1"/><circle cx="3" cy="7" r="1"/><circle cx="7" cy="7" r="1.3"/><circle cx="11" cy="7" r="1"/><circle cx="3" cy="11" r="1"/><circle cx="7" cy="11" r="1"/><circle cx="11" cy="11" r="1"/></g></svg></span>Read more</a>
+    </div>
+    <div class="asc"><canvas id="asc" aria-label="대지 형태와 중정을 문자로 그린 움직이는 평면"></canvas></div>
+  </div>
+
+  <div class="feat">
+    <a href="#spaces"><span class="ar">01 / Spaces</span><div><h3>14개의 공간<br><span class="g">집중하고, 만나고, 만들고, 보여주는 곳</span></h3></div></a>
+    <a href="#book"><span class="ar">02 / Book</span><div><h3>모형에서 바로 예약<br><span class="g">3D 매스를 눌러 공간과 시간을 고르세요</span></h3></div></a>
+    <a href="#location"><span class="ar">03 / Location</span><div><h3>양재 AI 특구<br><span class="g">서울AI허브 희경빌딩에서 280m</span></h3></div></a>
+  </div>
+  <div class="stats" style="margin-top:14px">
+    <div><span class="k">KDT AI CAMPUS · 5 YEARS</span><div><div class="n">10,000</div><p class="mute" style="font-size:14px">양성 목표 현업 수준 AI 엔지니어</p></div></div>
+    <div><span class="k">ONE LEARNER · ONE DAY</span><div><div class="n">9×</div><p class="mute" style="font-size:14px">하루 공간 이동 — calm, boost, calm의 반복</p></div></div>
+    <div><p>캠퍼스에 들어오면 <span class="m">log_in()</span>. 공간 예약, 팀 진행 상황, 사용 현황이 웹캠퍼스와 실시간으로 이어집니다.</p><a class="btn light" href="#me" style="align-self:flex-start"><span class="ic k"><svg width="14" height="14" viewBox="0 0 14 14"><g fill="#fff"><circle cx="3" cy="3" r="1"/><circle cx="7" cy="3" r="1"/><circle cx="11" cy="3" r="1"/><circle cx="3" cy="7" r="1"/><circle cx="7" cy="7" r="1.3"/><circle cx="11" cy="7" r="1"/><circle cx="3" cy="11" r="1"/><circle cx="7" cy="11" r="1"/><circle cx="11" cy="11" r="1"/></g></svg></span>My campus</a></div>
+  </div>
+
+</section>
+
+<!-- INTRO -->
+<section class="view" id="v-intro">
+  <div class="head"><div class="t">ABOUT.</div></div>
+  <div class="split">
+    <nav class="side" id="side" aria-label="소개 세부 메뉴">
+      <a href="#intro-goal" data-s="goal">Project goal <span>01</span></a>
+      <a href="#intro-background" data-s="background">Background <span>02</span></a>
+      <a href="#intro-problem" data-s="problem">Problem <span>03</span></a>
+      <a href="#intro-concept" data-s="concept">Concept <span>04</span></a>
+      <a href="#intro-users" data-s="users">Users &amp; day <span>05</span></a>
+      <a href="#intro-program" data-s="program">Program <span>06</span></a>
+    </nav>
+    <div>
+      <!-- goal -->
+      <div class="sub" id="s-goal">
+        <h2><span class="nw">A place to</span><br><span class="nw">learn, build, and show</span></h2>
+        <p class="lead">여러 기업이 AI 교육과정을 운영할 수 있도록 교육·제작·테스트 공간을 갖춰 기업에 임대하는 공공 교육시설. 오피스나 연수원 한 층을 빌린 강의실이 아니라, 수개월 동안 전일제로 팀 프로젝트를 이어 가는 교육생의 하루에 맞춰 공간을 짠다.</p>
+        <div class="card w" style="margin-bottom:14px"><svg viewBox="0 0 900 230" width="100%" role="img" aria-label="운영 구조: 서울시 소유, 공공기관 운영, 기업 임차, 교육생 사용, 웹캠퍼스와 물리 캠퍼스 실시간 동기화" id="govSvg"></svg></div>
+        <div class="g3">
+          <div class="card"><span class="note">OPERATE</span><h3 style="margin-top:30px">서울시 소유, 공공기관 운영</h3><p class="small">교직원공제회 부지 개발의 공공기여 공간으로 확보.</p></div>
+          <div class="card"><span class="note">LEASE</span><h3 style="margin-top:30px">기업이 과정 단위로 임차</h3><p class="small">삼성전자, SK하이닉스, SK AX, 현대자동차 등.</p></div>
+          <div class="card"><span class="note">USE</span><h3 style="margin-top:30px">교육생 · 멘토 · 산업전문가</h3><p class="small">취업준비생, 대학생, 예비 개발자와 현업 전문가.</p></div>
+        </div>
+      </div>
+      <!-- background -->
+      <div class="sub" id="s-background">
+        <h2><span class="nw">AI는 직무의 단위를 바꾸고</span><br><span class="g nw">교육은 공간을 필요로 한다</span></h2>
+        <p class="lead">AI·SW 기술은 전자제품, 자동차, 로봇, 반도체의 개발 과정까지 들어왔다. 정부의 AI+역량 Up 프로젝트는 온라인 강의를 넘어 공동훈련센터와 피지컬 AI 실습실로 확대되고 있다.</p>
+        <div class="g4" style="margin-bottom:14px">
+          <div class="card"><div class="big">100만</div><p class="small">5년간 AI 직업능력개발 지원 대상</p></div>
+          <div class="card"><div class="big">10,000</div><p class="small">KDT AI 캠퍼스 현업 엔지니어 양성</p></div>
+          <div class="card"><div class="big">20</div><p class="small">대기업 인프라 공유 공동훈련센터</p></div>
+          <div class="card"><div class="big">4</div><p class="small">지역 산업 연계 피지컬 AI 실습실</p></div>
+        </div>
+        <div class="g2" style="margin-bottom:14px">
+          <div class="card"><span class="note">AI 도입 기업에서 나타난 변화 · OECD 2025 KOREA</span>
+            <div id="oecd" style="margin-top:18px"></div></div>
+          <div class="card"><span class="note">TYPOLOGY</span>
+            <table style="margin-top:10px"><thead><tr><th></th><th>기업연수원</th><th>AI Academy</th></tr></thead><tbody>
+              <tr><td class="m mute">이용자</td><td>기존 임직원</td><td>취준생·대학생·예비 개발자</td></tr>
+              <tr><td class="m mute">사용</td><td>단기·간헐적</td><td>수개월 전일제</td></tr>
+              <tr><td class="m mute">방식</td><td>강의·세미나</td><td>실습·팀 프로젝트·멘토링</td></tr>
+              <tr><td class="m mute">결과</td><td>교육 이수</td><td>서비스·프로토타입·포트폴리오</td></tr>
+            </tbody></table></div>
+        </div>
+        <div class="card"><span class="note">CASE STUDY</span>
+          <div style="overflow-x:auto"><table style="margin-top:10px;min-width:560px"><thead><tr><th>프로그램</th><th>운영</th><th>분야</th><th>기간</th><th>공간</th></tr></thead><tbody>
+            <tr><td>SSAFY</td><td>삼성</td><td>AI·SW, 임베디드, 로봇</td><td>1년 전일제</td><td>전용 캠퍼스 5곳</td></tr>
+            <tr><td>Softeer Bootcamp</td><td>현대자동차그룹</td><td>AI, 웹, 데이터</td><td>8주 집중</td><td class="mute">전용 공간 없음 · 대학 시설</td></tr>
+            <tr><td>SKALA</td><td>SK AX</td><td>AI 서비스, 클라우드</td><td>5개월</td><td>오프라인 팀 프로젝트</td></tr>
+            <tr><td>청년 Hy-Po</td><td>SK하이닉스</td><td>AI 반도체, 공정</td><td>기수별</td><td>VR 공정 실습</td></tr>
+          </tbody></table></div></div>
+      </div>
+      <!-- problem -->
+      <div class="sub prob" id="s-problem">
+        <h2><span class="nw">네 가지 문제를</span><br><span class="g nw">네 가지 공간 전략으로</span></h2>
+        <p class="lead">강의실 중심 공간은 제작·테스트·협업을 담지 못하고, 단계가 바뀔 때마다 이동과 재세팅 비용이 생긴다.</p>
+        <div class="g2" style="margin-bottom:14px">
+          <div class="card"><span class="pill">P1</span><h3>교육 프로그램 ≠ 공간</h3><p class="small">강의실 중심 공간이 실제 교육 활동을 담지 못해 전용성과 지속성이 부족하다.</p></div>
+          <div class="card"><span class="pill">P2</span><h3>단계 간 단절</h3><p class="small">학습·협업·제작·시연 공간이 흩어져 단계마다 이동과 재세팅 비용이 생긴다.</p></div>
+          <div class="card"><span class="pill">P3</span><h3>몰입 vs 협업</h3><p class="small">개인 집중과 팀 토론이 같은 공간에서 부딪혀 서로의 효율을 떨어뜨린다.</p></div>
+          <div class="card"><span class="pill">P4</span><h3>온·오프라인 분리</h3><p class="small">공간 사용 현황과 프로젝트 진행이 웹과 연결되지 않아 흐름이 끊긴다.</p></div>
+        </div>
+        <div class="card w">
+          <div class="ft"><s>강의실 중심</s><span class="m mute">→</span><span>프로젝트 중심</span></div>
+          <div class="ft"><s>고정된 실</s><span class="m mute">→</span><span>합치고 나누는 존(ZONE)</span></div>
+          <div class="ft"><s>흩어진 단계</s><span class="m mute">→</span><span>하나의 연속 루프</span></div>
+          <div class="ft" style="border:0"><s>오프라인 단독</s><span class="m mute">→</span><span>웹 연동 하이브리드 · <a href="#book">Book</a></span></div>
+        </div>
+      </div>
+      <!-- concept -->
+      <div class="sub" id="s-concept">
+        <h2><span class="nw">하루의 시퀀스 → 바코드</span><br><span class="g nw">→ 코드 문법</span></h2>
+        <p class="lead">교육생이 매일 쓰는 언어가 곧 이 공간의 정체성이다. 이전 스터디의 LOOP · LAYERING · INCLINATION · SATELLITE를 하나의 언어로 치환했다.</p>
+        <div class="code" style="margin-bottom:14px"><b>while</b> (day) {            <i>// loop   매일 반복되는 동선</i>
+    calm();
+    <b>merge</b>(calm, boost);   <i>// merge  두 성격이 겹치는 CONNECT</i>
+    boost();
+        test();           <i>// indent 들여쓰기의 깊이 = 공간의 깊이</i>
+    <b>call</b>(pod);            <i>// call   잠깐 빠져나갔다 돌아오는 위성</i>
+    calm();
+}</div>
+        <div class="g2 lex" id="lex"></div>
+        <div class="card" style="margin-top:14px"><span class="note">NAMING</span>
+          <table style="margin-top:8px"><tbody>
+            <tr><td class="m">main()</td><td>메인 게이트 · 체크인 로비</td></tr>
+            <tr><td class="m">import</td><td>서브 엔트리 · 업무시설과 GCC Square에서 흘러드는 길</td></tr>
+            <tr><td class="m">run · build</td><td>공작실 · 테스트 존</td></tr>
+            <tr><td class="m">sleep()</td><td>선큰 중정 · 레스트 라운지</td></tr>
+            <tr><td class="m">commit</td><td>데모홀 — 결과물을 내보내는 곳</td></tr>
+            <tr><td class="m">log in / out</td><td>출입 · 웹캠퍼스 체크인/아웃</td></tr>
+          </tbody></table></div>
+      </div>
+      <!-- users -->
+      <div class="sub" id="s-users">
+        <h2><span class="nw">하루 아홉 번의 이동</span><br><span class="g nw">calm, boost, calm의 리듬</span></h2>
+        <p class="lead">활동 강도가 높을수록 막대는 굵고 촘촘해진다. 혼자 몰입하는 긴 시간 사이로 팀 미팅과 제작·테스트가 끼어든다.</p>
+        <div class="card w" style="margin-bottom:14px">
+          <div class="seqbar" id="seqbar" aria-label="08:50부터 18:00까지 활동 강도"></div>
+          <div class="steps" id="steps"></div>
+        </div>
+        <figure class="card w fig">
+          <span class="note">SECTION SKETCH · CALM RELAX → BOOST → CALM FOCUS</span>
+          <img src="img/section-sketch.jpg" alt="단면 스케치: 왼쪽 나무 아래 낮은 CALM RELAX, 가운데 천장이 가장 높은 BOOST 제작 공간, 오른쪽 천장이 낮아지는 CALM FOCUS" loading="lazy" style="margin-top:14px">
+          <figcaption>하루의 리듬을 단면으로 옮긴 스케치 — 천장고가 calm에서 boost로 솟았다가 다시 내려앉는다.</figcaption>
+        </figure>
+      </div>
+      <!-- program -->
+      <div class="sub" id="s-program">
+        <h2><span class="nw">One hub, three clusters</span><br><span class="g nw">사이 공간은 CONNECT</span></h2>
+        <p class="lead">커먼즈를 중심에 두고 조용한 몰입 공간과 시끄러운 제작 공간을 반대편에 둔다. 둘 사이는 지나가는 복도가 아니라 머물고 만나는 CONNECT.</p>
+        <div class="card w" style="margin-bottom:14px">
+          <span class="note">AREA RATIO</span>
+          <div class="bars"><div style="width:35%;background:var(--boost)">BOOST 35</div><div style="width:30%;background:var(--conn);color:#2a3300">CONNECT 30</div><div style="width:25%;background:var(--calm)">CALM 25</div><div style="width:10%;background:var(--soft)"></div></div>
+          <p class="note">나머지는 스태프 오피스·코어·설비 등 지원 공간</p>
+        </div>
+        <figure class="card w fig" style="margin-bottom:14px">
+          <span class="note">BETWEEN? CONNECT!</span>
+          <img src="img/connect-seq.png" alt="복도 대신 CONNECT: 하루 9번의 전환이 라운지(L), 멘토링(M), 데모홀(D) 같은 사이 공간을 지난다" loading="lazy" style="margin-top:14px;max-width:880px;margin-inline:auto">
+          <figcaption>지나가기만 하는 통로(CORRIDOR)를 머물고 만나는 사이 공간(CONNECT)으로 — 하루 9번의 전환이 모두 라운지 · 멘토링 · 데모홀을 지난다. 이 개념이 평면의 사잇공간으로 이어진다.</figcaption>
+        </figure>
+        <div class="card"><span class="note">NOISE × OPENNESS</span><svg viewBox="0 0 400 300" width="100%" style="margin:10px auto 0;max-width:460px;display:block" id="nxo" role="img" aria-label="소음과 개방도 매트릭스"></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPACES -->
+<section class="view" id="v-spaces">
+  <div class="head"><div class="t">SPACES.</div><p>B1부터 2F까지, 하나의 램프 루프로 이어진 공간들. 모형을 돌려 보고 공간을 눌러 보세요.</p></div>
+  <div class="xpanel spm" id="xhost">
+    <div class="xsteps"><span class="m">drag · scroll · tap a space</span></div>
+    <div class="xright"><button class="xbtn" id="xexp" aria-pressed="false">Explode floors <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 6h14M4 11h14M4 16h14"/><path d="M15 3l3 3-3 3M7 13l-3 3 3 3"/></svg></button></div>
+    <div class="xlabels" id="xlabels"></div>
+    <div class="xlv" id="xlv"><button data-lv="all" aria-pressed="true">All</button><button data-lv="B1" aria-pressed="false">B1</button><button data-lv="GF" aria-pressed="false">GF</button><button data-lv="2F" aria-pressed="false">2F</button></div>
+    <div class="xmeta"><div><span><i class="zd z-calm"></i> calm</span><span><i class="zd z-connect"></i> connect</span><span><i class="zd z-boost"></i> boost</span></div></div>
+    <div class="xcard" id="xcard" hidden>
+      <button class="xx" aria-label="닫기" onclick="this.parentElement.hidden=true">×</button>
+      <span class="pill" id="xcZ"></span><h3 id="xcN" style="margin-top:10px"></h3><p class="info" id="xcK"></p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"><a class="btn" href="#book" id="xcBook" data-go="">예약하기</a><span class="note" id="xcDrop" style="align-self:center">예약 없이 이용 · drop-in</span><button class="btn light" id="xcList">목록에서 보기</button></div>
+    </div>
+    <div class="nogl" id="xnogl">3D 모형을 불러오지 못했어요. 아래 목록에서 공간을 볼 수 있어요.</div>
+  </div>
+  <div class="filters" id="sf" style="margin-top:40px">
+    <button class="chip" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="calm" aria-pressed="false"><i class="zd z-calm"></i>Calm</button>
+    <button class="chip" data-f="connect" aria-pressed="false"><i class="zd z-connect"></i>Connect</button>
+    <button class="chip" data-f="boost" aria-pressed="false"><i class="zd z-boost"></i>Boost</button>
+    <span style="width:10px"></span>
+    <button class="chip" data-l="all" aria-pressed="true">All levels</button>
+    <button class="chip" data-l="B1" aria-pressed="false">B1</button>
+    <button class="chip" data-l="GF" aria-pressed="false">GF</button>
+    <button class="chip" data-l="2F" aria-pressed="false">2F</button>
+  </div>
+  <div class="sgrid" id="sgrid"></div>
+  <p class="note" style="margin-top:16px">편집 권한이 있는 사람은 각 카드의 ‘렌더링 올리기’로 이미지를 넣을 수 있어요. 3D 모형은 실 위치를 단순화한 매스예요.</p>
+  <input type="file" id="fileIn" accept="image/*" hidden>
+</section>
+
+<!-- BOOK -->
+<section class="view" id="v-book">
+  <div class="head"><div class="t">BOOK.</div><p>모형에서 공간을 누르면 예약 패널이 열립니다. 드래그로 돌리고, 스크롤로 확대하세요. <span class="status" id="st"><i></i>connecting</span></p></div>
+  <div class="bookg">
+    <div class="viewer" id="viewer">
+      <div class="lv" id="lvBtns"><button data-lv="all" aria-pressed="true">All</button><button data-lv="B1" aria-pressed="false">B1</button><button data-lv="GF" aria-pressed="false">GF</button><button data-lv="2F" aria-pressed="false">2F</button><button data-lv="exp" aria-pressed="false">Explode</button></div>
+      <div class="tip" id="tip"></div>
+      <div class="hint">drag · scroll · tap a room</div>
+      <div class="leg"><span><i class="zd z-calm"></i> calm</span><span><i class="zd z-connect"></i> connect</span><span><i class="zd z-boost"></i> boost</span></div>
+      <div class="nogl" id="nogl">3D 모형을 불러오지 못했어요.<br>오른쪽 목록에서 공간을 골라 예약할 수 있어요.</div>
+    </div>
+    <div class="panel" id="panel">
+      <div><span class="note" id="pLv">SELECT A SPACE</span><h3 id="pName" style="margin-top:6px">공간을 선택하세요</h3><p class="info" id="pInfo">모형의 실을 누르거나 아래 현황표에서 고르세요.</p></div>
+      <div class="rsc" id="pRes"></div>
+      <div id="pBook" hidden>
+        <label class="f">date</label>
+        <div class="dates" id="pDates"></div>
+        <label class="f" style="margin-top:14px">time · 1시간 단위</label>
+        <div class="slots" id="pSlots"></div>
+        <div style="margin-top:14px" class="g2" id="teamF">
+          <div><label class="f" for="team">team</label><input id="team" maxlength="24" placeholder="Team HED" autocomplete="off"></div>
+          <div><label class="f" for="bnote">memo</label><input id="bnote" maxlength="60" placeholder="LiDAR 케이스 출력" autocomplete="off"></div>
+        </div>
+        <div style="margin-top:14px" class="g2" id="seatF" hidden>
+          <div><label class="f" for="empno">사원번호</label><input id="empno" maxlength="20" placeholder="20261234" autocomplete="off" inputmode="numeric"></div>
+          <div><label class="f" for="ename">이름</label><input id="ename" maxlength="20" placeholder="이주영" autocomplete="name"></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn" id="btnBook" disabled>시간을 선택하세요</button><a class="btn light" href="#me">내 예약</a></div>
+        <p class="note" id="pRule" style="margin-top:10px">하루 최대 4건 · 실 예약은 팀 단위 · Open Studio와 Shared Office는 개인 좌석 단위</p>
+      </div>
+    </div>
+  </div>
+  <div class="card board">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h3>Today <span class="g" id="bdDate"></span></h3><span class="note">■ 내 예약 · ▪ 예약됨 · 숫자 = 남은 좌석</span></div>
+    <div class="tb" style="margin-top:10px"><table class="avail" id="avail"></table></div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="view" id="v-location">
+  <div class="head"><div class="t">LOCATION.</div><p>양재 AI 미래융합혁신특구</p></div>
+  <div class="locg">
+    <div class="map"><svg viewBox="0 0 855 760" id="mapSvg" role="img" aria-label="대지 주변 지도: 경부고속도로 서측, 양재천과 서초문화예술공원 사이"></svg></div>
+    <div class="panel">
+      <div><span class="note">ADDRESS</span><h3 style="margin-top:6px">AI ACADEMY CAMPUS</h3><p class="info">서울특별시 서초구 바우뫼로12길 70<br>GCC Square 연계 업무시설 부지</p>
+      <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap"><button class="btn light" id="cpAddr">주소 복사</button><a class="btn light" href="https://map.naver.com/p/search/%EC%84%9C%EC%B4%88%EA%B5%AC%20%EB%B0%94%EC%9A%B0%EB%AB%BC%EB%A1%9C12%EA%B8%B8%2070" target="_blank" rel="noopener">네이버 지도</a></div></div>
+      <div><span class="note">GETTING HERE</span>
+        <div class="tr"><span class="m">SUBWAY</span><span>신분당선 양재시민의숲역</span><b class="mute">고속도로 건너편</b></div>
+        <div class="tr"><span class="m">ROAD</span><span>경부고속도로 · 양재IC</span><b class="mute">대지 동측</b></div>
+        <div class="tr"><span class="m">AI HUB</span><span>서울AI허브 희경빌딩</span><b>280m</b></div>
+        <div class="tr"><span class="m">AI HUB</span><span>서울AI허브 메인센터</span><b>400m</b></div>
+        <div class="tr"><span class="m">AI HUB</span><span>서울AI허브 한국교총</span><b>420m</b></div>
+        <div class="tr"><span class="m">R&amp;D</span><span>KT 우면 연구센터</span><b>580m</b></div>
+        <div class="tr" style="border:0"><span class="m">R&amp;D</span><span>LG Data Factory</span><b>620m</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="g4 sa" style="margin-top:14px" id="saCards">
+    <button class="card" data-sa="macro"><span class="note">MACRO · 양재 AI 특구</span><h3>약 40만㎡의 R&amp;D 집적지</h3><p class="small">서초구 양재·우면동 일대, 대기업 연구소와 300여 개 중소기업 부설 연구소.</p><span class="more m">자세히 보기 →</span></button>
+    <button class="card" data-sa="micro"><span class="note">MICRO · 주변 앵커</span><h3>서울AI허브 3개 거점과 연구소</h3><p class="small">희경빌딩 280m, 메인센터 400m, 한국교총 420m, KT 580m, LG 620m.</p><span class="more m">자세히 보기 →</span></button>
+    <button class="card" data-sa="anchor"><span class="note">ANCHOR · 공공</span><h3>서울AI허브 → AI 테크시티</h3><p class="small">앵커 역할의 한계와 10배 규모 테크시티 계획.</p><span class="more m">자세히 보기 →</span></button>
+    <button class="card" data-sa="parcel"><span class="note">PARCEL · 민간 + 공공기여</span><h3>폐업 호텔 부지의 재개발</h3><p class="small">교직원공제회 계획안과 공공기여 확보.</p><span class="more m">자세히 보기 →</span></button>
+  </div>
+</section>
+
+<!-- site analysis modal -->
+<div class="modal" id="saModal" hidden>
+  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="saT">
+    <button class="mx" id="saX" aria-label="닫기">×</button>
+    <div class="mimg"><img id="saImg" alt=""></div>
+    <div class="mtx"><span class="note" id="saK"></span><h2 id="saT" style="font-size:clamp(24px,2.6vw,32px);margin:8px 0 14px"></h2><div id="saB"></div>
+      <div class="mnav"><button class="btn light" id="saPrev">← 이전</button><button class="btn light" id="saNext">다음 →</button></div></div>
+  </div>
+</div>
+
+<!-- ME -->
+<section class="view" id="v-me">
+  <div class="head"><div class="t">MY CAMPUS.</div><p><span id="meWho" style="color:var(--ink)"></span><br>지금 일하는 존을 알려 주면 캠퍼스 현황에 반영돼요.<br><button class="lnk" id="btnLogout" style="padding:0">로그아웃</button></p></div>
+  <div class="meg">
+    <div class="panel">
+      <div><span class="note">CHECK IN</span><h3 style="margin-top:6px" id="meTitle">오늘 아직 체크인하지 않았어요</h3></div>
+      <div class="g2">
+        <div><label class="f" for="team2">team</label><input id="team2" maxlength="24" placeholder="Team HED" autocomplete="off"></div>
+        <div><label class="f" for="role">role</label><select id="role"><option value="learner">교육생</option><option value="mentor">멘토</option><option value="expert">산업전문가</option><option value="staff">스태프</option></select></div>
+      </div>
+      <div><label class="f">working in</label>
+        <div class="zp" id="zp">
+          <button data-z="calm" aria-pressed="true"><i class="zd z-calm"></i>calm<small>집중 · 학습</small></button>
+          <button data-z="connect" aria-pressed="false"><i class="zd z-connect"></i>connect<small>교류 · 멘토링</small></button>
+          <button data-z="boost" aria-pressed="false"><i class="zd z-boost"></i>boost<small>협업 · 제작</small></button>
+        </div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="btnIn">log_in()</button><button class="btn light" id="btnOut">log_out()</button></div>
+    </div>
+    <div class="card mbk" style="grid-column:1;grid-row:2"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span class="note">MY BOOKINGS</span><a class="lnk" href="#book">+ 새 예약</a></div><ul class="mine" id="mine"></ul></div>
+    <div style="display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1 / span 2">
+      <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><span class="note">CAMPUS NOW · <span id="today"></span></span><span class="status" id="st2"><i></i>connecting</span></div>
+        <div class="occ" id="occ" style="margin-top:12px"></div><ul class="who" id="who" style="margin-top:8px"></ul></div>
+      <div class="card"><span class="note">git commit -m · 팀 진행 로그</span>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px;margin-top:12px"><input id="cmsg" maxlength="120" placeholder="실내 주행 테스트 3회 통과" autocomplete="off"><select id="ctag"><option>build</option><option>test</option><option>fix</option><option>review</option><option>demo</option></select></div>
+        <button class="btn" id="btnCommit" style="margin-top:8px">commit</button>
+        <ul class="log" id="log" style="margin-top:8px"></ul></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span class="m">CODE( AI ACADEMY CAMPUS )</span><span>이주영 Juyoung Lee</span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ZC={calm:'#7e9cc8',connect:'#a7c23a',boost:'#3557e0',support:'#b8b7b1',garden:'#8fb58a'};
+
+/* ================= DATA ================= */
+// rooms: rect [x0,z0,x1,z1] in metres inside triangle (0,0)-(90,0)-(0,64); y = floor level; simplified from the B1/GF/2F plans
+const ROOMS=[
+ {id:'LOBBY',n:'Check-in Lobby',kr:'체크인 로비',lv:'B1',el:'−3.30',z:'connect',cap:'게이트 4레인',fn:'main()',f:['4레인 스피드 게이트','인포 데스크','커튼월 출입구 3개소'],r:[2,2,14,11],y:-3.3,h:3},
+ {id:'CORE',n:'Command Core',kr:'커맨드 코어 · 허브 라운지',lv:'B1',el:'−4.80',z:'connect',cap:'drop-in',fn:'log_in()',f:['체크인·예약 키오스크 링','팀 진행 현황 디스플레이','홀로그램 테이블','원형 라운지 좌석'],r:[16,2,42,16],y:-4.8,h:4.4},
+ {id:'GARDEN',n:'Sunken Garden',kr:'선큰 중정',lv:'B1',el:'−4.80',z:'garden',cap:'open',fn:'sleep()',f:['타운홀 무대와 맞닿은 정원','채광·환기'],r:[4,14,14,28],y:-4.8,h:.4},
+ {id:'TOWNHALL',n:'Town Hall',kr:'타운홀 · 메인 허브',lv:'B1',el:'−4.80',z:'connect',cap:'계단식 좌석',fn:'merge()',f:['계단식 좌석','LED 월 무대','휠체어석','선큰 가든 연결'],r:[16,18,34,30],y:-4.8,h:3.4},
+ {id:'MENTOR1',n:'Mentoring Room',kr:'멘토링룸 1–3',lv:'B1',el:'−2.60',z:'connect',cap:'8인',fn:'call(mentor)',f:['8인 회의 테이블','월 스크린'],r:[2,31,9,37],y:-2.6,h:3},
+ {id:'MENTOR2',alias:'MENTOR1',n:'Mentoring Room',kr:'멘토링룸 2',lv:'B1',el:'−2.60',z:'connect',cap:'8인',fn:'call(mentor)',f:['8인 회의 테이블','월 스크린'],r:[2,38,9,44],y:-2.6,h:3},
+ {id:'MENTOR3',alias:'MENTOR1',n:'Mentoring Room',kr:'멘토링룸 3',lv:'B1',el:'−1.90',z:'connect',cap:'8인',fn:'call(mentor)',f:['8인 회의 테이블','월 스크린'],r:[2,45,9,51],y:-1.9,h:3},
+ {id:'SEMINAR',n:'Seminar Room',kr:'세미나실',lv:'B1',el:'−1.90',z:'calm',cap:'16석',fn:'import',f:['스크린 정면 16석','강연대'],r:[11,32,21,42],y:-1.9,h:3},
+ {id:'REST',n:'Rest Lounge',kr:'레스트 라운지 · 코트룸',lv:'B1',el:'−4.80',z:'calm',cap:'리클라이너 18',fn:'sleep()',f:['저조도 휴식','리클라이너 18석','코트룸·락커'],r:[44,2,58,12],y:-4.8,h:3.2},
+ {id:'STAFF',n:'Staff Office',kr:'스태프 오피스',lv:'B1',el:'−4.80',z:'support',cap:'staff',fn:'—',f:['스태프 데스크','소회의 테이블','수납'],r:[60,2,70,9],y:-4.8,h:3.2},
+ {id:'CORNER',n:'Corner Lounge',kr:'코너 라운지 · 테라스',lv:'GF',el:'+1.50',z:'connect',cap:'drop-in',fn:'sleep()',f:['소파 그룹','6인 라운드 테이블','+1.5 외부 테라스'],r:[2,2,14,12],y:1.5,h:3},
+ {id:'DEMO',n:'Demo Hall',kr:'데모홀',lv:'GF',el:'±0.00',z:'connect',cap:'가변 좌석',fn:'commit',f:['무대','적층식 가변 의자','서브 엔트리 인포 데스크'],r:[16,2,38,14],y:0,h:4.4},
+ {id:'TEST',n:'Test Zone',kr:'테스트 존',lv:'GF',el:'±0.00',z:'boost',cap:'6×6m 필드',fn:'run.test',f:['1m 그리드 테스트 필드','유리면 테스트 벤치','보관 랙'],r:[40,2,52,12],y:0,h:4.4},
+ {id:'LAB',n:'LAB',kr:'공작실',lv:'GF',el:'−0.80',z:'boost',cap:'24석',fn:'run.build',f:['레이저 커터 · CNC','3D 프린터 랙','전자 작업대','공구·재료실'],r:[54,2,68,10],y:-.8,h:4.4},
+ {id:'MAKER',n:'Maker Commons',kr:'메이커 커먼즈',lv:'GF',el:'−0.60',z:'boost',cap:'12석',fn:'merge()',f:['하이 테이블 2개','프로토타입 전시 선반'],r:[40,14,54,22],y:-.6,h:3.6},
+ {id:'CLASSA',n:'Classroom A',kr:'가변형 교육실 A',lv:'GF',el:'+0.75',z:'calm',cap:'36석',nobook:1,fn:'learn()',f:['6인 그룹 테이블 6개','인터랙티브 스크린'],r:[16,18,28,28],y:.75,h:3.2},
+ {id:'CLASSB',n:'Classroom B',kr:'가변형 교육실 B',lv:'GF',el:'+1.50',z:'calm',cap:'24석',nobook:1,fn:'learn()',f:['2인 책상 24석','화이트보드'],r:[2,32,12,40],y:1.5,h:3},
+ {id:'OFFICE',n:'Shared Office',kr:'공유 오피스 · 워크스테이션',lv:'2F',el:'+4.40',z:'calm',cap:'개인석',fn:'calm()',f:['개인 워크스테이션','팀별 구역'],r:[16,2,40,14],y:4.4,h:3},
+ {id:'LOUNGE2',n:'Upper Lounge',kr:'라운지',lv:'2F',el:'+5.60',z:'connect',cap:'drop-in',fn:'merge()',f:['보이드 너머 아래층 조망'],r:[42,2,54,10],y:5.6,h:3},
+ {id:'STUDIO',n:'Open Studio',kr:'오픈 스튜디오 · 라이브러리 라운지',lv:'2F',el:'+7.40',z:'calm',cap:'62석',fn:'calm()',f:['윈도우 바 12','커뮤널 테이블 30','라운지 누크 5','암체어 8','뷰 바 7'],r:[20,4,36,12],y:7.4,h:3}
+];
+const RB=Object.fromEntries(ROOMS.map(r=>[r.id,r]));
+const RES=[
+ {id:'TOWNHALL',room:'TOWNHALL',n:'Town Hall'},
+ {id:'MENTOR1',room:'MENTOR1',n:'Mentoring 1'},{id:'MENTOR2',room:'MENTOR1',n:'Mentoring 2'},{id:'MENTOR3',room:'MENTOR1',n:'Mentoring 3'},
+ {id:'SEMINAR',room:'SEMINAR',n:'Seminar Room'},
+ {id:'DEMO',room:'DEMO',n:'Demo Hall'},{id:'TEST',room:'TEST',n:'Test Zone'},
+ {id:'LAB-3DP1',room:'LAB',n:'3D Printer 1'},{id:'LAB-3DP2',room:'LAB',n:'3D Printer 2'},{id:'LAB-LASER',room:'LAB',n:'Laser Cutter'},
+ {id:'STUDIO',room:'STUDIO',n:'Open Studio 좌석',seat:62},
+ {id:'OFFICE',room:'OFFICE',n:'Shared Office 좌석',seat:40}
+];
+const RESB=Object.fromEntries(RES.map(r=>[r.id,r]));
+const resOf=room=>RES.filter(r=>r.room===room);
+const HOURS=[9,10,11,12,13,14,15,16,17];
+const TRI=[[0,0],[90,0],[0,64]];
+const LVY={B1:-4.8,GF:0,'2F':4.4};
+
+/* ================= ROUTER ================= */
+const SUBS=['goal','background','problem','concept','users','program'];
+function route(){
+  let h=location.hash.replace('#','')||'start';let sub=null;
+  if(h.startsWith('intro')){sub=h.split('-')[1]||'goal';if(!SUBS.includes(sub))sub='goal';h='intro'}
+  if(h==='explore')h='spaces';
+  if(h==='me'&&!(typeof authValid==='function'?authValid():S.auth)){h='login';try{history.replaceState(null,'','#login')}catch(e){}}
+  if(!['start','login','home','intro','spaces','book','location','me'].includes(h))h='start';
+  const full=h==='start'||h==='login';document.body.classList.toggle('isfull',full);
+  $$('.view,.full').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
+  $$('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+h||(h==='intro'&&a.getAttribute('href')==='#intro'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(sub){$$('.sub').forEach(s=>s.classList.toggle('on',s.id==='s-'+sub));$$('#side a').forEach(a=>a.setAttribute('aria-current',String(a.dataset.s===sub)))}
+  if(h==='book')initModel();
+  if(h==='spaces')initExplore();
+  if(h==='start')runSplash();
+  if(h==='login')enterLogin();
+  closePal();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ================= HOME ================= */
+// Animated ASCII site: blunt site outline, a loop wave (calm → boost → calm) sweeping through
+const SITE=[[0,0],[1,0],[.97,.22],[.52,1],[0,1]]; // normalized, y down from top-left; approximate parcel, blunt corner
+function inPoly(x,y,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,yi]=P[i],[xj,yj]=P[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+function edgeD(x,y,P){let m=9;for(let i=0,j=P.length-1;i<P.length;j=i++){const [ax,ay]=P[j],[bx,by]=P[i];const dx=bx-ax,dy=by-ay;const t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));m=Math.min(m,Math.hypot(x-ax-t*dx,y-ay-t*dy))}return m}
+const ASC={cells:null,cs:12,w:0,h:0,t:0,run:false};
+function ascBuild(){
+  const c=$('#asc');if(!c)return;const r=c.getBoundingClientRect();if(!r.width)return;const d=devicePixelRatio||1;
+  c.width=r.width*d;c.height=r.height*d;ASC.w=r.width;ASC.h=r.height;ASC.cs=Math.max(9,r.width/60);
+  const cs=ASC.cs,cells=[];let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  // fit site box into canvas with margin; lightly rotated feel via shear
+  const bx=r.width*.12,by=r.height*.08,bw=r.width*.8,bh=r.height*.84;
+  for(let gy=0;gy<r.height/cs;gy++)for(let gx=0;gx<r.width/cs;gx++){
+    const px=gx*cs+cs/2,py=gy*cs+cs/2;const u=(px-bx)/bw,v=(py-by)/bh;
+    const inside=inPoly(u,v,SITE);const e=edgeD(u,v,SITE);
+    // inner sunken court + void as quieter areas
+    const court=Math.hypot((u-.28)*1.3,v-.62)<.13;
+    cells.push({x:px,y:py,u,v,inside,edge:inside&&e<.018||(!inside&&e<.006),court,r:rnd(),dust:!inside&&rnd()<.014});
+  }
+  ASC.cells=cells;ascFrame(RM?0:ASC.t);
+}
+const RAMP=' .·:-+=*#';
+function ascFrame(t){
+  const c=$('#asc');if(!c||!ASC.cells)return;const d=devicePixelRatio||1,x=c.getContext('2d');
+  x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,ASC.w,ASC.h);
+  const ink=getComputedStyle(document.body).color,cs=ASC.cs;x.font=`${cs*.92}px Geist Mono, ui-monospace, monospace`;x.textAlign='center';x.textBaseline='middle';x.fillStyle=ink;
+  const s=t/1000;
+  for(const k of ASC.cells){
+    let ch='',a=0;
+    if(k.edge){ch='+';a=.85}
+    else if(k.inside){
+      // loop wave: sweeps diagonally across the site, intensity = boost; troughs = calm
+      const w=Math.sin((k.u*2.2+k.v*1.4)*Math.PI*1.6-s*1.4);
+      const ring=Math.sin(Math.hypot(k.u-.28,k.v-.62)*22-s*2.2);
+      let lvl=(w*.5+.5)*.75+(k.court?ring*.25+.1:0)+(Math.sin(s*3+k.r*40)*.08);
+      if(k.court){ch=lvl>.55?'o':lvl>.3?'·':'';a=.45}
+      else{const i=Math.max(0,Math.min(RAMP.length-1,Math.floor(lvl*RAMP.length)));ch=RAMP[i];a=.18+lvl*.6}
+    }else if(k.dust){ch=((s*.6+k.r*5)|0)%2?'+':'·';a=.28}
+    if(ch&&ch!==' '){x.globalAlpha=a;x.fillText(ch,k.x,k.y)}
+  }
+  x.globalAlpha=1;
+}
+{let last=0;const loop=t=>{requestAnimationFrame(loop);if(RM)return;const c=$('#asc');if(!c||!c.offsetParent)return;if(t-last<70)return;last=t;ASC.t=t;ascFrame(t)};requestAnimationFrame(loop)}
+new ResizeObserver(ascBuild).observe($('#asc'));
+
+
+/* ================= INTRO ================= */
+{
+  // governance
+  const box=(x,y,w,t,s,fill,tc,sc,h)=>{h=h||54;return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${fill||'var(--card)'}"/><text x="${x+16}" y="${y+(h>54?30:23)}" font-size="${h>54?17:14}" font-weight="${h>54?600:500}" fill="${tc||'currentColor'}">${t}</text><text x="${x+16}" y="${y+(h>54?52:42)}" font-size="11" font-family="Geist Mono,monospace" fill="${sc||'var(--mute)'}">${s}</text></g>`};
+  let g='<g fill="none" stroke="currentColor" stroke-opacity=".3"><path d="M190 47 H240"/><path d="M420 47 H470"/><path d="M650 47 H700"/><path d="M560 74 V144"/><path d="M340 177 H460"/></g>';
+  g+=box(20,20,170,'서울시','OWN')+box(240,20,180,'공공기관','OPERATE')+box(470,20,180,'기업 임차','LEASE · 과정 단위')+box(700,20,180,'교육생·멘토·전문가','USE');
+  g+=box(40,144,300,'WEB CAMPUS','Spaces · Book · My campus','#c6f24e','#111','#3f4a12',70)+box(460,144,320,'PHYSICAL CAMPUS','CALM · CONNECT · BOOST','#111','#f2f1ec','#a3a39d',70);
+  g+='<text x="400" y="170" text-anchor="middle" font-size="11" font-family="Geist Mono,monospace" fill="var(--mute)">실시간 동기화</text><text x="400" y="196" text-anchor="middle" font-size="16" fill="#e2613b">⇄</text>';
+  $('#govSvg').innerHTML=g;$('#govSvg').style.color='var(--ink)';
+  // oecd bars
+  $('#oecd').innerHTML=[['기존 직무 안의 특정 업무를 AI가 대체',56.5],['현재 업무에 필요한 역량 수준 상승',38.3],['필요한 역량의 종류 증가',32.2]].map(([t,v])=>`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${t}</span><span class="m">${v}%</span></div><div style="height:6px;background:var(--white);border-radius:4px;margin-top:6px"><div style="height:100%;width:${v}%;background:var(--ink);border-radius:4px"></div></div></div>`).join('');
+  // lexicon
+  const LX=[
+   ['LOOP','loop','매일 calm → boost → calm으로 도는 동선. 체크인 로비에서 시작해 램프를 타고 오른다.','<path d="M60 60 C60 20 340 20 340 60 C340 100 60 100 60 60Z" fill="none" stroke="currentColor" stroke-opacity=".5"/><circle cx="60" cy="60" r="5" fill="var(--calm)"/><circle cx="200" cy="30" r="5" fill="var(--boost)"/><circle cx="340" cy="60" r="5" fill="var(--calm)"/><text x="200" y="66" text-anchor="middle" font-size="12" font-family="Geist Mono,monospace" fill="var(--mute)">while (day)</text>'],
+   ['LAYERING','merge','calm과 boost가 렌즈처럼 겹치는 사이 공간. 커먼즈, 라운지, 멘토링, 데모홀.','<circle cx="160" cy="60" r="48" fill="var(--calm)" fill-opacity=".35"/><circle cx="240" cy="60" r="48" fill="var(--boost)" fill-opacity=".25"/><path d="M200 33 A48 48 0 0 1 200 87 A48 48 0 0 1 200 33Z" fill="var(--conn)"/><text x="200" y="114" text-anchor="middle" font-size="11" font-family="Geist Mono,monospace" fill="var(--mute)">CONNECT</text>'],
+   ['INCLINATION','indent','들여쓰기의 깊이 = 공간의 깊이. 바닥은 내려앉고 천장은 높아지며 반 층씩 이어진다.','<path d="M20 50 H120 V28 H280 V50 H380" fill="none" stroke="currentColor" stroke-opacity=".5"/><path d="M20 90 H120 V106 H280 V90 H380" fill="none" stroke="currentColor" stroke-opacity=".5"/><text x="70" y="75" font-size="11" font-family="Geist Mono,monospace" fill="var(--mute)" text-anchor="middle">calm</text><text x="200" y="75" font-size="11" font-family="Geist Mono,monospace" fill="var(--boost)" text-anchor="middle">boost</text><text x="330" y="75" font-size="11" font-family="Geist Mono,monospace" fill="var(--mute)" text-anchor="middle">calm</text>'],
+   ['SATELLITE','call','루프에서 빠져나와 기능을 실행하고 돌아오는 위성. 멘토링룸, 레스트 라운지.','<path d="M20 40 H380" stroke="currentColor" stroke-opacity=".5"/><path d="M130 40 V80 M270 40 V80" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="3 4"/><rect x="100" y="80" width="60" height="28" rx="8" fill="var(--conn)"/><rect x="240" y="80" width="60" height="28" rx="8" fill="var(--calm)"/><text x="200" y="30" text-anchor="middle" font-size="11" font-family="Geist Mono,monospace" fill="var(--mute)">loop</text>']
+  ];
+  $('#lex').innerHTML=LX.map(([o,n,t,svg])=>`<div class="card"><span class="o">${o} →</span><h3 class="m" style="margin-top:4px">${n}()</h3><svg viewBox="0 0 400 120" style="color:var(--ink)">${svg}</svg><p class="small">${t}</p></div>`).join('');
+  // sequence
+  const SQ=[['08:50','ENTRY','connect',2,1],['09:00','BRIEF · MEET','boost',3,3],['09:30','WORKSTATION','calm',1,12],['11:30','LOUNGE','connect',2,6],['12:30','WORKSTATION','calm',1,12],['14:30','LAB','boost',4,3],['15:00','TEST · DEMO','boost',4,15],['17:30','REVIEW','connect',3,2],['17:50','LOG OUT','connect',2,1]];
+  let bars='';for(const [,,z,i,n] of SQ)for(let k=0;k<n;k++)for(let j=0;j<i;j++)bars+=`<i style="background:${ZC[z]};height:${50+i*12}%;${j?'':'margin-left:3px'}"></i>`;
+  $('#seqbar').innerHTML=bars;
+  $('#steps').innerHTML=SQ.map((s,i)=>`<div><b>${i+1} · ${s[0]}</b><span><i class="zd z-${s[2]}"></i> ${s[1]}</span></div>`).join('');
+  // noise x openness
+  let q='<g stroke="currentColor" stroke-opacity=".3"><path d="M20 150 H380"/><path d="M200 20 V280"/></g><g font-family="Geist Mono,monospace" font-size="10" fill="var(--mute)"><text x="200" y="14" text-anchor="middle">PUBLIC</text><text x="200" y="296" text-anchor="middle">PRIVATE</text><text x="22" y="144">QUIET</text><text x="378" y="144" text-anchor="end">LOUD</text></g>';
+  const pt=(x,y,t,z)=>`<g><circle cx="${x}" cy="${y}" r="5" fill="${ZC[z]}"/><text x="${x+9}" y="${y+4}" font-size="12" fill="currentColor">${t}</text></g>`;
+  q+=pt(50,60,'ENTRY','connect')+pt(110,90,'LOUNGE','connect')+pt(60,120,'CLASSROOM','calm')+pt(250,50,'DEMO','connect')+pt(300,90,'TEST','boost')+pt(40,190,'POD','calm')+pt(70,225,'WORKSTATION','calm')+pt(110,260,'OFFICE','support')+pt(130,180,'MENTORING','connect')+pt(230,190,'MEETING','boost')+pt(300,220,'LAB','boost')+pt(260,170,'COMMONS','boost');
+  $('#nxo').innerHTML=q;$('#nxo').style.color='var(--ink)';
+}
+
+/* ================= KEY PLAN / AXON SVG ================= */
+const triPath=(sx,sy,ox,oy)=>`M${ox} ${oy} L${ox+90*sx} ${oy} L${ox} ${oy-64*sy}Z`;
+function planSVG(id){
+  const me=RB[id];const W=400,H=250,s=3.4,ox=30,oy=228;
+  let g=`<rect width="${W}" height="${H}" fill="var(--white)"/><path d="${triPath(s,s,ox,oy)}" fill="none" stroke="currentColor" stroke-width="1.4"/>`;
+  for(const r of ROOMS.filter(q=>q.lv===me.lv||(me.lv!=='B1'&&q.id==='GARDEN'))){
+    const x=ox+r.r[0]*s,y=oy-r.r[3]*s,w=(r.r[2]-r.r[0])*s,h=(r.r[3]-r.r[1])*s,on=r.id===id;
+    const fill=on?ZC[r.z]:(r.id==='GARDEN'?'url(#hatch)':'none');
+    g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="currentColor" stroke-opacity="${on?1:.45}" stroke-width="${on?1.4:.8}"/>`;
+    if(on)g+=`<text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" font-size="10" font-family="Geist Mono,monospace" fill="${r.z==='boost'?'#fff':'#111'}">${esc(r.fn)}</text>`;
+  }
+  g+=`<g font-family="Geist Mono,monospace" font-size="11" fill="var(--mute)"><text x="${W-16}" y="26" text-anchor="end">${me.lv} KEY PLAN · FL ${esc(me.el)}</text><text x="${W-16}" y="42" text-anchor="end">n.t.s.</text></g><g transform="translate(${W-30},70)"><path d="M0 -12 L5 4 L0 0 L-5 4Z" fill="currentColor"/><text y="18" text-anchor="middle" font-size="10" font-family="Geist Mono,monospace" fill="currentColor">N</text></g>`;
+  return `<svg viewBox="0 0 ${W} ${H}" style="color:var(--ink)" role="img" aria-label="${esc(me.n)} 키플랜"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V6" stroke="#8fb58a" stroke-width="1.4"/></pattern></defs>${g}</svg>`;
+}
+function axonSVG(id){
+  const W=400,H=250,k=2.3,c=Math.cos(Math.PI/6),sn=Math.sin(Math.PI/6);
+  const P=(x,y,z)=>[200+(x-z)*c*k-30*k*c+12, 150+(x+z)*sn*k-y*k*1.15-46*k*sn+40];
+  const poly=(pts,f,o,sw)=>`<polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${f}" stroke="currentColor" stroke-opacity="${o}" stroke-width="${sw||.7}" stroke-linejoin="round"/>`;
+  let g=`<rect width="${W}" height="${H}" fill="var(--white)"/>`;
+  for(const y of [-4.8,0,4.4,10.4])g+=`<polygon points="${TRI.map(([x,z])=>P(x,y,z).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-opacity="${y===-4.8?.5:.18}" stroke-dasharray="${y===-4.8?'':'3 3'}"/>`;
+  const order=[...ROOMS].sort((a,b)=>(a.r[0]+a.r[1]+a.y*.2)-(b.r[0]+b.r[1]+b.y*.2));
+  for(const r of order){
+    const [x0,z0,x1,z1]=r.r,y0=r.y,y1=r.y+r.h,on=r.id===id;const col=on?ZC[r.z]:'var(--card)';const o=on?1:.35;
+    g+=poly([P(x0,y1,z1),P(x1,y1,z1),P(x1,y0,z1),P(x0,y0,z1)],on?col:'var(--white)',o);
+    g+=poly([P(x1,y1,z0),P(x1,y1,z1),P(x1,y0,z1),P(x1,y0,z0)],on?col:'var(--card)',o);
+    g+=poly([P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1)],on?col:'var(--white)',o,on?1.2:.7);
+  }
+  const me=RB[id];
+  g+=`<text x="${W-16}" y="26" text-anchor="end" font-family="Geist Mono,monospace" font-size="11" fill="var(--mute)">AXON · ${esc(me.lv)}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" style="color:var(--ink)" role="img" aria-label="${esc(me.n)} 위치를 강조한 액소노메트릭">${g}</svg>`;
+}
+
+/* ================= STATE / DB ================= */
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const DOW=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+const DATES=[];{const d=new Date();while(DATES.length<6){if(d.getDay()!==0)DATES.push(new Date(d));d.setDate(d.getDate()+1)}}
+const TODAY=ymd(new Date());
+const S={db:null,user:null,assets:null,me:'local',owner:false,canWrite:true,canEdit:false,live:false,
+  bookings:new Map(),presence:new Map(),commits:[],media:{},names:{},
+  room:null,res:null,date:ymd(DATES[0]),hour:null,zone:'calm',sf:'all',sl:'all',tab:{}};
+try{const e1=localStorage.getItem('wc.empno'),e2=localStorage.getItem('wc.ename');if(e1)$('#empno').value=e1;if(e2)$('#ename').value=e2;const t=localStorage.getItem('wc.team');if(t){$('#team').value=t;$('#team2').value=t}const r=localStorage.getItem('wc.role');if(r)$('#role').value=r;const z=localStorage.getItem('wc.zone');if(['calm','connect','boost'].includes(z))S.zone=z}catch(e){}
+const teamOf=()=>($('#team').value.trim()||$('#team2').value.trim()||'—');
+function saveTeam(v){$('#team').value=v;$('#team2').value=v;try{localStorage.setItem('wc.team',v);localStorage.setItem('wc.role',$('#role').value);localStorage.setItem('wc.zone',S.zone)}catch(e){}}
+$('#team').addEventListener('change',e=>saveTeam(e.target.value.trim()));$('#team2').addEventListener('change',e=>saveTeam(e.target.value.trim()));
+const tEl=$('#toast');let tt;const toast=m=>{tEl.textContent=m;tEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>tEl.classList.remove('show'),2600)};
+const nm=id=>id===S.me?'나':(S.names[id]||'');
+async function names(ids){if(!S.user)return;const need=[...new Set(ids)].filter(i=>i&&i!==S.me&&!(i in S.names));if(!need.length)return;try{const ps=await S.user.profiles(need);for(const i of need)S.names[i]=(ps&&ps[i]&&ps[i].name)||'';renderMe();renderPanel()}catch(e){}}
+const safe=s=>String(s).replace(/[^A-Za-z0-9_\-.~:@+]/g,'_').slice(0,120);
+function fail(e){const c=e&&e.code;if(c==='invalid_argument'&&S.live){S.canWrite=false;setStatus();toast('쓰기 권한이 없어 저장하지 못했어요')}else if(c==='quota_exceeded')toast('저장 공간이 가득 찼어요');else toast('저장하지 못했어요. 잠시 후 다시 시도해 주세요')}
+function setStatus(){
+  const h=S.live?'<i class="on"></i>LIVE · 공유 데이터':'<i></i>LOCAL · 이 브라우저에서만 미리보기';
+  $('#st').innerHTML=h;$('#st2').innerHTML=h;
+  for(const b of ['#btnIn','#btnOut','#btnCommit'])$(b).disabled=!S.canWrite;
+}
+
+/* ================= SPACES ================= */
+function renderSpaces(){
+  const list=ROOMS.filter(r=>r.z!=='support'&&!r.alias&&(S.sf==='all'||r.z===S.sf)&&(S.sl==='all'||r.lv===S.sl));
+  $('#sgrid').innerHTML=list.length?list.map(r=>{
+    const m=S.media[r.id]||{};const res=resOf(r.id);
+    const media=m.render?`<img src="/_blob/${encodeURIComponent(m.render)}" alt="${esc(r.n)} 렌더링" loading="lazy">`:`<div class="ph">RENDER<br>이미지 준비 중</div>`;
+    return `<article class="sp" data-id="${r.id}" id="sp-${r.id}">
+      <div class="media">${S.canEdit&&S.assets?`<button class="up" data-up="render">${m.render?'렌더링 바꾸기':'렌더링 올리기'}</button>`:''}${media}</div>
+      <div class="body">
+        <div class="row"><div><h3>${esc(r.n)}</h3><div class="kr">${esc(r.kr)}</div></div><div style="display:flex;gap:6px"><span class="pill">${r.lv}</span><span class="pill"><i class="zd z-${r.z}"></i>${r.z==='garden'?'open air':r.z}</span></div></div>
+        <div class="cta">${res.length?`<a class="btn" href="#book" data-go="${r.id}">예약하기</a>`:`<span class="note" style="align-self:center">${r.nobook?'교육 일정에 따라 함께 사용 · 개인 예약 불가':'예약 없이 이용 · drop-in'}</span>`}<button class="btn light" data-x3d="${r.id}">3D에서 보기</button></div>
+      </div></article>`}).join(''):'<p class="empty">조건에 맞는 공간이 없어요.</p>';
+}
+$('#sf').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  if(b.dataset.f){S.sf=b.dataset.f;$$('#sf [data-f]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}
+  if(b.dataset.l){S.sl=b.dataset.l;$$('#sf [data-l]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}
+  renderSpaces()});
+let upTarget=null;
+$('#sgrid').addEventListener('click',e=>{
+  const card=e.target.closest('.sp');if(!card)return;const id=card.dataset.id;
+  const x=e.target.closest('[data-x3d]');if(x){show3D(x.dataset.x3d);return}
+  const u=e.target.closest('[data-up]');if(u){upTarget={id,tab:u.dataset.up};$('#fileIn').click();return}
+  const g=e.target.closest('[data-go]');if(g){selectRoom(g.dataset.go)}
+});
+$('#fileIn').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f||!upTarget||!S.assets||!S.db)return;
+  const {id,tab}=upTarget;toast('업로드 중…');
+  try{const a=await S.assets.upload(f);const cur={...(S.media[id]||{})};cur[tab]=a.id;await S.db.collection('media').doc(id).set(cur);toast('이미지를 올렸어요')}catch(err){toast('업로드하지 못했어요')}
+});
+
+/* ================= BOOKING PANEL ================= */
+const bid=(d,r,h,u)=>`${d}_${r}_${pad(h)}`+(u?'_'+safe(u):'');
+const isPast=(d,h)=>d<TODAY||(d===TODAY&&h<new Date().getHours());
+function slotState(res,d,h){
+  const R=RESB[res];
+  if(R.seat){const all=[...S.bookings.values()].filter(b=>b.res===res&&b.date===d&&b.hour===h);const mine=all.find(b=>b.uid===S.me);return {left:R.seat-all.length,mine:!!mine,taken:all.length>=R.seat,b:mine}}
+  const b=S.bookings.get(bid(d,res,h));return {b,mine:!!b&&b.uid===S.me,taken:!!b}
+}
+function selectRoom(id,keepRes){
+  if(RB[id]&&RB[id].alias)id=RB[id].alias;const r=RB[id];if(!r)return;S.room=id;const rs=resOf(id);
+  if(!keepRes)S.res=rs[0]?rs[0].id:null;S.hour=null;
+  if(window.__model)window.__model.select(id);
+  renderPanel();
+}
+function renderPanel(){
+  const r=RB[S.room];
+  if(!r){$('#pBook').hidden=true;$('#pRes').innerHTML='';return}
+  $('#pLv').textContent=r.lv;$('#pName').textContent=r.n;
+  const rs=resOf(r.id);
+  $('#pInfo').textContent=r.kr+(rs.length?'':r.nobook?' — 교육 일정에 따라 함께 사용 · 개인 예약 불가':' — 예약 없이 이용하는 공간이에요.');
+  const seat=!!(S.res&&RESB[S.res]&&RESB[S.res].seat);$('#teamF').hidden=seat;$('#seatF').hidden=!seat;
+  $('#pRes').innerHTML=rs.length>1?rs.map(x=>`<button class="chip" data-r="${x.id}" aria-pressed="${x.id===S.res}">${esc(x.n)}</button>`).join(''):`<span class="pill"><i class="zd z-${r.z}"></i>${r.z}</span>`;
+  $('#pBook').hidden=!rs.length;if(!rs.length)return;
+  $('#pDates').innerHTML=DATES.map(d=>{const v=ymd(d);return `<button data-d="${v}" aria-pressed="${v===S.date}">${DOW[d.getDay()]}<b>${d.getDate()}</b></button>`}).join('');
+  $('#pSlots').innerHTML=HOURS.map(h=>{const st=slotState(S.res,S.date,h);const past=isPast(S.date,h);const sel=S.hour===h;
+    const cls=['slot',st.mine?'mine':st.taken?'taken':'',sel?'sel':'',past&&!st.mine?'past':''].join(' ');
+    const sub=RESB[S.res].seat?(st.mine?'내 좌석':`${st.left}석 남음`):(st.mine?'내 예약':st.taken?esc(st.b.team||'예약됨'):'available');
+    return `<button class="${cls}" data-h="${h}" ${past&&!st.mine?'disabled':''}>${pad(h)}:00<small>${sub}</small></button>`}).join('');
+  const b=$('#btnBook');
+  if(S.hour==null){b.textContent='시간을 선택하세요';b.disabled=true;b.dataset.m=''}
+  else{const st=slotState(S.res,S.date,S.hour);
+    if(st.mine){b.textContent='예약 취소';b.dataset.m='cancel';b.disabled=!S.canWrite}
+    else if(st.taken){b.textContent=`예약됨 · ${st.b&&st.b.team||''}`;b.dataset.m='';b.disabled=true;if(st.b)names([st.b.uid])}
+    else{b.textContent=`${pad(S.hour)}:00 예약하기`;b.dataset.m='book';b.disabled=!S.canWrite}}
+}
+$('#pRes').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;S.res=b.dataset.r;S.hour=null;renderPanel()});
+$('#pDates').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;S.date=b.dataset.d;S.hour=null;renderPanel()});
+$('#pSlots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;const h=+b.dataset.h;const st=slotState(S.res,S.date,h);if(st.taken&&!st.mine&&!RESB[S.res].seat){S.hour=h;renderPanel();return}S.hour=h;renderPanel()});
+$('#btnBook').addEventListener('click',async()=>{
+  const m=$('#btnBook').dataset.m;if(!m||S.hour==null)return;const R=RESB[S.res];const btn=$('#btnBook');btn.disabled=true;
+  try{
+    if(m==='cancel'){
+      const k=R.seat?bid(S.date,S.res,S.hour,S.me):bid(S.date,S.res,S.hour);
+      if(S.live)await S.db.collection('bookings').doc(k).delete();else S.bookings.delete(k);toast('예약을 취소했어요');
+    }else{
+      const n=[...S.bookings.values()].filter(b=>b.uid===S.me&&b.date===S.date).length;if(n>=4){toast('하루 최대 4건까지 예약할 수 있어요');return}
+      let body;
+      if(R.seat){const en=$('#empno').value.trim(),nm2=$('#ename').value.trim();if(!en||!nm2){toast('사원번호와 이름을 입력해 주세요');(en?$('#ename'):$('#empno')).focus();return}
+        try{localStorage.setItem('wc.empno',en);localStorage.setItem('wc.ename',nm2)}catch(e){}
+        body={date:S.date,res:S.res,hour:S.hour,uid:S.me,empNo:en.slice(0,20),name:nm2.slice(0,20),team:teamOf(),note:'',at:Date.now()}}
+      else{saveTeam($('#team').value.trim());body={date:S.date,res:S.res,hour:S.hour,uid:S.me,team:teamOf(),note:$('#bnote').value.trim().slice(0,60),at:Date.now()}}
+      if(R.seat){const k=bid(S.date,S.res,S.hour,S.me);if(slotState(S.res,S.date,S.hour).taken){toast('좌석이 모두 찼어요');return}
+        if(S.live)await S.db.collection('bookings').doc(k).set(body);else S.bookings.set(k,body)}
+      else{const k=bid(S.date,S.res,S.hour);
+        if(S.live){const ref=S.db.collection('bookings').doc(k);const l=await ref.acquire({holder:S.me,ttlMs:4000});if(!l.acquired){toast('다른 사람이 지금 예약 중이에요');return}
+          const cur=await ref.get();if(cur.exists&&cur.data()&&cur.data().uid){toast('방금 다른 팀이 예약했어요');return}await ref.set(body)}
+        else S.bookings.set(k,body)}
+      toast(`${R.n} · ${S.date.slice(5)} ${pad(S.hour)}:00 예약 완료`);$('#bnote').value='';
+    }
+    S.hour=null;renderAll();
+  }catch(e){fail(e)}finally{renderPanel()}
+});
+function renderBoard(){
+  $('#bdDate').textContent=` ${TODAY} · ${DOW[new Date().getDay()]}`;
+  let h='<thead><tr><th></th>'+HOURS.map(x=>`<th>${pad(x)}</th>`).join('')+'</tr></thead><tbody>';
+  for(const R of RES){const room=RB[R.room];
+    h+=`<tr><td class="n"><button data-room="${R.room}" data-res="${R.id}"><i class="zd z-${room.z}"></i>${esc(R.n)}</button></td>`;
+    for(const x of HOURS){const st=slotState(R.id,TODAY,x);const p=isPast(TODAY,x);
+      h+=`<td><div class="av ${st.mine?'me':st.taken?'t':''} ${p?'p':''} ${R.seat?'s':''}">${R.seat&&!st.mine?st.left:''}</div></td>`}
+    h+='</tr>'}
+  $('#avail').innerHTML=h+'</tbody>';
+}
+$('#avail').addEventListener('click',e=>{const b=e.target.closest('[data-room]');if(!b)return;S.date=TODAY;S.res=b.dataset.res;selectRoom(b.dataset.room,true);$('#panel').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
+
+/* ================= ME ================= */
+function paintZ(){$$('#zp button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.z===S.zone)))}
+$('#zp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.zone=b.dataset.z;paintZ();saveTeam(teamOf()==='—'?'':teamOf());const p=S.presence.get(S.me);if(p&&p.state==='in'&&p.date===TODAY)checkin(true)});
+async function checkin(silent){
+  saveTeam(($('#team2').value||$('#team').value).trim());
+  const body={uid:S.me,team:teamOf(),role:$('#role').value,zone:S.zone,state:'in',date:TODAY,at:Date.now()};
+  try{if(S.live)await S.db.collection('presence').doc(S.me).set(body);else{S.presence.set(S.me,body);renderMe()}toast(silent?`zone → ${S.zone}`:`log_in() · ${S.zone} · ${new Date().toTimeString().slice(0,5)}`)}catch(e){fail(e)}
+}
+async function checkout(){const p=S.presence.get(S.me);if(!p||p.state!=='in'||p.date!==TODAY){toast('이미 log_out 상태예요');return}
+  const body={...p,state:'out',at:Date.now()};try{if(S.live)await S.db.collection('presence').doc(S.me).set(body);else{S.presence.set(S.me,body);renderMe()}toast('log_out() · 오늘도 수고했어요')}catch(e){fail(e)}}
+$('#btnIn').addEventListener('click',()=>checkin(false));$('#btnOut').addEventListener('click',checkout);
+const tm=t=>{const d=new Date(t);return `${pad(d.getHours())}:${pad(d.getMinutes())}`};
+function renderMe(){
+  $('#today').textContent=`${TODAY} · ${DOW[new Date().getDay()]}`;
+  const ins=[...S.presence.values()].filter(p=>p.state==='in'&&p.date===TODAY).sort((a,b)=>b.at-a.at);
+  const cnt={calm:0,connect:0,boost:0};ins.forEach(p=>{if(p.zone in cnt)cnt[p.zone]++});
+  $('#occ').innerHTML=['calm','connect','boost'].map(z=>`<div><span class="note"><i class="zd z-${z}"></i> ${z}</span><b>${cnt[z]}</b><span class="note">checked in</span></div>`).join('');
+  $('#who').innerHTML=ins.length?ins.map(p=>`<li><span>${esc(p.team)} <span class="mute">${esc(nm(p.uid))}</span></span><span class="m"><i class="zd z-${esc(p.zone)}"></i> ${esc(p.zone)} · ${tm(p.at)}</span></li>`).join(''):'<li class="empty">아직 캠퍼스에 체크인한 사람이 없어요.</li>';
+  const me=S.presence.get(S.me);
+  $('#meTitle').textContent=me&&me.date===TODAY?(me.state==='in'?`${tm(me.at)}부터 ${me.zone}에서 일하는 중`:`${tm(me.at)} log_out 했어요`):'오늘 아직 체크인하지 않았어요';
+  const mine=[...S.bookings.entries()].filter(([k,b])=>b.uid===S.me&&b.date>=TODAY).sort((a,b)=>(a[1].date+pad(a[1].hour)).localeCompare(b[1].date+pad(b[1].hour)));
+  $('#mine').innerHTML=mine.length?mine.map(([k,b])=>{const R=RESB[b.res]||{n:b.res,room:''};const rm=RB[R.room]||{};const d=new Date(b.date+'T00:00');
+    return `<li class="bk"><button data-k="${esc(k)}"><span><span class="t1">${esc(R.n)}</span><span class="t2">${esc(rm.lv||'')} · ${b.date===TODAY?'today':esc(b.date.slice(5).replace('-','.'))} ${DOW[d.getDay()]} · ${pad(b.hour)}:00–${pad(b.hour+1)}:00</span></span><span class="pill"><i class="zd z-${esc(rm.z||'support')}"></i>${esc(rm.z||'')}</span><span class="m mute">›</span></button></li>`}).join(''):'<li class="empty"><span>예약이 없어요. <a href="#book">Book</a>에서 공간을 골라 보세요.</span></li>';
+  const L=S.commits;
+  $('#log').innerHTML=L.length?L.map(c=>{const d=new Date(c.at);return `<li><span><span class="h">${hash(c.id)}</span> <b class="m" style="font-size:12px;font-weight:500">[${esc(c.tag)}]</b> ${esc(c.msg)}<br><span class="m">${esc(c.team)}${nm(c.uid)?' · '+esc(nm(c.uid)):''} · ${pad(d.getMonth()+1)}.${pad(d.getDate())} ${tm(c.at)}</span></span>${c.uid===S.me||S.owner?`<button class="lnk" data-del="${esc(c.id)}">revert</button>`:''}</li>`}).join(''):'<li class="empty">아직 커밋이 없어요. 오늘의 진행을 첫 커밋으로 남겨 보세요.</li>';
+  names([...ins.map(p=>p.uid),...L.map(c=>c.uid)]);
+}
+function hash(id){let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))>>>0;return h.toString(16).padStart(7,'0').slice(0,7)}
+async function doCommit(){const msg=$('#cmsg').value.trim();if(!msg){$('#cmsg').focus();return}
+  const body={uid:S.me,team:teamOf(),msg:msg.slice(0,120),tag:$('#ctag').value,at:Date.now()};
+  try{if(S.live)await S.db.collection('commits').add(body);else{S.commits.unshift({id:Math.random().toString(16).slice(2),...body});renderMe()}$('#cmsg').value='';toast(`[${body.tag}] committed`)}catch(e){fail(e)}}
+$('#btnCommit').addEventListener('click',doCommit);$('#cmsg').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doCommit()}});
+$('#log').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;try{if(S.live)await S.db.collection('commits').doc(id).delete();else{S.commits=S.commits.filter(c=>c.id!==id);renderMe()}toast('revert 완료')}catch(err){fail(err)}});
+
+/* ================= LOCATION ================= */
+{
+  let m='<rect width="855" height="760" fill="var(--white)"/>';
+  // parks
+  m+='<g fill="#dcebd2"><path d="M430 150 L560 118 L640 150 L640 320 L600 400 L540 430 L478 330 Z"/><path d="M300 300 L385 262 L428 330 L402 368 L350 448 L300 430 Z"/><path d="M250 20 L330 0 L345 120 L270 160 Z" opacity=".7"/></g>';
+  // roads
+  m+='<g fill="none" stroke="var(--line)" stroke-width="5" stroke-linecap="round"><path d="M0 150 L250 130 L330 95 L560 70 L855 60"/><path d="M405 360 L478 425 L470 620 L520 760"/><path d="M80 760 L230 440 L300 300"/><path d="M0 620 L250 560 L470 610 L855 520"/><path d="M640 0 L660 760" stroke-width="7"/><path d="M200 330 L340 250"/></g>';
+  // stream
+  m+='<path d="M855 88 C760 92 640 100 560 112 S420 135 350 170 S292 245 290 330 S282 470 282 560 S300 690 318 760" fill="none" stroke="#a9cbe6" stroke-width="10" stroke-linecap="round"/>';
+  m+='<path d="M628 250 C632 180 626 90 622 0" fill="none" stroke="#a9cbe6" stroke-width="4" opacity=".7"/>';
+  // expressway
+  m+='<path d="M285 0 L358 150 L452 292 L540 428 L622 545 L702 645 L770 760" fill="none" stroke="#efd9ab" stroke-width="26" stroke-linejoin="round"/><path d="M285 0 L358 150 L452 292 L540 428 L622 545 L702 645 L770 760" fill="none" stroke="#d9b978" stroke-width="1" stroke-dasharray="6 6"/>';
+  // IC
+  m+='<g fill="none" stroke="#d9cfb8" stroke-width="5"><ellipse cx="705" cy="660" rx="58" ry="44"/><path d="M620 700 C680 640 760 610 855 560"/></g>';
+  // subway line
+  m+='<path d="M636 0 L652 760" stroke="#b8344a" stroke-width="2" stroke-dasharray="10 6" fill="none"/><rect x="637" y="300" width="14" height="44" rx="4" fill="#b8344a"/>';
+  // distance rays
+  const C=[400,480];
+  const hubs=[[525,520,'서울AI허브 희경빌딩','280m','#e2613b'],[245,470,'서울AI허브 메인센터','400m','#e2613b'],[222,540,'서울AI허브 한국교총','420m','#e2613b'],[262,250,'KT 우면 연구센터','580m','#5aa9c9'],[150,318,'LG Data Factory','620m','#5aa9c9']];
+  m+='<g stroke="currentColor" stroke-opacity=".45" stroke-dasharray="3 4">'+hubs.map(h=>`<line x1="${C[0]}" y1="${C[1]}" x2="${h[0]}" y2="${h[1]}"/>`).join('')+'</g>';
+  // site
+  m+='<path d="M410 362 L476 428 L466 600 L318 538 L352 470 Z" fill="currentColor" fill-opacity=".9"/><circle cx="400" cy="480" r="5" fill="var(--white)"/>';
+  const lab=(x,y,t,d,dot,anchor)=>{const w=t.length*12.5+(d?d.length*7+14:0)+20;const bx=anchor==='l'?x-12-w:x+12;return `<g><circle cx="${x}" cy="${y}" r="6" fill="${dot||'currentColor'}" stroke="var(--white)" stroke-width="2"/><rect x="${bx}" y="${y-13}" width="${w}" height="26" rx="13" fill="var(--white)" stroke="currentColor" stroke-opacity=".25"/><text x="${bx+10}" y="${y+5}" font-size="13" fill="currentColor">${t}${d?`<tspan font-family="Geist Mono,monospace" font-size="11" fill="var(--mute)"> ${d}</tspan>`:''}</text></g>`};
+  m+=hubs.map((h,i)=>lab(h[0],h[1],h[2],h[3],h[4],i===1||i===2?'l':'r')).join('');
+  const tag=(x,y,t,c)=>`<text x="${x}" y="${y}" font-size="13" fill="${c||'var(--mute)'}" text-anchor="middle">${t}</text>`;
+  m+=tag(560,250,'매헌시민의숲','#5b7d4f')+tag(350,410,'서초문화예술공원','#5b7d4f')+tag(470,128,'양재천','#4f87b3')+tag(612,610,'경부고속도로','#a8823b')+tag(705,665,'양재IC','#a8823b');
+  m+=`<g><rect x="660" y="308" width="122" height="26" rx="13" fill="#b8344a"/><text x="721" y="326" text-anchor="middle" font-size="12" fill="#fff">양재시민의숲역</text></g>`;
+  m+=`<text x="16" y="500" font-size="12" fill="var(--mute)">← 삼성전자 서울 R&amp;D캠퍼스</text>`;
+  m+='<g><rect x="322" y="612" width="160" height="30" rx="15" fill="currentColor"/><text x="402" y="632" text-anchor="middle" font-family="Geist Mono,monospace" font-size="12" fill="var(--white)">AI ACADEMY CAMPUS</text></g>';
+  m+='<g transform="translate(810,40)"><path d="M0 -14 L6 6 L0 1 L-6 6Z" fill="currentColor"/><text y="22" text-anchor="middle" font-family="Geist Mono,monospace" font-size="11" fill="currentColor">N</text></g><text x="16" y="745" font-family="Geist Mono,monospace" font-size="10" fill="var(--mute)">schematic · 거리는 대지 중심 기준 직선거리</text>';
+  $('#mapSvg').innerHTML=m;$('#mapSvg').style.color='var(--ink)';
+  $('#cpAddr').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('서울특별시 서초구 바우뫼로12길 70');toast('주소를 복사했어요')}catch(e){toast('서울특별시 서초구 바우뫼로12길 70')}});
+  // site analysis modal
+  const SA={
+    macro:{k:'06 SITE ANALYSIS · MACRO',t:'양재 AI 미래융합혁신특구',img:'img/site-macro.png',b:'<p>서초구 바우뫼로12길 70 (구 더케이서울호텔 부지)</p><ul><li>서초구 양재·우면동 일대 약 40만㎡</li><li>삼성전자, 현대, LG, KT 등 대기업 연구소와 300여 개 중소기업 부설 연구소가 자생적으로 모인 R&amp;D 집적지</li><li>대지는 특구의 한가운데, 업무시설과 GCC Square 사이에 놓인다</li></ul>'},
+    micro:{k:'06 SITE ANALYSIS · MICRO',t:'걸어서 닿는 AI 거점',img:'img/site-micro.png',b:'<p>대지 중심에서의 직선거리</p><ul><li>서울AI허브 희경빌딩 280m</li><li>서울AI허브 메인센터 400m</li><li>서울AI허브 한국교총 420m</li><li>KT 우면 연구센터 580m</li><li>LG Data Factory 620m</li><li>서측 양재천, 북측 서초문화예술공원, 동측 경부고속도로 너머 매헌시민의숲과 양재시민의숲역</li></ul>'},
+    anchor:{k:'ANCHOR · 공공 (서울시)',t:'앵커시설의 한계와 확장',img:'img/site-macro.png',b:'<ul><li>2024년 서울AI허브 개관</li><li>서울시는 해당 시설이 앵커 역할에 한계가 있다고 판단</li><li>허브의 10배 규모(연면적 27만㎡)인 ‘서울 AI 테크시티’ 건설 예정</li><li>AI ACADEMY CAMPUS는 흩어진 허브 거점 사이에서 교육·제작·시연을 맡는 실습 거점</li></ul>'},
+    parcel:{k:'PARCEL · 민간 (교직원공제회) + 공공기여',t:'폐업 호텔 부지의 재개발',img:'img/site-micro.png',b:'<ul><li>폐업한 호텔 부지에 오피스, 호텔, 교육연구시설, 공동주택을 결합한 대규모 인프라 계획</li><li>서울시는 부지 중 일부를 ‘공공기여’로 분류해 공공 인프라 확보</li><li>‘도시 건축 디자인 혁신사업’에 따라 자유로운 디자인 제안 가능</li><li>대지: GCC Square 연계 업무시설 부지 (면적 추후 업데이트)</li></ul>'}
+  };
+  const keys=Object.keys(SA);let cur=0,lastFocus=null;
+  const show=i=>{cur=(i+keys.length)%keys.length;const d=SA[keys[cur]];$('#saK').textContent=d.k;$('#saT').textContent=d.t;$('#saB').innerHTML=d.b;$('#saImg').src=d.img;$('#saImg').alt=d.t+' 분석 도면'};
+  const open=k=>{lastFocus=document.activeElement;show(keys.indexOf(k));$('#saModal').hidden=false;$('#saX').focus()};
+  const close=()=>{$('#saModal').hidden=true;if(lastFocus)lastFocus.focus()};
+  $('#saCards').addEventListener('click',e=>{const b=e.target.closest('[data-sa]');if(b)open(b.dataset.sa)});
+  $('#saX').addEventListener('click',close);$('#saPrev').addEventListener('click',()=>show(cur-1));$('#saNext').addEventListener('click',()=>show(cur+1));
+  $('#saModal').addEventListener('click',e=>{if(e.target.id==='saModal')close()});
+  addEventListener('keydown',e=>{if($('#saModal').hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')show(cur+1);else if(e.key==='ArrowLeft')show(cur-1)});
+}
+
+/* ================= 3D MODEL (architectural line diagram) ================= */
+function makeModel(host,o){
+  if(!window.THREE)return null;
+  let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return null}
+  renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));host.prepend(renderer.domElement);
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,1,3000),root=new THREE.Group();scene.add(root);
+  const INK=new THREE.Color(o.ink||0x1a1a1a);
+  const lineM=op=>new THREE.LineBasicMaterial({color:INK,transparent:true,opacity:op});
+  const seg=(pts,op)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));return new THREE.LineSegments(g,lineM(op))};
+  if(o.grid!==false){const gl=[];for(let i=-30;i<=120;i+=6){gl.push(i,-4.8,-30,i,-4.8,95,-30,-4.8,i,120,-4.8,i)}root.add(seg(gl,.045))}
+  const env=new THREE.Group();root.add(env);
+  const triLine=(y,op)=>{const g=new THREE.BufferGeometry().setFromPoints([...TRI,TRI[0]].map(([x,z])=>new THREE.Vector3(x,y,z)));return new THREE.Line(g,lineM(op))};
+  const lvLines={B1:triLine(-4.8,.55),GF:triLine(0,.22),'2F':triLine(4.4,.18)};Object.values(lvLines).forEach(l=>env.add(l));env.add(triLine(10.6,.1));
+  {const v=[];for(const [x,z] of TRI)v.push(x,-4.8,z,x,10.6,z);env.add(seg(v,.14))}
+  const rp=[];for(let t=0;t<=1.0001;t+=.02){rp.push(new THREE.Vector3(90*(1-t)*.86-1,-4.8+t*12.2,64*t*.86-1))}
+  const ramp=new THREE.Line(new THREE.BufferGeometry().setFromPoints(rp),new THREE.LineDashedMaterial({color:0xe2613b,dashSize:1.2,gapSize:.9}));ramp.computeLineDistances();env.add(ramp);
+  const groups=[];
+  for(const r of ROOMS){
+    const [x0,z0,x1,z1]=r.r,w=x1-x0,d=z1-z0,y0=r.y,y1=r.y+r.h;
+    const geo=new THREE.BoxGeometry(w,r.h,d);geo.translate(x0+w/2,y0+r.h/2,z0+d/2);
+    const base=r.z==='garden'?0xdfe8d6:0xffffff;
+    const mat=new THREE.MeshBasicMaterial({color:base,transparent:true,opacity:1,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+    const mesh=new THREE.Mesh(geo,mat);mesh.userData=r;
+    const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo),lineM(.8));
+    // facade mullions + floor line: drawing detail
+    const v=[];if(r.id!=='GARDEN'){for(let x=x0+3;x<x1-.5;x+=3){v.push(x,y0,z1,x,y1,z1,x,y0,z0,x,y1,z0)}for(let z=z0+3;z<z1-.5;z+=3){v.push(x1,y0,z,x1,y1,z,x0,y0,z,x0,y1,z)}
+      const ym=y0+r.h*.72;v.push(x0,ym,z1,x1,ym,z1,x1,ym,z0,x1,ym,z1)}
+    const det=seg(v,.18);
+    const g=new THREE.Group();g.add(mesh,ed,det);g.userData={r,mesh,ed,det,base};root.add(g);groups.push(g);
+  }
+  let level='all',explode=false,sel=null,hov=null,interacted=false;
+  const off=lv=>explode?{B1:-9,GF:0,'2F':11}[lv]:0;
+  function paint(){
+    for(const g of groups){const r=g.userData.r,gid=r.alias||r.id,vis=level==='all'||r.lv===level,on=sel===gid,hv=hov===gid;
+      g.position.y=off(r.lv);const m=g.userData.mesh.material;
+      m.color.set(on?ZC[r.z]:hv?new THREE.Color(ZC[r.z]).lerp(new THREE.Color(0xffffff),.6):g.userData.base);
+      m.opacity=vis?1:.04;g.userData.ed.material.opacity=vis?(on?1:.75):.05;g.userData.det.material.opacity=vis?.18:0;g.userData.mesh.pickable=vis}
+    for(const [k,l] of Object.entries(lvLines))l.position.y=off(k);
+    ramp.visible=!explode&&level==='all';
+  }
+  const tgt=new THREE.Vector3(34,1,22);let th=o.th??.7,ph=o.ph??.95,rad=190,rad0=190;
+  const upd=()=>{ph=Math.max(.25,Math.min(1.45,ph));rad=Math.max(45,Math.min(360,rad));cam.position.set(tgt.x+rad*Math.sin(ph)*Math.sin(th),tgt.y+rad*Math.cos(ph),tgt.z+rad*Math.sin(ph)*Math.cos(th));cam.lookAt(tgt)};
+  // labels
+  const L=(o.labels||[]).map(l=>{const b=document.createElement('button');b.className='xl';b.type='button';b.textContent=l.t;b.addEventListener('click',()=>{if(l.room)pickRoom(l.room)});o.labelsEl.appendChild(b);return {...l,el:b}});
+  const v3=new THREE.Vector3();
+  function placeLabels(){if(!L.length)return;const W=host.clientWidth,H=host.clientHeight;
+    for(const l of L){const lv=l.lv;const vis=(level==='all'||level===lv)&&(!l.exp||explode);const p=l.p;v3.set(p[0],p[1]+off(lv),p[2]).project(cam);
+      const x=(v3.x+1)/2*W,y=(1-v3.y)/2*H;l.el.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;l.el.style.opacity=vis&&v3.z<1?1:0;l.el.style.pointerEvents=vis?'auto':'none';l.el.classList.toggle('on',l.room===sel)}}
+  const draw=()=>{renderer.render(scene,cam);placeLabels()};
+  let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
+  const size=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();rad0=(w/h<.75?340:w<600?250:w/h>1.6?170:200)*(o.zoom||1);if(!interacted)rad=rad0;upd();draw()};
+  new ResizeObserver(size).observe(host);
+  // idle rotation (explore only)
+  if(o.auto&&!RM){let last=0;const spin=t=>{requestAnimationFrame(spin);if(interacted||!host.offsetParent)return;if(t-last<33)return;last=t;th+=.0025;upd();draw()};requestAnimationFrame(spin)}
+  const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
+  const pick=(cx,cy)=>{const b=renderer.domElement.getBoundingClientRect();mv.set((cx-b.left)/b.width*2-1,-(cy-b.top)/b.height*2+1);ray.setFromCamera(mv,cam);
+    const hit=ray.intersectObjects(groups.map(g=>g.userData.mesh).filter(m=>m.pickable));return hit[0]?hit[0].object.userData:null};
+  function pickRoom(id){if(RB[id]&&RB[id].alias)id=RB[id].alias;sel=id;paint();req();o.onPick&&o.onPick(id)}
+  const cv=renderer.domElement,ptrs=new Map();let down=null,moved=0,pinch=0;
+  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);down=1;moved=0;interacted=true;if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+  cv.addEventListener('pointermove',e=>{
+    if(ptrs.has(e.pointerId)){const p=ptrs.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
+      if(ptrs.size===2){const [a,b]=[...ptrs.values()];const dd=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)rad*=pinch/dd;pinch=dd}else{th-=dx*.006;ph-=dy*.005}
+      upd();req();if(o.tip)o.tip.style.display='none';return}
+    const r=pick(e.clientX,e.clientY),nh=r?(r.alias||r.id):null;if(nh!==hov){hov=nh;paint();req()}
+    cv.style.cursor=r?'pointer':'grab';
+    if(o.tip){const t=o.tip;if(r){const b=host.getBoundingClientRect();t.style.display='block';t.style.left=(e.clientX-b.left)+'px';t.style.top=(e.clientY-b.top)+'px';t.textContent=`${r.n} · ${r.lv}${resOf(r.id).length?' · 예약 가능':''}`}else t.style.display='none'}
+  });
+  const end=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=0;if(down&&moved<6&&e.type==='pointerup'){const r=pick(e.clientX,e.clientY);if(r)pickRoom(r.id)}down=null};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  cv.addEventListener('pointerleave',()=>{if(hov){hov=null;paint();req()}if(o.tip)o.tip.style.display='none'});
+  cv.addEventListener('wheel',e=>{e.preventDefault();interacted=true;rad*=1+Math.sign(e.deltaY)*.08;upd();req()},{passive:false});
+  paint();size();
+  return {
+    setLevel(l){level=l;paint();req()},
+    setExplode(b){explode=b;paint();req()},
+    select(id){sel=id;const r=RB[id];if(r&&level!=='all'&&r.lv!==level)level='all';paint();req();return level},
+    reset(){interacted=false;th=o.th??.7;ph=o.ph??.95;rad=rad0;upd();req()}
+  };
+}
+let bookModel=null,bookInit=false;
+function initModel(){
+  if(bookInit)return;bookInit=true;
+  bookModel=makeModel($('#viewer'),{tip:$('#tip'),onPick:id=>{selectRoom(id);if(innerWidth<960)$('#panel').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}});
+  if(!bookModel){$('#nogl').style.display='grid';return}
+  window.__model={select(id){const lv=bookModel.select(id);if(lv==='all')$$('#lvBtns [data-lv]:not([data-lv=exp])').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.lv==='all')))}};
+  if(S.room)bookModel.select(S.room);
+  let ex=false;
+  $('#lvBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.lv==='exp'){ex=!ex;b.setAttribute('aria-pressed',String(ex));bookModel.setExplode(ex)}
+    else{bookModel.setLevel(b.dataset.lv);$$('#lvBtns [data-lv]:not([data-lv=exp])').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}});
+}
+let xModel=null,xInit=false;
+function initExplore(){
+  if(xInit)return;xInit=true;
+  const top=r=>{const q=RB[r];return [(q.r[0]+q.r[2])/2,q.y+q.h+1.2,(q.r[1]+q.r[3])/2]};
+  const labels=[
+    {t:'B1 · −4.80',lv:'B1',exp:1,p:[78,-4.8,-2]},{t:'GF · ±0.00',lv:'GF',exp:1,p:[78,0,-2]},{t:'2F · +4.40',lv:'2F',exp:1,p:[78,4.4,-2]},
+    {t:'Command Core',lv:'B1',room:'CORE',p:top('CORE')},{t:'Town Hall',lv:'B1',room:'TOWNHALL',p:top('TOWNHALL')},{t:'sleep() · Garden',lv:'B1',room:'GARDEN',p:top('GARDEN')},
+    {t:'Demo Hall',lv:'GF',room:'DEMO',p:top('DEMO')},{t:'LAB',lv:'GF',room:'LAB',p:top('LAB')},{t:'Test Zone',lv:'GF',room:'TEST',p:top('TEST')},
+    {t:'Open Studio',lv:'2F',room:'STUDIO',p:top('STUDIO')},{t:'Mentoring Room',lv:'B1',room:'MENTOR1',p:top('MENTOR2')}
+  ];
+  xModel=makeModel($('#xhost'),{auto:true,labels,labelsEl:$('#xlabels'),th:.55,ph:1.02,zoom:.95,onPick:showX});
+  if(!xModel){$('#xnogl').style.display='grid';return}
+  let ex=false;
+  $('#xexp').addEventListener('click',()=>{ex=!ex;$('#xexp').setAttribute('aria-pressed',String(ex));xModel.setExplode(ex)});
+  $('#xlv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;xModel.setLevel(b.dataset.lv);$$('#xlv button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+}
+function showX(id){
+  if(RB[id]&&RB[id].alias)id=RB[id].alias;const r=RB[id];const c=$('#xcard');c.hidden=false;
+  $('#xcZ').innerHTML=`${r.lv} · <i class="zd z-${r.z}"></i>${r.z==='garden'?'open air':r.z}`;$('#xcN').textContent=r.n;$('#xcK').textContent=r.kr;
+  const bk=resOf(id).length;$('#xcBook').hidden=!bk;$('#xcDrop').hidden=!!bk;$('#xcDrop').textContent=r.nobook?'교육 일정에 따라 함께 사용 · 개인 예약 불가':'예약 없이 이용 · drop-in';$('#xcBook').dataset.go=id;$('#xcList').dataset.id=id;
+}
+function show3D(id){
+  initExplore();if(xModel){xModel.select(id);$$('#xlv button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.lv==='all')))}
+  showX(id);$('#xhost').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
+}
+$('#xcList').addEventListener('click',()=>{const id=$('#xcList').dataset.id;S.sf='all';S.sl='all';$$('#sf .chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.f==='all'||x.dataset.l==='all')));renderSpaces();const el=$('#sp-'+id);if(el){el.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});el.style.boxShadow='0 0 0 2px var(--ink)';setTimeout(()=>el.style.boxShadow='',1600)}});
+
+/* ================= SPLASH ================= */
+let splashDone=false,splashRun=false;
+function showMenu(){if(splashDone)return;splashDone=true;$('#menu').classList.add('on');setTimeout(()=>{const b=$('.opt');if(b&&$('#v-start').classList.contains('on'))b.focus({preventScroll:true})},300)}
+function runSplash(){
+  if(splashRun)return;splashRun=true;
+  const T='AI ACADEMY CAMPUS',el=$('#arg'),pos=$('#edPos');const P=n=>pos.textContent=`Ln 3, Col ${6+n}`;
+  if(RM){el.textContent=T;P(T.length);showMenu();return}
+  let i=0;
+  const wait=(ms,f)=>setTimeout(f,ms);
+  const type=()=>{i++;el.textContent=T.slice(0,i);P(i);if(i<T.length)wait(T[i]===' '?170:70+Math.random()*70,type);else{showMenu();wait(2600,del)}};
+  const del=()=>{i--;el.textContent=T.slice(0,i);P(i);if(i>0)wait(32,del);else wait(1500,type)};
+  wait(1800,type);
+}
+$('#menu').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;go(b.dataset.go)});
+function go(k){if(k==='explore')location.hash='spaces';else if(k==='search')location.hash='home';else if(k==='login')location.hash='me'}
+addEventListener('keydown',e=>{
+  if((e.key==='k'&&(e.metaKey||e.ctrlKey))||(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName))){e.preventDefault();openPal();return}
+  if(!$('#v-start').classList.contains('on')||!$('#pal').hidden)return;
+  if(!splashDone&&(e.key==='Enter'||e.key===' '||e.key==='Escape')){e.preventDefault();showMenu();return}
+  if(e.key==='Enter'&&document.activeElement.classList.contains('opt'))return;
+  if(e.key==='Enter')go('search');else if(e.key==='e'||e.key==='E')go('explore');else if(e.key==='l'||e.key==='L')go('login');
+});
+/* ================= SEARCH PALETTE ================= */
+const PAL=[
+ ...ROOMS.filter(r=>r.z!=='support'&&!r.alias).map(r=>({t:r.n,s:`${r.kr} · ${r.lv}`,k:`${r.n} ${r.kr} ${r.f.join(' ')} ${r.fn} ${r.z}`,act:()=>{selectRoom(r.id);location.hash='book'}})),
+ ...RES.filter(x=>x.room==='LAB').map(x=>({t:x.n,s:'LAB · 장비 예약',k:x.n+' 공작실 장비 프린터 레이저',act:()=>{S.res=x.id;selectRoom('LAB',true);location.hash='book'}})),
+ {t:'프로젝트 목표',s:'Intro · Project goal',k:'goal 목표 운영 임대 공공',h:'intro-goal'},
+ {t:'배경 · 사례',s:'Intro · Background',k:'background 배경 KDT OECD SSAFY 사례',h:'intro-background'},
+ {t:'문제와 전략',s:'Intro · Problem',k:'problem 문제 P1 P2 P3 P4 전략',h:'intro-problem'},
+ {t:'CODE( ) 컨셉',s:'Intro · Concept',k:'concept 컨셉 loop merge indent call 코드 문법',h:'intro-concept'},
+ {t:'사용자와 하루',s:'Intro · Users',k:'user 사용자 교육생 멘토 전문가 하루 시퀀스 바코드',h:'intro-users'},
+ {t:'프로그램',s:'Intro · Program',k:'program 프로그램 면적 비율 boost connect calm',h:'intro-program'},
+ {t:'3D 모형 둘러보기',s:'Spaces',k:'model 모형 3d explore 매스',h:'spaces'},
+ {t:'모든 공간',s:'Spaces',k:'spaces 공간 평면 렌더링',h:'spaces'},
+ {t:'공간 예약',s:'Book',k:'book 예약 reservation',h:'book'},
+ {t:'찾아오는 길',s:'Location',k:'location 위치 주소 지하철 양재 길 site 대지',h:'location'},
+ {t:'체크인 · 내 예약',s:'My campus',k:'log in 로그인 체크인 commit 로그 내 예약',h:'me'}
+];
+let palSel=0,palList=[];
+function openPal(){$('#pal').hidden=false;$('#palQ').value='';palFilter();$('#palQ').focus()}
+function closePal(){$('#pal').hidden=true}
+function palFilter(){const q=$('#palQ').value.trim().toLowerCase();palList=(q?PAL.filter(p=>(p.t+' '+p.s+' '+p.k).toLowerCase().includes(q)):PAL.slice(-7).concat(PAL.slice(0,5))).slice(0,12);palSel=0;
+  $('#palR').innerHTML=palList.length?palList.map((p,i)=>`<li role="option" data-i="${i}" aria-selected="${i===palSel}">${esc(p.t)}<span>${esc(p.s)}</span></li>`).join(''):'<li>결과가 없어요<span>return null;</span></li>'}
+function palGo(i){const p=palList[i];if(!p)return;closePal();if(p.h)location.hash=p.h;else p.act()}
+$('#palQ').addEventListener('input',palFilter);
+$('#palQ').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();palSel=(palSel+(e.key==='ArrowDown'?1:-1)+palList.length)%Math.max(1,palList.length);$$('#palR li').forEach((l,i)=>l.setAttribute('aria-selected',String(i===palSel)))}else if(e.key==='Enter'){e.preventDefault();palGo(palSel)}else if(e.key==='Escape')closePal()});
+$('#palR').addEventListener('click',e=>{const l=e.target.closest('[data-i]');if(l)palGo(+l.dataset.i)});
+$('#pal').addEventListener('click',e=>{if(e.target.id==='pal')closePal()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-pal]'))openPal();const r=e.target.closest('#xcSp');if(r){S.sl='all';S.sf='all'}});
+
+/* ================= BOOKING DETAIL ================= */
+{
+  let cur=null,lastF=null;
+  const text=(k,b)=>{const R=RESB[b.res]||{n:b.res};const rm=RB[R.room]||{};const d=new Date(b.date+'T00:00');const u=S.auth&&USERS[S.auth];
+    const L=['[AI ACADEMY CAMPUS · 공간 예약]',`${R.n}${rm.kr?' ('+rm.kr+')':''} · ${rm.lv||''}`,`${b.date.replace(/-/g,'.')} (${DOW[d.getDay()]}) ${pad(b.hour)}:00–${pad(b.hour+1)}:00`];
+    if(R.seat)L.push(`개인 좌석 · ${b.name||''}`);else{if(b.team&&b.team!=='—')L.push(`팀 ${b.team}`);if(b.note)L.push(`메모 ${b.note}`)}
+    L.push(`예약자 ${u?u.name:(b.name||'나')}`);return L.join('\n')};
+  function open(k){const b=S.bookings.get(k);if(!b)return;cur=k;lastF=document.activeElement;
+    const R=RESB[b.res]||{n:b.res};const rm=RB[R.room]||{};const d=new Date(b.date+'T00:00');
+    $('#bkZ').innerHTML=`${esc(rm.lv||'')} · <i class="zd z-${esc(rm.z||'support')}"></i>${esc(rm.z||'')}`;
+    $('#bkT').textContent=R.n;$('#bkK').textContent=rm.kr||'';
+    const rows=[['날짜',`${b.date.replace(/-/g,'.')} (${DOW[d.getDay()]})`],['시간',`${pad(b.hour)}:00 – ${pad(b.hour+1)}:00`],['공간',`${rm.n||''} · ${rm.lv||''}`]];if(!R.seat&&R.n!==rm.n)rows.push(['예약 항목',R.n]);
+    if(R.seat){rows.push(['유형','개인 좌석'],['사원번호',b.empNo||'—'],['이름',b.name||'—'])}else{rows.push(['팀',b.team||'—'],['메모',b.note||'—'])}
+    rows.push(['예약 시각',new Date(b.at).toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})]);
+    $('#bkDl').innerHTML=rows.map(([a,v])=>`<dt>${esc(a)}</dt><dd>${esc(v)}</dd>`).join('');
+    $('#bkShare').textContent=text(k,b);$('#bkModal').hidden=false;$('#bkX').focus()}
+  const close=()=>{$('#bkModal').hidden=true;cur=null;if(lastF)lastF.focus()};
+  $('#mine').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)open(b.dataset.k)});
+  $('#bkX').addEventListener('click',close);
+  $('#bkModal').addEventListener('click',e=>{if(e.target.id==='bkModal')close()});
+  addEventListener('keydown',e=>{if(!$('#bkModal').hidden&&e.key==='Escape')close()});
+  $('#bkCopy').addEventListener('click',async()=>{const t=$('#bkShare').textContent;try{await navigator.clipboard.writeText(t);toast('공유 문구를 복사했어요 — 팀 채팅에 붙여 넣으세요')}catch(err){const r=document.createRange();r.selectNodeContents($('#bkShare'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);toast('문구를 선택했어요 — Ctrl/⌘+C로 복사하세요')}});
+  $('#bk3d').addEventListener('click',()=>{const b=S.bookings.get(cur);if(!b)return;const R=RESB[b.res];close();location.hash='spaces';setTimeout(()=>show3D(R.room),250)});
+  $('#bkCancel').addEventListener('click',async()=>{const k=cur;if(!k)return;const btn=$('#bkCancel');
+    if(btn.dataset.c!=='1'){btn.dataset.c='1';btn.textContent='한 번 더 누르면 취소돼요';setTimeout(()=>{btn.dataset.c='';btn.textContent='예약 취소'},3000);return}
+    btn.dataset.c='';btn.textContent='예약 취소';
+    try{if(S.live)await S.db.collection('bookings').doc(k).delete();else{S.bookings.delete(k);renderAll()}toast('예약을 취소했어요');close()}catch(err){fail(err)}});
+}
+
+/* ================= LOGIN (demo) ================= */
+const USERS={'2024188296':{name:'이주영',en:'Juyoung Lee',role:'learner'}};
+const AUTH_HOURS=8;
+S.auth=null;try{const a=JSON.parse(localStorage.getItem('wc.auth')||'null');if(a&&USERS[a.id]&&a.exp>Date.now())S.auth=a.id;else localStorage.removeItem('wc.auth')}catch(e){}
+function authValid(){if(!S.auth)return false;try{const a=JSON.parse(localStorage.getItem('wc.auth')||'null');if(a&&a.exp<=Date.now()){S.auth=null;localStorage.removeItem('wc.auth');applyAuth();return false}}catch(e){}return true}
+function applyAuth(){
+  const u=S.auth&&USERS[S.auth];
+  $('#meWho').textContent=u?`${u.name} ${u.en} · ${S.auth}`:'';
+  if(u){if(!$('#empno').value)$('#empno').value=S.auth;if(!$('#ename').value)$('#ename').value=u.name;$('#role').value=u.role}
+}
+$('#lgForm').addEventListener('submit',e=>{
+  e.preventDefault();const v=$('#lgId').value.replace(/\D/g,'');const m=$('#lgMsg');
+  if(!v){m.innerHTML='<span class="err">// error: 사원번호를 입력해 주세요</span>';return}
+  const u=USERS[v];
+  if(!u){m.innerHTML='<span class="err">// error: 등록되지 않은 사원번호예요</span>';const s=$('#v-login');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');$('#lgId').select();return}
+  S.auth=v;try{localStorage.setItem('wc.auth',JSON.stringify({id:v,exp:Date.now()+AUTH_HOURS*3600e3}))}catch(e){}
+  m.innerHTML=`<span class="ok">// welcome, ${esc(u.name)} (${esc(u.en)})</span>`;applyAuth();
+  setTimeout(()=>{location.hash='me'},RM?0:650);
+});
+$('#lgId').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,10)});
+$('#btnLogout').addEventListener('click',()=>{S.auth=null;try{localStorage.removeItem('wc.auth')}catch(e){}applyAuth();toast('로그아웃했어요');location.hash='login'});
+function enterLogin(){$('#lgId').value='';$('#lgMsg').innerHTML='<span class="cmt">// 사원번호 10자리</span>';setTimeout(()=>$('#lgId').focus(),50)}
+applyAuth();
+
+/* ================= BOOT ================= */
+function renderAll(){renderPanel();renderBoard();renderMe()}
+paintZ();setStatus();renderSpaces();S.room='LAB';S.res='LAB-3DP1';renderAll();route();
+setInterval(()=>{renderBoard();renderPanel()},60000);
+addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(a)selectRoom(a.dataset.go)});
+
+(async()=>{
+  let db=null,user=null,assets=null;
+  try{[db,user]=await Promise.all([window.claude?claude.use('db'):null,window.claude?claude.use('user'):null])}catch(e){}
+  if(!db){setStatus();return}
+  S.db=db;S.user=user;
+  try{if(user){const id=await user.id();if(id)S.me=id;S.owner=(await user.isOwner())??false;S.canEdit=(await user.canEdit())??false;const cw=await user.can('data.write');if(cw===false)S.canWrite=false}}catch(e){}
+  try{assets=await claude.use('assets');S.assets=assets}catch(e){}
+  S.live=true;S.bookings=new Map();S.presence=new Map();S.commits=[];setStatus();renderAll();renderSpaces();
+  const to=setTimeout(()=>toast('공유 데이터에 아직 연결되지 않았어요'),10000);const ok=s=>{if(!s.metadata.fromCache)clearTimeout(to)};
+  const err=e=>{clearTimeout(to);if(e&&e.code==='revoked'){S.canWrite=false;setStatus()}};
+  db.collection('bookings').where('date','>=',TODAY).onSnapshot(s=>{ok(s);S.bookings=new Map(s.docs.map(d=>[d.id,d.data()]));renderAll()},err);
+  db.collection('presence').onSnapshot(s=>{ok(s);S.presence=new Map(s.docs.map(d=>[d.id,d.data()]));renderMe()},err);
+  db.collection('commits').orderBy('at','desc').limit(40).onSnapshot(s=>{ok(s);S.commits=s.docs.map(d=>({id:d.id,...d.data()}));renderMe()},err);
+  db.collection('media').onSnapshot(s=>{const m={};for(const d of s.docs){const v=d.data()||{};m[d.id]={};for(const k of ['plan','model','render'])if(typeof v[k]==='string')m[d.id][k]=v[k]}S.media=m;renderSpaces()},()=>{});
+})();
+}
+</script>
+</body>
+</html>

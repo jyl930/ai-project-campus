@@ -339,6 +339,82 @@ body.isfull .top,body.isfull footer{display:none}
 @media (prefers-reduced-motion:reduce){.view.on,.sub.on{animation:none}.cur{animation:none}.toast{transition:none}}
 @media(max-width:960px){.split,.bookg,.meg,.locg,.intro2,.head{grid-template-columns:minmax(0,1fr)}.side{position:static;flex-direction:row;overflow-x:auto}.side a{flex:none}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.viewer{height:460px}}
 @media(max-width:720px){.bar{grid-template-columns:auto minmax(0,1fr)}.nav{position:fixed;left:8px;right:8px;bottom:10px;margin:0;background:var(--white);border-radius:14px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.12);justify-content:space-between}.nav a{padding:8px 10px;font-size:13px}body{padding-bottom:70px}.stats,.feat,.g2,.g3,.sgrid,.occ{grid-template-columns:minmax(0,1fr)}.stats>div{border-right:0;border-bottom:1px solid var(--line);min-height:150px}.g4{grid-template-columns:minmax(0,1fr)}.tr{grid-template-columns:90px minmax(0,1fr) auto}.nodes{aspect-ratio:1060/420}.map{min-height:420px}.viewer .hint{display:none}}
+/* ================= FLOOR PLAN (Spaces tab) ================= */
+.plan{margin-top:56px}
+.plan-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.plan-hd .m{font-size:12px}
+.plan-hd h2{margin-top:8px}
+.plan-lv{display:flex;gap:4px;background:var(--white);padding:4px;border-radius:999px;box-shadow:0 0 0 1px var(--line)}
+.plan-lv button{border:0;background:transparent;border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:baseline;gap:8px;font:13px var(--mono)}
+.plan-lv button b{font:800 15px var(--dot);letter-spacing:.02em}
+.plan-lv button span{color:var(--mute);font-size:11px}
+.plan-lv button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.plan-lv button[aria-selected=true] span{color:inherit;opacity:.65}
+.plan-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+.plan-stage{position:relative;background:var(--card);border-radius:20px;padding:clamp(14px,2.4vw,34px);overflow:hidden}
+.plan-box{position:relative;width:100%;aspect-ratio:910/960;max-height:min(820px,86vh);margin:0 auto}
+.plan-art{position:absolute;inset:0}
+.plan-art svg{width:100%;height:100%;display:block;animation:plIn .35s ease}
+@keyframes plIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.plan-art .pl-rm{cursor:pointer}
+.plan-art .plan-err{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);font:13px var(--mono)}
+.plan-tag{position:absolute;left:clamp(14px,2.4vw,34px);top:clamp(12px,2vw,28px);z-index:3;pointer-events:none}
+.plan-tag .dotf{display:block;font-size:clamp(40px,6vw,72px);line-height:.9}
+.plan-tag .m{display:block;margin-top:8px;font-size:12px;color:var(--mute)}
+.plan-ns{position:absolute;right:clamp(14px,2.4vw,34px);bottom:clamp(12px,2vw,26px);z-index:3;display:flex;align-items:flex-end;gap:16px;color:var(--ink);pointer-events:none}
+.plan-sb{font:10px var(--mono);color:var(--mute)}
+.plan-sb i{display:block;height:5px;border:1px solid var(--ink);border-top:0;margin-bottom:5px;background:linear-gradient(90deg,var(--ink) 0 50%,transparent 50%) bottom/100% 2px no-repeat}
+.plan-sb span{display:flex;justify-content:space-between}
+/* pins */
+.plan-pins{position:absolute;inset:0;z-index:2;pointer-events:none}
+.pin{position:absolute;transform:translate(-11px,-11px);display:flex;align-items:center;gap:6px;border:0;background:none;padding:0;cursor:pointer;pointer-events:auto;color:var(--ink)}
+.pin i{position:relative;width:22px;height:22px;border-radius:50%;background:var(--white);box-shadow:0 0 0 1px var(--line),0 2px 6px rgba(0,0,0,.06);display:grid;place-items:center;font:500 10px var(--mono);font-style:normal;flex:none;transition:transform .15s,background .15s}
+.pin i:after{content:"";position:absolute;right:-2px;top:-2px;width:7px;height:7px;border-radius:50%;background:var(--pz,var(--soft));box-shadow:0 0 0 1.5px var(--card)}
+.pin span{font:500 12px var(--sans);white-space:nowrap;background:var(--white);padding:2px 8px;border-radius:999px;box-shadow:0 0 0 1px var(--line);opacity:0;transform:translateX(-4px);transition:.15s;pointer-events:none}
+.pin.big span{opacity:1;transform:none}
+.pin:hover i,.pin.hot i{transform:scale(1.12)}
+.pin:hover span,.pin.hot span,.pin.sel span{opacity:1;transform:none}
+.pin.sel i{background:var(--ink);color:var(--bg);box-shadow:none}
+.pin.up i{border:1px dashed var(--ink);box-shadow:none;background:var(--card)}
+.pin:focus-visible{outline:none}.pin:focus-visible i{box-shadow:0 0 0 2px var(--ink)}
+.pin[data-z=calm]{--pz:var(--calm)}.pin[data-z=connect]{--pz:var(--conn)}.pin[data-z=boost]{--pz:var(--boost)}.pin[data-z=garden]{--pz:var(--garden)}
+/* side */
+.plan-side{display:flex;flex-direction:column;gap:14px}
+.plan-key{background:var(--card);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font:12px var(--mono);color:var(--mute)}
+.plan-key span{display:flex;align-items:center;gap:8px}
+.plan-key .sw{width:14px;height:10px;border-radius:3px;flex:none}
+.plan-key .sw.calm{background:color-mix(in srgb,var(--calm) 40%,transparent)}
+.plan-key .sw.connect{background:color-mix(in srgb,var(--conn) 40%,transparent)}
+.plan-key .sw.boost{background:color-mix(in srgb,var(--boost) 40%,transparent)}
+.plan-key .sw.garden{background:color-mix(in srgb,var(--garden) 55%,transparent)}
+.plan-key .sw.loop{background:color-mix(in srgb,var(--spark) 22%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--spark) 55%,transparent)}
+.plan-key .sw.core{background:var(--ink)}
+.plan-list{list-style:none;margin:0;padding:6px;background:var(--card);border-radius:18px;max-height:600px;overflow:auto}
+.plan-list button{width:100%;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;border:0;background:none;text-align:left;padding:9px 10px;border-radius:12px;cursor:pointer}
+.plan-list button:hover,.plan-list button.hot{background:var(--white)}
+.plan-list button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.plan-list button[aria-pressed=true] .kr,.plan-list button[aria-pressed=true] .el{color:inherit;opacity:.7}
+.plan-list .no{font:11px var(--mono);color:var(--mute)}
+.plan-list button[aria-pressed=true] .no{color:inherit}
+.plan-list b{font-weight:500;font-size:14px;display:flex;align-items:center;gap:7px}
+.plan-list .kr{display:block;font-size:12px;color:var(--mute);margin-top:1px}
+.plan-list .el{font:11px var(--mono);color:var(--mute)}
+.plan-card{background:var(--white);border-radius:18px;padding:18px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.plan-card h3{margin-top:10px}
+.plan-card .fn{font:12px var(--mono);color:var(--spark);margin-top:6px}
+.plan-card ul{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.plan-card li{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--card)}
+.plan-card .meta{display:flex;gap:22px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.plan-card .meta span{display:block;font:11px var(--mono);color:var(--mute)}
+.plan-card .meta strong{font-weight:500;font-size:14px}
+.plan-card .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.plan-card .thumb{margin-top:14px;background:var(--card);border-radius:12px;padding:10px}
+.plan-card .thumb svg{width:100%;height:auto;display:block;max-height:220px}
+.plan-foot{margin-top:14px}
+@media(max-width:960px){.plan-grid{grid-template-columns:minmax(0,1fr)}.plan-list{max-height:none}.pin.big span{opacity:0}.pin.sel span{opacity:1}}
+@media(max-width:560px){.plan-lv{width:100%;justify-content:space-between}.plan-lv button{padding:0 12px;flex:1;justify-content:center}.pin i{width:20px;height:20px;font-size:9px}.plan-ns{gap:10px}.plan-key{grid-template-columns:1fr}}
+@media print{.plan-lv,.plan-list,.plan-card .acts{display:none}}
+
 </style>
 </head>
 <body>
@@ -590,6 +666,40 @@ body.isfull .top,body.isfull footer{display:none}
     </div>
     <div class="nogl" id="xnogl">3D 모형을 불러오지 못했어요. 아래 목록에서 공간을 볼 수 있어요.</div>
   </div>
+  <!-- FLOOR PLAN -->
+  <div class="plan" id="plan">
+    <div class="plan-hd">
+      <div><span class="m mute">// plan(level) · 12W · 2026.12.08</span><h2>Floor plan <span class="g">B1 → GF → 2F, 하나의 램프 루프</span></h2></div>
+      <div class="plan-lv" id="planLv" role="tablist" aria-label="층 선택">
+        <button role="tab" data-lv="B1" aria-selected="true"><b>B1</b><span>−4.80</span></button>
+        <button role="tab" data-lv="GF" aria-selected="false"><b>GF</b><span>±0.00</span></button>
+        <button role="tab" data-lv="2F" aria-selected="false"><b>2F</b><span>+4.40</span></button>
+      </div>
+    </div>
+    <div class="plan-grid">
+      <div class="plan-stage">
+        <div class="plan-tag"><span class="dotf" id="planBig">B1</span><span class="m" id="planFl">FL −4.80 ~ −1.20</span></div>
+        <div class="plan-box" id="planBox">
+          <div class="plan-art" id="planArt"></div>
+          <div class="plan-pins" id="planPins"></div>
+        </div>
+        <div class="plan-ns" aria-hidden="true">
+          <div class="plan-sb" id="planSb"><i></i><span><b style="font-weight:400">0</b><b style="font-weight:400">10</b><b style="font-weight:400">20 m</b></span></div>
+          <svg width="26" height="40" viewBox="0 0 26 40" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M13 6 5 34l8-6 8 6z"/><path d="M13 6v22l8 6z" fill="currentColor"/><text x="13" y="4" text-anchor="middle" font-size="8" font-family="var(--mono)" fill="currentColor" stroke="none">N</text></svg>
+        </div>
+      </div>
+      <aside class="plan-side">
+        <div class="plan-key">
+          <span><i class="sw calm"></i>calm</span><span><i class="sw connect"></i>connect</span>
+          <span><i class="sw boost"></i>boost</span><span><i class="sw garden"></i>garden</span>
+          <span><i class="sw loop"></i>loop · ramp</span><span><i class="sw core"></i>wall · core</span>
+        </div>
+        <ol class="plan-list" id="planList"></ol>
+        <div class="plan-card" id="planCard" hidden></div>
+      </aside>
+    </div>
+    <p class="note plan-foot">평면은 Rhino 12W_PLAN_clean(2026.12.08) 기준이에요. 주황 띠는 B1 −4.80에서 2F +6.40까지 이어지는 램프 루프, 숫자는 랜딩 레벨(FL)이에요.</p>
+  </div>
   <div class="filters" id="sf" style="margin-top:40px">
     <button class="chip" data-f="all" aria-pressed="true">All</button>
     <button class="chip" data-f="calm" aria-pressed="false"><i class="zd z-calm"></i>Calm</button>
@@ -777,7 +887,7 @@ function route(){
   $$('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+h||(h==='intro'&&a.getAttribute('href')==='#intro'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(sub){$$('.sub').forEach(s=>s.classList.toggle('on',s.id==='s-'+sub));$$('#side a').forEach(a=>a.setAttribute('aria-current',String(a.dataset.s===sub)))}
   if(h==='book')initModel();
-  if(h==='spaces')initExplore();
+  if(h==='spaces'){initExplore();initPlan()}
   if(h==='start')runSplash();
   if(h==='login')enterLogin();
   closePal();
@@ -927,7 +1037,7 @@ function renderSpaces(){
       <div class="media">${S.canEdit&&S.assets?`<button class="up" data-up="render">${m.render?'렌더링 바꾸기':'렌더링 올리기'}</button>`:''}${media}</div>
       <div class="body">
         <div class="row"><div><h3>${esc(r.n)}</h3><div class="kr">${esc(r.kr)}</div></div><div style="display:flex;gap:6px"><span class="pill">${r.lv}</span><span class="pill"><i class="zd z-${r.z}"></i>${r.z==='garden'?'open air':r.z}</span></div></div>
-        <div class="cta">${res.length?`<a class="btn" href="#book" data-go="${r.id}">예약하기</a>`:`<span class="note" style="align-self:center">${r.nobook?'교육 일정에 따라 함께 사용 · 개인 예약 불가':'예약 없이 이용 · drop-in'}</span>`}<button class="btn light" data-x3d="${r.id}">3D에서 보기</button></div>
+        <div class="cta">${res.length?`<a class="btn" href="#book" data-go="${r.id}">예약하기</a>`:`<span class="note" style="align-self:center">${r.nobook?'교육 일정에 따라 함께 사용 · 개인 예약 불가':'예약 없이 이용 · drop-in'}</span>`}<button class="btn light" data-x3d="${r.id}">3D에서 보기</button><button class="btn light" data-plan="${r.id}">평면</button></div>
       </div></article>`}).join(''):'<p class="empty">조건에 맞는 공간이 없어요.</p>';
 }
 $('#sf').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
@@ -938,6 +1048,7 @@ let upTarget=null;
 $('#sgrid').addEventListener('click',e=>{
   const card=e.target.closest('.sp');if(!card)return;const id=card.dataset.id;
   const x=e.target.closest('[data-x3d]');if(x){show3D(x.dataset.x3d);return}
+  const pl=e.target.closest('[data-plan]');if(pl){planFocus(pl.dataset.plan);return}
   const u=e.target.closest('[data-up]');if(u){upTarget={id,tab:u.dataset.up};$('#fileIn').click();return}
   const g=e.target.closest('[data-go]');if(g){selectRoom(g.dataset.go)}
 });
@@ -1222,6 +1333,90 @@ function show3D(id){
   showX(id);$('#xhost').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
 }
 $('#xcList').addEventListener('click',()=>{const id=$('#xcList').dataset.id;S.sf='all';S.sl='all';$$('#sf .chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.f==='all'||x.dataset.l==='all')));renderSpaces();const el=$('#sp-'+id);if(el){el.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});el.style.boxShadow='0 0 0 2px var(--ink)';setTimeout(()=>el.style.boxShadow='',1600)}});
+
+/* ================= FLOOR PLAN ================= */
+const PLAN={"view":[910.0,960.0],"pins":{"B1":[{"id":"LOBBY","z":"connect","label":"Check-in Lobby","area":157,"pts":[[28.11,51.51]]},{"id":"REST","z":"calm","label":"Rest Lounge","area":147,"pts":[[40.92,66.81]]},{"id":"MENTOR1","z":"connect","label":"Mentoring 1","area":22,"pts":[[38.61,43.36]]},{"id":"MENTOR2","z":"connect","label":"Mentoring 2","area":23,"pts":[[42.77,39.95]]},{"id":"SEMINAR","z":"calm","label":"Seminar Room","area":66,"pts":[[50.47,31.13]]},{"id":"MENTOR3","z":"connect","label":"Mentoring 3","area":28,"pts":[[58.47,27.16]]},{"id":"TOWNHALL","z":"connect","label":"Town Hall","area":299,"pts":[[58.53,45.39]]},{"id":"GARDEN","z":"garden","label":"Sunken Garden","area":71,"pts":[[54.38,57.52]]},{"id":"CORE","z":"connect","label":"Command Core","area":763,"pts":[[76.9,38.64]]},{"id":"STAFF","z":"support","label":"Staff Office","area":294,"pts":[[78.05,20.99]]}],"GF":[{"id":"CORNER","z":"connect","label":"Corner Lounge","area":132,"pts":[[35.25,50.15]]},{"id":"CLASSB","z":"calm","label":"Classroom B","area":75,"pts":[[36.63,59.35]]},{"id":"CLASSA","z":"calm","label":"Classroom A","area":113,"pts":[[43.81,68.45]]},{"id":"DEMO","z":"connect","label":"Demo Hall","area":269,"pts":[[60.86,83.14]]},{"id":"TEST","z":"boost","label":"Test Zone","area":141,"pts":[[78.46,70.26]]},{"id":"TOOL","z":"boost","label":"Tool & Material","area":140,"pts":[[79.56,58.59]]},{"id":"MAKER","z":"boost","label":"Maker Commons","area":58,"pts":[[79.84,50.26]]},{"id":"LAB","z":"boost","label":"LAB","area":266,"pts":[[80.35,35.59]]},{"id":"NELOUNGE","z":"connect","label":"NE Corner Lounge","area":215,"pts":[[80.94,20.94]]}],"2F":[{"id":"LOUNGE2","z":"connect","label":"Campfire Lounge","area":163,"pts":[[34.87,58.64]]},{"id":"MEETL","z":"boost","label":"Meeting Room L","area":38,"pts":[[24.64,51.1]]},{"id":"MEET","z":"boost","label":"Meeting Rooms","area":104,"pts":[[33.19,39.36],[42.56,31.8],[51.89,24.18],[62.93,27.14],[44.22,42.37],[53.58,34.77]]},{"id":"OFFICE","z":"calm","label":"Shared Office","area":104,"pts":[[43.89,69.13]]},{"id":"GALLERY","z":"connect","label":"Alumni Gallery","area":271,"pts":[[64.66,79.99]]},{"id":"PSTUDIO","z":"boost","label":"Project Studio","area":140,"pts":[[79.56,58.59]]},{"id":"STEPDINING","z":"connect","label":"Step Dining / Cafe","area":108,"pts":[[80.41,38.62]]},{"id":"KITCHEN","z":"support","label":"Kitchen","area":64,"pts":[[82.42,31.06]]},{"id":"CAFE","z":"connect","label":"Cafeteria","area":298,"pts":[[80.93,20.73]]}]},"studio":{"id":"STUDIO","z":"calm","label":"Open Studio","pts":[[49.29,64.93]]}};
+const PLAN_LV={B1:{fl:'FL −4.80 ~ −1.20'},GF:{fl:'FL −1.20 ~ +1.50'},'2F':{fl:'FL +2.20 ~ +6.40  ·  STUDIO +7.40'}};
+// spaces drawn on the plan that are not bookable rooms in ROOMS
+const PLAN_X={
+ NELOUNGE:{n:'NE Corner Lounge',kr:'NE 코너 라운지 · 스태프 데스크',el:'−1.20',fn:'merge()'},
+ TOOL:{n:'Tool & Material Room',kr:'공구 · 재료실',el:'−0.40',fn:'run.build'},
+ CAFE:{n:'Cafeteria',kr:'카페테리아',el:'+3.60',fn:'merge()'},
+ KITCHEN:{n:'Kitchen',kr:'주방',el:'+3.60',fn:'—'},
+ STEPDINING:{n:'Step Dining / Cafe',kr:'스텝 다이닝 · 카페',el:'+4.30',fn:'merge()'},
+ PSTUDIO:{n:'Project Studio',kr:'프로젝트 스튜디오',el:'+5.00',fn:'run.build',f:['팀 베이 A–D','이동식 핀업 파티션','랩 뷰 벤치']},
+ GALLERY:{n:'Alumni Gallery',kr:'알럼나이 갤러리',el:'+6.40',fn:'commit',f:['졸업 작품 아카이브','코호트 01–05']},
+ MEETL:{n:'Meeting Room L',kr:'미팅룸 L · 12인',el:'+5.60',fn:'call(team)'},
+ MEET:{n:'Meeting Rooms ×6',kr:'미팅룸 6실 · 4–6인',el:'+2.20 ~ +3.60',fn:'call(team)'}
+};
+// net areas as noted on the 12W drawing
+const PLAN_AREA={LOBBY:168,STAFF:306,MENTOR1:45,MENTOR2:45,MENTOR3:53,SEMINAR:71,CORNER:98,CLASSB:80,CLASSA:120,DEMO:313,TEST:148,TOOL:145,MAKER:60,LAB:274,NELOUNGE:222};
+const PL={lv:'B1',sel:null,svg:{},init:false};
+const PLAN_NAME={MENTOR1:['Mentoring 1','멘토링룸 1'],MENTOR2:['Mentoring 2','멘토링룸 2'],MENTOR3:['Mentoring 3','멘토링룸 3'],LOUNGE2:['Upper Lounge','캠프파이어 라운지 · 보이드 조망']};
+function plMeta(id){const r=RB[id];if(r){const nm=PLAN_NAME[id];return{...r,...(nm?{n:nm[0],kr:nm[1]}:{}),book:true}}const x=PLAN_X[id];return x?{id,z:(plPin(id)||{}).z||'connect',lv:plLevelOf(id),...x}:null}
+function plPin(id){for(const lv in PLAN.pins){const p=PLAN.pins[lv].find(q=>q.id===id);if(p)return p}return null}
+function plLevelOf(id){if(id==='STUDIO')return '2F';for(const lv in PLAN.pins)if(PLAN.pins[lv].some(q=>q.id===id))return lv;return RB[id]?RB[id].lv:null}
+async function plSvg(name){
+  if(PL.svg[name])return PL.svg[name];
+  const t=await fetch(`plans/plan-${name.toLowerCase()}.svg`).then(r=>{if(!r.ok)throw r.status;return r.text()});
+  return PL.svg[name]=t;
+}
+function initPlan(){
+  if(PL.init||!PLAN)return;PL.init=true;
+  $('#planLv').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(b)planShow(b.dataset.lv)});
+  $('#planLv').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const L=['B1','GF','2F'];const i=(L.indexOf(PL.lv)+(e.key==='ArrowRight'?1:2))%3;planShow(L[i]);$(`#planLv [data-lv="${L[i]}"]`).focus()});
+  const hot=(id,on)=>{if(!id)return;$$(`#planArt .pl-rm[data-id="${id}"]`).forEach(p=>p.classList.toggle('hot',on));$$(`#planPins .pin[data-id="${id}"],#planList button[data-id="${id}"]`).forEach(p=>p.classList.toggle('hot',on))};
+  for(const sel of ['#planArt','#planPins','#planList']){
+    const el=$(sel);
+    el.addEventListener('mouseover',e=>{const t=e.target.closest('[data-id]');if(t)hot(t.dataset.id,true)});
+    el.addEventListener('mouseout',e=>{const t=e.target.closest('[data-id]');if(t)hot(t.dataset.id,false)});
+    el.addEventListener('click',e=>{const t=e.target.closest('[data-id]');if(t)planSelect(t.dataset.id)});
+  }
+  addEventListener('resize',plSb);
+  planShow('B1');
+  setTimeout(()=>['GF','2F','studio'].forEach(n=>plSvg(n).catch(()=>{})),1200);
+}
+function plSb(){const b=$('#planBox'),s=$('#planSb');if(b&&s)s.style.width=(b.clientWidth*200/PLAN.view[0])+'px'}
+async function planShow(lv,keepSel){
+  PL.lv=lv;$$('#planLv [data-lv]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.lv===lv)));
+  $('#planBig').textContent=lv;$('#planFl').textContent=PLAN_LV[lv].fl;
+  if(!keepSel){PL.sel=null;$('#planCard').hidden=true}
+  const pins=PLAN.pins[lv].slice();if(lv==='2F')pins.push(PLAN.studio);
+  $('#planPins').innerHTML=pins.map((p,i)=>{const m=plMeta(p.id)||{n:p.label};const big=(PLAN_AREA[p.id]||p.area||0)>=90||p.id==='STUDIO';
+    return p.pts.map(([x,y],k)=>`<button class="pin${big&&k===0?' big':''}${p.id==='STUDIO'?' up':''}" data-id="${p.id}" data-z="${p.z}" style="left:${x}%;top:${y}%" aria-label="${esc(m.n)}"><i>${p.id==='STUDIO'?'↑':String(i+1).padStart(2,'0')}</i><span>${esc(m.n)}</span></button>`).join('')}).join('');
+  $('#planList').innerHTML=pins.map((p,i)=>{const m=plMeta(p.id)||{n:p.label,kr:''};
+    return `<li><button data-id="${p.id}" aria-pressed="false"><span class="no">${p.id==='STUDIO'?'↑':String(i+1).padStart(2,'0')}</span><span><b><i class="zd z-${p.z}"></i>${esc(m.n)}</b><span class="kr">${esc(m.kr||'')}</span></span><span class="el">${esc(m.el||'')}</span></button></li>`}).join('');
+  try{const t=await plSvg(lv);if(PL.lv!==lv)return;$('#planArt').innerHTML=t}
+  catch(err){$('#planArt').innerHTML='<div class="plan-err">평면 파일을 불러오지 못했어요<br>plans/plan-'+lv.toLowerCase()+'.svg</div>'}
+  plSb();if(PL.sel)plMark(PL.sel);
+}
+function plMark(id){
+  $$('#planArt .pl-rm').forEach(p=>p.classList.toggle('sel',p.dataset.id===id));
+  $$('#planPins .pin').forEach(p=>p.classList.toggle('sel',p.dataset.id===id));
+  $$('#planList button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));
+}
+async function planSelect(id){
+  const m=plMeta(id);if(!m)return;PL.sel=id;plMark(id);
+  const book=m.book&&resOf(m.alias||id).length,area=PLAN_AREA[id];
+  const c=$('#planCard');c.hidden=false;
+  c.innerHTML=`<button class="xx" aria-label="닫기" id="planX">×</button>
+    <div style="display:flex;gap:6px"><span class="pill"><i class="zd z-${m.z}"></i>${m.z==='garden'?'open air':m.z}</span><span class="pill">${m.lv||PL.lv} · ${esc(m.el||'')}</span></div>
+    <h3>${esc(m.n)}</h3><p class="info">${esc(m.kr||'')}</p>${m.fn&&m.fn!=='—'?`<div class="fn">${esc(m.fn)}</div>`:''}
+    ${m.f&&m.f.length?`<ul>${m.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+    <div class="meta">${area?`<div><span>AREA</span><strong>${area} m²</strong></div>`:''}${m.cap?`<div><span>CAPACITY</span><strong>${esc(m.cap)}</strong></div>`:''}<div><span>LEVEL</span><strong>FL ${esc(m.el||'')}</strong></div></div>
+    ${id==='STUDIO'?'<div class="thumb" id="planThumb"></div>':''}
+    <div class="acts">${book?`<button class="btn" data-pbook="${id}">예약하기</button>`:m.book?`<span class="note" style="align-self:center">${m.nobook?'교육 일정에 따라 사용 · 개인 예약 불가':'예약 없이 이용 · drop-in'}</span>`:''}${m.book?`<button class="btn light" data-p3d="${m.alias||id}">3D에서 보기</button>`:''}</div>`;
+  $('#planX').onclick=()=>{c.hidden=true;PL.sel=null;plMark(null)};
+  const b=c.querySelector('[data-pbook]');if(b)b.onclick=()=>{if(m.alias){S.res=id;selectRoom(id,true)}else selectRoom(id);location.hash='book'};
+  const x=c.querySelector('[data-p3d]');if(x)x.onclick=()=>show3D(x.dataset.p3d);
+  if(id==='STUDIO')plSvg('studio').then(t=>{const th=$('#planThumb');if(th)th.innerHTML=t+'<p class="note" style="margin-top:8px">OPEN STUDIO PARTIAL PLAN · +7.40 · 1:250</p>'}).catch(()=>{});
+  if(matchMedia('(max-width:960px)').matches)c.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});
+}
+function planFocus(id){
+  const lv=plLevelOf(id);if(!lv)return;initPlan();
+  $('#plan').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+  if(PL.lv!==lv){PL.sel=id;planShow(lv,true).then(()=>planSelect(id))}else planSelect(id);
+}
 
 /* ================= SPLASH ================= */
 let splashDone=false,splashRun=false;

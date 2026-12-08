@@ -141,6 +141,7 @@ td.m,th.m{white-space:nowrap}
 .media .tabs button{font:12px var(--mono);border:0;border-radius:999px;padding:5px 10px;background:var(--card);cursor:pointer;min-height:30px}
 .media .tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .media .up{position:absolute;right:10px;top:10px;z-index:2;font:12px var(--mono);border:0;border-radius:999px;padding:5px 10px;background:var(--white);box-shadow:0 0 0 1px var(--line);cursor:pointer;min-height:30px}
+.media .rtag{position:absolute;left:10px;bottom:10px;z-index:2;font-size:11px;background:rgba(17,17,17,.62);color:#fff;padding:3px 9px;border-radius:999px}
 .media .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--soft);font:13px var(--mono);background:repeating-linear-gradient(135deg,transparent 0 9px,var(--faint) 9px 10px)}
 .sp .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
 .sp .row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
@@ -294,7 +295,7 @@ body.isfull .top,body.isfull footer{display:none}
 .xcard{position:absolute;right:16px;top:64px;z-index:4;width:min(320px,calc(100% - 32px));background:var(--white);border-radius:14px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
 .xcard ul{list-style:none;margin:10px 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:5px}
 .xcard li{font-size:12px;background:var(--card);border-radius:7px;padding:3px 8px}
-.xx{position:absolute;right:8px;top:6px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--mute);min-width:36px;min-height:36px}
+.xx{position:absolute;right:8px;top:6px;z-index:2;border-radius:50%;border:0;background:var(--white);font-size:20px;cursor:pointer;color:var(--mute);min-width:36px;min-height:36px}
 .explore .nogl{position:absolute;inset:0;display:none;place-items:center;color:var(--mute);font:13px var(--mono)}
 /* palette */
 .pal{position:fixed;inset:0;z-index:60;background:rgba(10,10,12,.5);display:grid;place-items:start center;padding-top:12vh}
@@ -661,7 +662,7 @@ body.isfull .top,body.isfull footer{display:none}
     <div class="xmeta"><div><span><i class="zd z-calm"></i> calm</span><span><i class="zd z-connect"></i> connect</span><span><i class="zd z-boost"></i> boost</span></div></div>
     <div class="xcard" id="xcard" hidden>
       <button class="xx" aria-label="닫기" onclick="this.parentElement.hidden=true">×</button>
-      <span class="pill" id="xcZ"></span><h3 id="xcN" style="margin-top:10px"></h3><p class="info" id="xcK"></p>
+      <img id="xcImg" alt="" hidden style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:0 0 12px;display:block"><span class="pill" id="xcZ"></span><h3 id="xcN" style="margin-top:10px"></h3><p class="info" id="xcK"></p>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"><a class="btn" href="#book" id="xcBook" data-go="">예약하기</a><span class="note" id="xcDrop" style="align-self:center">예약 없이 이용 · drop-in</span><button class="btn light" id="xcList">목록에서 보기</button></div>
     </div>
     <div class="nogl" id="xnogl">3D 모형을 불러오지 못했어요. 아래 목록에서 공간을 볼 수 있어요.</div>
@@ -1028,11 +1029,13 @@ function setStatus(){
 }
 
 /* ================= SPACES ================= */
+// static renders shipped with the site (an uploaded render from 'media' takes priority)
+const RENDERS={CORE:{src:'img/renders/command-core.jpg',alt:'Command Core 렌더링 초안: 타운홀 계단식 좌석 옆, 원형 라운지 좌석으로 둘러싼 체크인·예약 키오스크와 현황 디스플레이'}};
 function renderSpaces(){
   const list=ROOMS.filter(r=>r.z!=='support'&&!r.alias&&(S.sf==='all'||r.z===S.sf)&&(S.sl==='all'||r.lv===S.sl));
   $('#sgrid').innerHTML=list.length?list.map(r=>{
     const m=S.media[r.id]||{};const res=resOf(r.id);
-    const media=m.render?`<img src="/_blob/${encodeURIComponent(m.render)}" alt="${esc(r.n)} 렌더링" loading="lazy">`:`<div class="ph">RENDER<br>이미지 준비 중</div>`;
+    const media=m.render?`<img src="/_blob/${encodeURIComponent(m.render)}" alt="${esc(r.n)} 렌더링" loading="lazy">`:RENDERS[r.id]?`<img src="${RENDERS[r.id].src}" alt="${esc(RENDERS[r.id].alt)}" loading="lazy"><span class="rtag m">render · draft</span>`:`<div class="ph">RENDER<br>이미지 준비 중</div>`;
     return `<article class="sp" data-id="${r.id}" id="sp-${r.id}">
       <div class="media">${S.canEdit&&S.assets?`<button class="up" data-up="render">${m.render?'렌더링 바꾸기':'렌더링 올리기'}</button>`:''}${media}</div>
       <div class="body">
@@ -1325,6 +1328,7 @@ function initExplore(){
 }
 function showX(id){
   if(RB[id]&&RB[id].alias)id=RB[id].alias;const r=RB[id];const c=$('#xcard');c.hidden=false;
+  {const im=$('#xcImg'),m=(S.media[id]||{}).render,R=RENDERS[id];if(m||R){im.src=m?'/_blob/'+encodeURIComponent(m):R.src;im.alt=R?R.alt:r.n+' 렌더링';im.hidden=false}else{im.hidden=true;im.removeAttribute('src')}}
   $('#xcZ').innerHTML=`${r.lv} · <i class="zd z-${r.z}"></i>${r.z==='garden'?'open air':r.z}`;$('#xcN').textContent=r.n;$('#xcK').textContent=r.kr;
   const bk=resOf(id).length;$('#xcBook').hidden=!bk;$('#xcDrop').hidden=!!bk;$('#xcDrop').textContent=r.nobook?'교육 일정에 따라 함께 사용 · 개인 예약 불가':'예약 없이 이용 · drop-in';$('#xcBook').dataset.go=id;$('#xcList').dataset.id=id;
 }

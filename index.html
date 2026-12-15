@@ -1291,7 +1291,7 @@ function makeModel(host,o){
   const prism=(poly,y,h)=>{const sh=new THREE.Shape(poly.map(([x,z])=>new THREE.Vector2(x,-z)));const g=new THREE.ExtrudeGeometry(sh,{depth:h,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,y,0);return g};
   if(o.grid!==false){const gl=[];for(let i=-36;i<=108;i+=6){gl.push(i,0,-30,i,0,84,-36,0,i<=84?i:84,108,0,i<=84?i:84)}root.add(seg(gl,.04))}
   // site ground (the plot around, at GF)
-  root.add(loop([[-34,-6],[80,-6],[88,20],[44,62],[-34,62]],0,.12));
+  root.add(loop([[-14,-34],[80,-34],[88,20],[44,62],[-14,62]],0,.12));
   // envelope: slabs per level, outer + atrium outlines, corner posts, tilted roof
   const env=new THREE.Group();root.add(env);
   const lvG={B1:new THREE.Group(),GF:new THREE.Group(),'2F':new THREE.Group()};Object.values(lvG).forEach(g=>env.add(g));
@@ -1311,8 +1311,8 @@ function makeModel(host,o){
   {const ro=RING.out.map(([x,z])=>new THREE.Vector3(x,roofY(x,z),z)),ri=RING.hole.map(([x,z])=>new THREE.Vector3(x,roofY(x,z),z));
     roof.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([...ro,ro[0]]),lineM(.8)),new THREE.Line(new THREE.BufferGeometry().setFromPoints([...ri,ri[0]]),lineM(.5)));
     const v=[];for(let i=0;i<4;i++){const a=RING.hole[i];v.push(a[0],5,a[1],a[0],roofY(a[0],a[1]),a[1])}roof.add(seg(v,.25))}
-  // sunken entry ramp on the west, ground → B1
-  {const v=[-30,0,3,0,-5,3, -30,0,13,0,-5,13, -30,0,3,-30,0,13, 0,-5,3,0,-5,13];for(let x=-27;x<0;x+=3){const y=-5*(x+30)/30;v.push(x,y,3,x,y,13)}env.add(seg(v,.35))}
+  // sunken entry ramp on the north side, ground → B1 entry (x 2–12)
+  {const v=[2,0,-30,2,-5,0, 12,0,-30,12,-5,0, 2,0,-30,12,0,-30, 2,-5,0,12,-5,0];for(let z=-27;z<0;z+=3){const y=-5*(z+30)/30;v.push(2,y,z,12,y,z)}env.add(seg(v,.35))}
   // ramp loop around the atrium, B1 −5.00 → 2F +7.50
   const rp=[];{const P=[[12,9.6],[47.6,9.6],[23.2,42.6],[12,42.6]];const per=[];let tot=0;for(let i=0;i<4;i++){const a=P[i],b=P[(i+1)%4];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);per.push(L);tot+=L}
     const N=1.6*tot;for(let s=0;s<=N;s+=.8){let d=(s+per[0]+per[1]*.4)%tot,i=0;while(d>per[i]){d-=per[i];i=(i+1)%4}const a=P[i],b=P[(i+1)%4],t=d/per[i];rp.push(new THREE.Vector3(a[0]+(b[0]-a[0])*t,-5+12.5*s/N+.15,a[1]+(b[1]-a[1])*t))}}

@@ -284,6 +284,7 @@ body.isfull .top,body.isfull footer{display:none}
 .xbtn[aria-pressed=true]{background:var(--white)}
 .xlabels{position:absolute;inset:0;z-index:2;pointer-events:none}
 .xl{position:absolute;left:0;top:0;border:0;background:var(--white);color:var(--ink);font:12px var(--sans);padding:6px 12px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.08);cursor:pointer;white-space:nowrap;transition:opacity .2s}
+.xl{}@media(max-width:600px){.xl{font-size:11px;padding:4px 9px}}
 .xl.on{background:var(--ink);color:var(--bg)}
 .xlv{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:4px;z-index:3;background:var(--white);padding:4px;border-radius:999px}
 .xlv button{border:0;background:transparent;border-radius:999px;min-height:34px;padding:0 13px;font:12px var(--mono);cursor:pointer}
@@ -555,7 +556,7 @@ body.isfull .top,body.isfull footer{display:none}
 
   <figure class="ext"><img src="img/final/exterior.jpg" alt="외관 투시도: 업무시설 타워 사이에 놓인 경사 지붕의 오각형 캠퍼스와 중정 천창, 앞쪽 광장" loading="lazy"><figcaption><b>EXTERIOR.</b><span>GCC Square 연계 업무시설 부지 · 양재</span></figcaption></figure>
   <div class="feat">
-    <a href="#spaces"><span class="ar">01 / Spaces</span><div><h3>14개의 공간<br><span class="g">집중하고, 만나고, 만들고, 보여주는 곳</span></h3></div></a>
+    <a href="#spaces"><span class="ar">01 / Spaces</span><div><h3>하나의 링, 세 개의 층<br><span class="g">집중하고, 만나고, 만들고, 보여주는 곳</span></h3></div></a>
     <a href="#book"><span class="ar">02 / Book</span><div><h3>모형에서 바로 예약<br><span class="g">3D 매스를 눌러 공간과 시간을 고르세요</span></h3></div></a>
     <a href="#location"><span class="ar">03 / Location</span><div><h3>양재 AI 특구<br><span class="g">서울AI허브 희경빌딩에서 280m</span></h3></div></a>
   </div>
@@ -740,7 +741,7 @@ body.isfull .top,body.isfull footer{display:none}
 
 <!-- SPACES -->
 <section class="view" id="v-spaces">
-  <div class="head"><div class="t">SPACES.</div><p>B1부터 2F까지, 하나의 램프 루프로 이어진 공간들. 모형을 돌려 보고 공간을 눌러 보세요.</p></div>
+  <div class="head"><div class="t">SPACES.</div><p>아트리움을 감싸는 오각형 링, B1 −5.00에서 2F +7.50까지 하나의 램프 루프. 모형을 돌려 보고 공간을 눌러 보세요.</p></div>
   <div class="xpanel spm" id="xhost">
     <div class="xsteps"><span class="m">drag · scroll · tap a space</span></div>
     <div class="xright"><button class="xbtn" id="xexp" aria-pressed="false">Explode floors <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 6h14M4 11h14M4 16h14"/><path d="M15 3l3 3-3 3M7 13l-3 3 3 3"/></svg></button></div>
@@ -765,40 +766,6 @@ body.isfull .top,body.isfull footer{display:none}
     <div class="dw-r" id="dwR"></div>
   </div>
 
-  <!-- FLOOR PLAN -->
-  <div class="plan" id="plan">
-    <div class="plan-hd">
-      <div><span class="m mute">// plan(level) · 12W · 2026.12.08</span><h2>Floor plan <span class="g">B1 → GF → 2F, 하나의 램프 루프</span></h2></div>
-      <div class="plan-lv" id="planLv" role="tablist" aria-label="층 선택">
-        <button role="tab" data-lv="B1" aria-selected="true"><b>B1</b><span>−4.80</span></button>
-        <button role="tab" data-lv="GF" aria-selected="false"><b>GF</b><span>±0.00</span></button>
-        <button role="tab" data-lv="2F" aria-selected="false"><b>2F</b><span>+4.40</span></button>
-      </div>
-    </div>
-    <div class="plan-grid">
-      <div class="plan-stage">
-        <div class="plan-tag"><span class="dotf" id="planBig">B1</span><span class="m" id="planFl">FL −4.80 ~ −1.20</span></div>
-        <div class="plan-box" id="planBox">
-          <div class="plan-art" id="planArt"></div>
-          <div class="plan-pins" id="planPins"></div>
-        </div>
-        <div class="plan-ns" aria-hidden="true">
-          <div class="plan-sb" id="planSb"><i></i><span><b style="font-weight:400">0</b><b style="font-weight:400">10</b><b style="font-weight:400">20 m</b></span></div>
-          <svg width="26" height="40" viewBox="0 0 26 40" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M13 6 5 34l8-6 8 6z"/><path d="M13 6v22l8 6z" fill="currentColor"/><text x="13" y="4" text-anchor="middle" font-size="8" font-family="var(--mono)" fill="currentColor" stroke="none">N</text></svg>
-        </div>
-      </div>
-      <aside class="plan-side">
-        <div class="plan-key">
-          <span><i class="sw calm"></i>calm</span><span><i class="sw connect"></i>connect</span>
-          <span><i class="sw boost"></i>boost</span><span><i class="sw garden"></i>garden</span>
-          <span><i class="sw loop"></i>loop · ramp</span><span><i class="sw core"></i>wall · core</span>
-        </div>
-        <ol class="plan-list" id="planList"></ol>
-        <div class="plan-card" id="planCard" hidden></div>
-      </aside>
-    </div>
-    <p class="note plan-foot">이 인터랙티브 평면은 작업 중이던 Rhino 12W_PLAN_clean(2026.12.08) 기준이에요. 최종 평면은 위의 Plan drawing을 보세요. 주황 띠는 B1 −4.80에서 2F +6.40까지 이어지는 램프 루프, 숫자는 랜딩 레벨(FL)이에요.</p>
-  </div>
   <div class="filters" id="sf" style="margin-top:40px">
     <button class="chip" data-f="all" aria-pressed="true">All</button>
     <button class="chip" data-f="calm" aria-pressed="false"><i class="zd z-calm"></i>Calm</button>
@@ -811,7 +778,7 @@ body.isfull .top,body.isfull footer{display:none}
     <button class="chip" data-l="2F" aria-pressed="false">2F</button>
   </div>
   <div class="sgrid" id="sgrid"></div>
-  <p class="note" style="margin-top:16px">편집 권한이 있는 사람은 각 카드의 ‘렌더링 올리기’로 이미지를 넣을 수 있어요. 3D 모형은 실 위치를 단순화한 매스예요.</p>
+  <p class="note" style="margin-top:16px">렌더링이 있는 공간만 보여요. 3D 모형은 최종 평면을 바탕으로 실 위치를 단순화한 매스예요.</p>
   <input type="file" id="fileIn" accept="image/*" hidden>
 </section>
 
@@ -934,28 +901,47 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ZC={calm:'#7e9cc8',connect:'#a7c23a',boost:'#3557e0',support:'#b8b7b1',garden:'#8fb58a'};
 
 /* ================= DATA ================= */
-// rooms: rect [x0,z0,x1,z1] in metres inside triangle (0,0)-(90,0)-(0,64); y = floor level; simplified from the B1/GF/2F plans
+// Final scheme (2026.12 final presentation): a pentagonal ring around an atrium, three levels, tilted roof.
+// Footprint traced from the final GF plan (≈71.8 × 54.6 m); x → east, z → south on the drawing. Room outlines are simplified.
+const RING={
+  out:[[0,0],[54.6,0],[71.6,14.5],[30.6,54.2],[2.6,54.2],[0,48.2]],
+  outB1:[[0,0],[54.6,0],[71.2,14.8],[44.3,41],[0,41]],
+  hole:[[14,11.8],[44.6,11.8],[22.2,40.6],[14,40.6]]
+};
+const FL={B1:-5,GF:0,'2F':5};
 const ROOMS=[
- {id:'LOBBY',n:'Entry',kr:'엔트리 · 출입 게이트 (LOG IN!)',lv:'B1',el:'−3.30',z:'connect',cap:'게이트 4레인',fn:'main()',f:['4레인 스피드 게이트','인포 데스크','커튼월 출입구 3개소'],r:[2,2,14,11],y:-3.3,h:3},
- {id:'CORE',n:'Digital Hub',kr:'디지털 허브 · 체크인·예약 키오스크',lv:'B1',el:'−4.80',z:'connect',cap:'drop-in',fn:'log_in()',f:['체크인·예약 키오스크 링','팀 진행 현황 디스플레이','홀로그램 테이블','원형 라운지 좌석'],r:[16,2,42,16],y:-4.8,h:4.4},
- {id:'GARDEN',n:'Sunken Garden',kr:'선큰 중정',lv:'B1',el:'−4.80',z:'garden',cap:'open',fn:'sleep()',f:['타운홀 무대와 맞닿은 정원','채광·환기'],r:[4,14,14,28],y:-4.8,h:.4},
- {id:'TOWNHALL',n:'Town Hall',kr:'타운홀 · 메인 허브',lv:'B1',el:'−4.80',z:'connect',cap:'계단식 좌석',fn:'merge()',f:['계단식 좌석','LED 월 무대','휠체어석','선큰 가든 연결'],r:[16,18,34,30],y:-4.8,h:3.4},
- {id:'MENTOR1',n:'Mentoring Room',kr:'멘토링룸 1–3',lv:'B1',el:'−2.60',z:'connect',cap:'8인',fn:'call(mentor)',f:['8인 회의 테이블','월 스크린'],r:[2,31,9,37],y:-2.6,h:3},
- {id:'MENTOR2',alias:'MENTOR1',n:'Mentoring Room',kr:'멘토링룸 2',lv:'B1',el:'−2.60',z:'connect',cap:'8인',fn:'call(mentor)',f:['8인 회의 테이블','월 스크린'],r:[2,38,9,44],y:-2.6,h:3},
- {id:'MENTOR3',alias:'MENTOR1',n:'Mentoring Room',kr:'멘토링룸 3',lv:'B1',el:'−1.90',z:'connect',cap:'8인',fn:'call(mentor)',f:['8인 회의 테이블','월 스크린'],r:[2,45,9,51],y:-1.9,h:3},
- {id:'SEMINAR',n:'Seminar Room',kr:'세미나실',lv:'B1',el:'−1.90',z:'calm',cap:'16석',fn:'import',f:['스크린 정면 16석','강연대'],r:[11,32,21,42],y:-1.9,h:3},
- {id:'REST',n:'Private Lounge',kr:'프라이빗 라운지 · 휴식',lv:'B1',el:'−4.80',z:'calm',cap:'리클라이너 18',fn:'sleep()',f:['저조도 휴식','리클라이너 18석','코트룸·락커'],r:[44,2,58,12],y:-4.8,h:3.2},
- {id:'STAFF',n:'Staff Office',kr:'스태프 오피스',lv:'B1',el:'−4.80',z:'support',cap:'staff',fn:'—',f:['스태프 데스크','소회의 테이블','수납'],r:[60,2,70,9],y:-4.8,h:3.2},
- {id:'CORNER',n:'Corner Lounge',kr:'코너 라운지 · 테라스',lv:'GF',el:'+1.50',z:'connect',cap:'drop-in',fn:'sleep()',f:['소파 그룹','6인 라운드 테이블','+1.5 외부 테라스'],r:[2,2,14,12],y:1.5,h:3},
- {id:'DEMO',n:'Demo Hall',kr:'데모홀',lv:'GF',el:'±0.00',z:'connect',cap:'가변 좌석',fn:'commit',f:['무대','적층식 가변 의자','서브 엔트리 인포 데스크'],r:[16,2,38,14],y:0,h:4.4},
- {id:'TEST',n:'Test Field',kr:'테스트 필드 · 테스트 존',lv:'GF',el:'±0.00',z:'boost',cap:'6×6m 필드',fn:'run.test',f:['1m 그리드 테스트 필드','유리면 테스트 벤치','보관 랙'],r:[40,2,52,12],y:0,h:4.4},
- {id:'LAB',n:'FAB LAB',kr:'팹랩 · 공작실',lv:'GF',el:'−0.80',z:'boost',cap:'24석',fn:'run.build',f:['레이저 커터 · CNC','3D 프린터 랙','전자 작업대','공구·재료실'],r:[54,2,68,10],y:-.8,h:4.4},
- {id:'MAKER',n:'Maker Commons',kr:'메이커 커먼즈',lv:'GF',el:'−0.60',z:'boost',cap:'12석',fn:'merge()',f:['하이 테이블 2개','프로토타입 전시 선반'],r:[40,14,54,22],y:-.6,h:3.6},
- {id:'CLASSA',n:'Classroom A',kr:'가변형 교육실 A',lv:'GF',el:'+0.75',z:'calm',cap:'36석',nobook:1,fn:'learn()',f:['6인 그룹 테이블 6개','인터랙티브 스크린'],r:[16,18,28,28],y:.75,h:3.2},
- {id:'CLASSB',n:'Classroom B',kr:'가변형 교육실 B',lv:'GF',el:'+1.50',z:'calm',cap:'24석',nobook:1,fn:'learn()',f:['2인 책상 24석','화이트보드'],r:[2,32,12,40],y:1.5,h:3},
- {id:'OFFICE',n:'Shared Office',kr:'공유 오피스 · 워크스테이션',lv:'2F',el:'+4.40',z:'calm',cap:'개인석',fn:'calm()',f:['개인 워크스테이션','팀별 구역'],r:[16,2,40,14],y:4.4,h:3},
- {id:'LOUNGE2',n:'Upper Lounge',kr:'라운지',lv:'2F',el:'+5.60',z:'connect',cap:'drop-in',fn:'merge()',f:['보이드 너머 아래층 조망'],r:[42,2,54,10],y:5.6,h:3},
- {id:'STUDIO',n:'Library Lounge',kr:'라이브러리 라운지 · 오픈 워크스테이션',lv:'2F',el:'+7.40',z:'calm',cap:'62석',fn:'calm()',f:['윈도우 바 12','커뮤널 테이블 30','라운지 누크 5','암체어 8','뷰 바 7'],r:[20,4,36,12],y:7.4,h:3}
+ // ---- B1 · FL −5.00 ~ −2.50 · 하루의 시작과 끝 지점
+ {id:'LOBBY',n:'Entry',kr:'엔트리 · 출입 게이트 (LOG IN!)',lv:'B1',z:'connect',fn:'main()',f:['진입 램프','출입 게이트','인포 데스크'],poly:[[0,0],[10,0],[10,15.8],[0,15.8]],y:-5,h:4.2},
+ {id:'SEMINAR',n:'Seminar Room',kr:'세미나룸',lv:'B1',z:'calm',fn:'import',f:['스크린 정면 좌석','강연대'],poly:[[10.2,0],[22,0],[22,7.4],[10.2,7.4]],y:-5,h:3.6},
+ {id:'MENTOR1',n:'Mentoring Room',kr:'멘토링룸 1–3',lv:'B1',z:'connect',fn:'call(mentor)',f:['회의 테이블','월 스크린'],poly:[[22.2,0],[30,0],[30,7.4],[22.2,7.4]],y:-5,h:3.6},
+ {id:'MENTOR2',alias:'MENTOR1',n:'Mentoring Room',kr:'멘토링룸 2',lv:'B1',z:'connect',fn:'call(mentor)',f:[],poly:[[30.2,0],[38,0],[38,7.4],[30.2,7.4]],y:-5,h:3.6},
+ {id:'MENTOR3',alias:'MENTOR1',n:'Mentoring Room',kr:'멘토링룸 3',lv:'B1',z:'connect',fn:'call(mentor)',f:[],poly:[[38.2,0],[45.8,0],[45.8,7.4],[38.2,7.4]],y:-5,h:3.6},
+ {id:'STAFF',n:'Staff Office',kr:'스태프 오피스',lv:'B1',z:'support',fn:'—',f:['스태프 데스크','소회의 테이블'],poly:[[48,8],[64,8],[71.2,14.8],[63,22.8],[40,22.8],[48.6,11.8]],y:-5,h:3.6},
+ {id:'CORE',n:'Digital Hub',kr:'디지털 허브 · 체크인·예약 키오스크',lv:'B1',z:'boost',fn:'log_in()',f:['예약·현황 디스플레이 월','팀 진행도 실시간 동기화','키오스크'],poly:[[40,22.8],[63,22.8],[44.3,41],[25.9,41]],y:-5,h:4.2},
+ {id:'TOWNHALL',n:'Town Hall Hub',kr:'타운홀 허브 · 계단석',lv:'B1',z:'connect',fn:'merge()',f:['계단식 좌석','발표·이벤트 무대','아트리움 보이드'],poly:[[14,11.8],[44.6,11.8],[32,28],[14,28]],y:-5,h:2.2,steps:1},
+ {id:'GARDEN',n:'Garden',kr:'가든 · 아트리움 바닥',lv:'B1',z:'garden',fn:'sleep()',f:['타운홀과 맞닿은 실내 정원'],poly:[[14,28],[32,28],[22.2,40.6],[14,40.6]],y:-5,h:.5},
+ {id:'REST',n:'Private Lounge',kr:'프라이빗 라운지',lv:'B1',z:'calm',fn:'sleep()',f:['저조도 휴식','락커'],poly:[[0,16],[8,16],[8,30],[0,30]],y:-5,h:3.6},
+ // ---- GF · FL +0.00 ~ +2.50 · 교육·실습층
+ {id:'CORNER',n:'Corner Lounge',kr:'코너 라운지',lv:'GF',z:'connect',fn:'sleep()',f:['소파 그룹','라운드 테이블'],poly:[[0,0],[10,0],[10,15.8],[0,15.8]],y:0,h:4.2},
+ {id:'MEETGF',n:'Meeting Room',kr:'미팅룸 1–4',lv:'GF',z:'boost',fn:'merge()',f:['6–12인 회의 테이블'],poly:[[10.2,0],[45.8,0],[45.8,7.4],[10.2,7.4]],y:0,h:3.6},
+ {id:'CLASSB',n:'Classroom B',kr:'강의실 B',lv:'GF',z:'calm',nobook:1,fn:'learn()',f:['강의 좌석','화이트보드'],poly:[[0,15.8],[8,15.8],[8,21.8],[0,21.8]],y:0,h:3.6},
+ {id:'CLASSA',n:'Classroom A',kr:'강의실 A',lv:'GF',z:'calm',nobook:1,fn:'learn()',f:['강의 좌석','스크린'],poly:[[0,21.8],[8,21.8],[8,31.8],[0,31.8]],y:0,h:3.6},
+ {id:'CLASSC',n:'Classroom C',kr:'강의실 C',lv:'GF',z:'calm',nobook:1,fn:'learn()',f:['강의 좌석'],poly:[[0,40.8],[8,40.8],[8,54.2],[2.6,54.2],[0,48.2]],y:0,h:3.6},
+ {id:'TEST',n:'Test Field',kr:'테스트 필드',lv:'GF',z:'boost',fn:'run.test',f:['A·B 그리드 필드','C 장애물 코스','봇 테스트 레인'],poly:[[8.2,45.8],[25,45.8],[28.5,51.5],[29.5,54.2],[8.2,54.2]],y:0,h:3.2},
+ {id:'LAB',n:'FAB LAB',kr:'팹랩',lv:'GF',z:'boost',fn:'run.build',f:['오픈 워크숍','머신 라인 · 레이저 · CNC','어셈블리 베이'],poly:[[48,8],[64,8],[71.6,14.5],[55.6,30],[34.4,30],[48.6,11.8]],y:0,h:4.6},
+ {id:'DEMO',n:'Demo Hall',kr:'데모홀',lv:'GF',z:'connect',fn:'commit',f:['데모 플로어','프로젝션 스크린','객석'],poly:[[34.4,30],[55.6,30],[30.6,54.2],[28.5,51.5],[26.2,40.6]],y:0,h:4.6},
+ // ---- 2F · FL +5.00 ~ +7.50 · 개인 작업, 아이디어 탐색, 카페테리아
+ {id:'LOUNGE2',n:'Campfire Lounge',kr:'캠프파이어 라운지',lv:'2F',z:'connect',fn:'merge()',f:['라운지 좌석','보이드 조망'],poly:[[0,0],[10,0],[10,15.8],[0,15.8]],y:5,h:3.4},
+ {id:'POD',n:'Meeting Pod',kr:'미팅 포드',lv:'2F',z:'boost',fn:'call(pod)',f:['앞뒤·높낮이를 엇갈린 포드','4–6인'],poly:[[11,.8],[16.5,.8],[16.5,6.6],[11,6.6]],y:5,h:3.0},
+ {id:'POD2',alias:'POD',n:'Meeting Pod',kr:'미팅 포드',lv:'2F',z:'boost',fn:'call(pod)',f:[],poly:[[18,0],[23.5,0],[23.5,5.8],[18,5.8]],y:5,h:3.8},
+ {id:'POD3',alias:'POD',n:'Meeting Pod',kr:'미팅 포드',lv:'2F',z:'boost',fn:'call(pod)',f:[],poly:[[25,1.4],[30.5,1.4],[30.5,7.2],[25,7.2]],y:5,h:2.6},
+ {id:'POD4',alias:'POD',n:'Meeting Pod',kr:'미팅 포드',lv:'2F',z:'boost',fn:'call(pod)',f:[],poly:[[32,.4],[37.5,.4],[37.5,6.2],[32,6.2]],y:5,h:3.4},
+ {id:'POD5',alias:'POD',n:'Meeting Pod',kr:'미팅 포드',lv:'2F',z:'boost',fn:'call(pod)',f:[],poly:[[39,1],[44.5,1],[44.5,6.8],[39,6.8]],y:5,h:3.0},
+ {id:'OFFICE',n:'Workstation',kr:'개인 워크스테이션',lv:'2F',z:'calm',fn:'calm()',f:['개인 좌석 예약'],poly:[[0,16],[8,16],[8,40],[0,40]],y:5,h:3.4},
+ {id:'CAFE',n:'Cafeteria',kr:'카페테리아',lv:'2F',z:'connect',fn:'merge()',f:['식당 · 키친'],poly:[[48,8],[64,8],[71.6,14.5],[63.4,22.4],[40.4,22.4],[48.6,11.8]],y:5,h:3.6},
+ {id:'STUDIO',n:'Library Lounge',kr:'라이브러리 라운지 · 오픈 워크스테이션',lv:'2F',z:'calm',fn:'calm()',f:['집중 부스','창가 바','그룹 테이블'],poly:[[40.4,22.4],[63.4,22.4],[48,37.3],[28.8,37.3]],y:5,h:3.6},
+ {id:'STEP',n:'Step Lounge',kr:'라이브러리 라운지 · 스텝 라운지',lv:'2F',z:'connect',fn:'indent',f:['계단식 라운지'],poly:[[28.8,37.3],[48,37.3],[37,48],[27,45.8]],y:5,h:2.4,steps:1},
+ {id:'GALLERY',n:'Gallery',kr:'갤러리',lv:'2F',z:'connect',fn:'commit',f:['프로젝트 아카이브 전시'],poly:[[0,41],[8.2,41],[8.2,45.8],[27,45.8],[37,48],[30.6,54.2],[2.6,54.2],[0,48.2]],y:5,h:3.4}
 ];
 const RB=Object.fromEntries(ROOMS.map(r=>[r.id,r]));
 const RES=[
@@ -965,13 +951,13 @@ const RES=[
  {id:'DEMO',room:'DEMO',n:'Demo Hall'},{id:'TEST',room:'TEST',n:'Test Field'},
  {id:'LAB-3DP1',room:'LAB',n:'3D Printer 1'},{id:'LAB-3DP2',room:'LAB',n:'3D Printer 2'},{id:'LAB-LASER',room:'LAB',n:'Laser Cutter'},
  {id:'STUDIO',room:'STUDIO',n:'Library Lounge 좌석',seat:62},
- {id:'OFFICE',room:'OFFICE',n:'Shared Office 좌석',seat:40}
+ {id:'OFFICE',room:'OFFICE',n:'Workstation 좌석',seat:40}
 ];
 const RESB=Object.fromEntries(RES.map(r=>[r.id,r]));
 const resOf=room=>RES.filter(r=>r.room===room);
 const HOURS=[9,10,11,12,13,14,15,16,17];
-const TRI=[[0,0],[90,0],[0,64]];
-const LVY={B1:-4.8,GF:0,'2F':4.4};
+const cen=p=>{let x=0,z=0;for(const q of p){x+=q[0];z+=q[1]}return [x/p.length,z/p.length]};
+
 
 /* ================= ROUTER ================= */
 const SUBS=['goal','background','problem','concept','users','program','mass'];
@@ -986,7 +972,7 @@ function route(){
   $$('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+h||(h==='intro'&&a.getAttribute('href')==='#intro'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(sub){$$('.sub').forEach(s=>s.classList.toggle('on',s.id==='s-'+sub));$$('#side a').forEach(a=>a.setAttribute('aria-current',String(a.dataset.s===sub)))}
   if(h==='book')initModel();
-  if(h==='spaces'){initExplore();initPlan()}
+  if(h==='spaces')initExplore();
   if(h==='start')runSplash();
   if(h==='login')enterLogin();
   closePal();
@@ -1071,38 +1057,6 @@ new ResizeObserver(ascBuild).observe($('#asc'));
   $('#nxo').innerHTML=q;$('#nxo').style.color='var(--ink)';
 }
 
-/* ================= KEY PLAN / AXON SVG ================= */
-const triPath=(sx,sy,ox,oy)=>`M${ox} ${oy} L${ox+90*sx} ${oy} L${ox} ${oy-64*sy}Z`;
-function planSVG(id){
-  const me=RB[id];const W=400,H=250,s=3.4,ox=30,oy=228;
-  let g=`<rect width="${W}" height="${H}" fill="var(--white)"/><path d="${triPath(s,s,ox,oy)}" fill="none" stroke="currentColor" stroke-width="1.4"/>`;
-  for(const r of ROOMS.filter(q=>q.lv===me.lv||(me.lv!=='B1'&&q.id==='GARDEN'))){
-    const x=ox+r.r[0]*s,y=oy-r.r[3]*s,w=(r.r[2]-r.r[0])*s,h=(r.r[3]-r.r[1])*s,on=r.id===id;
-    const fill=on?ZC[r.z]:(r.id==='GARDEN'?'url(#hatch)':'none');
-    g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="currentColor" stroke-opacity="${on?1:.45}" stroke-width="${on?1.4:.8}"/>`;
-    if(on)g+=`<text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" font-size="10" font-family="Geist Mono,monospace" fill="${r.z==='boost'?'#fff':'#111'}">${esc(r.fn)}</text>`;
-  }
-  g+=`<g font-family="Geist Mono,monospace" font-size="11" fill="var(--mute)"><text x="${W-16}" y="26" text-anchor="end">${me.lv} KEY PLAN · FL ${esc(me.el)}</text><text x="${W-16}" y="42" text-anchor="end">n.t.s.</text></g><g transform="translate(${W-30},70)"><path d="M0 -12 L5 4 L0 0 L-5 4Z" fill="currentColor"/><text y="18" text-anchor="middle" font-size="10" font-family="Geist Mono,monospace" fill="currentColor">N</text></g>`;
-  return `<svg viewBox="0 0 ${W} ${H}" style="color:var(--ink)" role="img" aria-label="${esc(me.n)} 키플랜"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V6" stroke="#8fb58a" stroke-width="1.4"/></pattern></defs>${g}</svg>`;
-}
-function axonSVG(id){
-  const W=400,H=250,k=2.3,c=Math.cos(Math.PI/6),sn=Math.sin(Math.PI/6);
-  const P=(x,y,z)=>[200+(x-z)*c*k-30*k*c+12, 150+(x+z)*sn*k-y*k*1.15-46*k*sn+40];
-  const poly=(pts,f,o,sw)=>`<polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${f}" stroke="currentColor" stroke-opacity="${o}" stroke-width="${sw||.7}" stroke-linejoin="round"/>`;
-  let g=`<rect width="${W}" height="${H}" fill="var(--white)"/>`;
-  for(const y of [-4.8,0,4.4,10.4])g+=`<polygon points="${TRI.map(([x,z])=>P(x,y,z).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-opacity="${y===-4.8?.5:.18}" stroke-dasharray="${y===-4.8?'':'3 3'}"/>`;
-  const order=[...ROOMS].sort((a,b)=>(a.r[0]+a.r[1]+a.y*.2)-(b.r[0]+b.r[1]+b.y*.2));
-  for(const r of order){
-    const [x0,z0,x1,z1]=r.r,y0=r.y,y1=r.y+r.h,on=r.id===id;const col=on?ZC[r.z]:'var(--card)';const o=on?1:.35;
-    g+=poly([P(x0,y1,z1),P(x1,y1,z1),P(x1,y0,z1),P(x0,y0,z1)],on?col:'var(--white)',o);
-    g+=poly([P(x1,y1,z0),P(x1,y1,z1),P(x1,y0,z1),P(x1,y0,z0)],on?col:'var(--card)',o);
-    g+=poly([P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1)],on?col:'var(--white)',o,on?1.2:.7);
-  }
-  const me=RB[id];
-  g+=`<text x="${W-16}" y="26" text-anchor="end" font-family="Geist Mono,monospace" font-size="11" fill="var(--mute)">AXON · ${esc(me.lv)}</text>`;
-  return `<svg viewBox="0 0 ${W} ${H}" style="color:var(--ink)" role="img" aria-label="${esc(me.n)} 위치를 강조한 액소노메트릭">${g}</svg>`;
-}
-
 /* ================= STATE / DB ================= */
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const DOW=['SUN','MON','TUE','WED','THU','FRI','SAT'];
@@ -1134,10 +1088,11 @@ const RENDERS={
  MENTOR1:{src:'img/final/ent-ramp-mentoring.jpg',alt:'진입 램프와 멘토링룸: 유리벽 멘토링룸을 따라 내려가는 진입 경사로'},
  LAB:{src:'img/final/fab-lab.jpg',alt:'FAB LAB: 작업 테이블과 장비가 놓인 넓은 제작 공간을 위층 난간에서 내려다본 모습'},
  DEMO:{src:'img/final/demo-hall.jpg',alt:'데모홀: 대형 스크린 앞 무대와 객석에서 시연을 보는 교육생들'},
+ POD:{src:'img/final/meeting-pod.jpg',alt:'미팅 포드: 2F 아트리움 가장자리에 앞뒤·높낮이를 엇갈려 놓은 유리 미팅 포드'},
  STUDIO:{src:'img/final/library-lounge.jpg',alt:'라이브러리 라운지: 천창 아래 그룹 테이블과 라운지 좌석이 한 판 위에 놓인 2F 오픈 워크스테이션'}
 };
 function renderSpaces(){
-  const list=ROOMS.filter(r=>r.z!=='support'&&!r.alias&&(S.sf==='all'||r.z===S.sf)&&(S.sl==='all'||r.lv===S.sl));
+  const seenImg=new Set();const list=ROOMS.filter(r=>{const k=(S.media[r.id]||{}).render||(RENDERS[r.id]||{}).src;if(!k||seenImg.has(k))return false;seenImg.add(k);return true}).filter(r=>r.z!=='support'&&!r.alias&&(S.sf==='all'||r.z===S.sf)&&(S.sl==='all'||r.lv===S.sl));
   $('#sgrid').innerHTML=list.length?list.map(r=>{
     const m=S.media[r.id]||{};const res=resOf(r.id);
     const media=m.render?`<img src="/_blob/${encodeURIComponent(m.render)}" alt="${esc(r.n)} 렌더링" loading="lazy">`:RENDERS[r.id]?`<img src="${RENDERS[r.id].src}" alt="${esc(RENDERS[r.id].alt)}" loading="lazy"><span class="rtag m">render</span>`:`<div class="ph">RENDER<br>이미지 준비 중</div>`;
@@ -1145,7 +1100,7 @@ function renderSpaces(){
       <div class="media">${S.canEdit&&S.assets?`<button class="up" data-up="render">${m.render?'렌더링 바꾸기':'렌더링 올리기'}</button>`:''}${media}</div>
       <div class="body">
         <div class="row"><div><h3>${esc(r.n)}</h3><div class="kr">${esc(r.kr)}</div></div><div style="display:flex;gap:6px"><span class="pill">${r.lv}</span><span class="pill"><i class="zd z-${r.z}"></i>${r.z==='garden'?'open air':r.z}</span></div></div>
-        <div class="cta">${res.length?`<a class="btn" href="#book" data-go="${r.id}">예약하기</a>`:`<span class="note" style="align-self:center">${r.nobook?'교육 일정에 따라 함께 사용 · 개인 예약 불가':'예약 없이 이용 · drop-in'}</span>`}<button class="btn light" data-x3d="${r.id}">3D에서 보기</button><button class="btn light" data-plan="${r.id}">평면</button></div>
+        <div class="cta">${res.length?`<a class="btn" href="#book" data-go="${r.id}">예약하기</a>`:`<span class="note" style="align-self:center">${r.nobook?'교육 일정에 따라 함께 사용 · 개인 예약 불가':'예약 없이 이용 · drop-in'}</span>`}<button class="btn light" data-x3d="${r.id}">3D에서 보기</button></div>
       </div></article>`}).join(''):'<p class="empty">조건에 맞는 공간이 없어요.</p>';
 }
 $('#sf').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
@@ -1156,7 +1111,6 @@ let upTarget=null;
 $('#sgrid').addEventListener('click',e=>{
   const card=e.target.closest('.sp');if(!card)return;const id=card.dataset.id;
   const x=e.target.closest('[data-x3d]');if(x){show3D(x.dataset.x3d);return}
-  const pl=e.target.closest('[data-plan]');if(pl){planFocus(pl.dataset.plan);return}
   const u=e.target.closest('[data-up]');if(u){upTarget={id,tab:u.dataset.up};$('#fileIn').click();return}
   const g=e.target.closest('[data-go]');if(g){selectRoom(g.dataset.go)}
 });
@@ -1323,7 +1277,7 @@ $('#log').addEventListener('click',async e=>{const b=e.target.closest('[data-del
   addEventListener('keydown',e=>{if($('#saModal').hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')show(cur+1);else if(e.key==='ArrowLeft')show(cur-1)});
 }
 
-/* ================= 3D MODEL (architectural line diagram) ================= */
+/* ================= 3D MODEL (final scheme · architectural line diagram) ================= */
 function makeModel(host,o){
   if(!window.THREE)return null;
   let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return null}
@@ -1332,40 +1286,63 @@ function makeModel(host,o){
   const INK=new THREE.Color(o.ink||0x1a1a1a);
   const lineM=op=>new THREE.LineBasicMaterial({color:INK,transparent:true,opacity:op});
   const seg=(pts,op)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));return new THREE.LineSegments(g,lineM(op))};
-  if(o.grid!==false){const gl=[];for(let i=-30;i<=120;i+=6){gl.push(i,-4.8,-30,i,-4.8,95,-30,-4.8,i,120,-4.8,i)}root.add(seg(gl,.045))}
+  const loop=(poly,y,op)=>{const g=new THREE.BufferGeometry().setFromPoints([...poly,poly[0]].map(([x,z])=>new THREE.Vector3(x,y,z)));return new THREE.Line(g,lineM(op))};
+  // extruded prism from a plan polygon (x,z) between y and y+h
+  const prism=(poly,y,h)=>{const sh=new THREE.Shape(poly.map(([x,z])=>new THREE.Vector2(x,-z)));const g=new THREE.ExtrudeGeometry(sh,{depth:h,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,y,0);return g};
+  if(o.grid!==false){const gl=[];for(let i=-36;i<=108;i+=6){gl.push(i,0,-30,i,0,84,-36,0,i<=84?i:84,108,0,i<=84?i:84)}root.add(seg(gl,.04))}
+  // site ground (the plot around, at GF)
+  root.add(loop([[-34,-6],[80,-6],[88,20],[44,62],[-34,62]],0,.12));
+  // envelope: slabs per level, outer + atrium outlines, corner posts, tilted roof
   const env=new THREE.Group();root.add(env);
-  const triLine=(y,op)=>{const g=new THREE.BufferGeometry().setFromPoints([...TRI,TRI[0]].map(([x,z])=>new THREE.Vector3(x,y,z)));return new THREE.Line(g,lineM(op))};
-  const lvLines={B1:triLine(-4.8,.55),GF:triLine(0,.22),'2F':triLine(4.4,.18)};Object.values(lvLines).forEach(l=>env.add(l));env.add(triLine(10.6,.1));
-  {const v=[];for(const [x,z] of TRI)v.push(x,-4.8,z,x,10.6,z);env.add(seg(v,.14))}
-  const rp=[];for(let t=0;t<=1.0001;t+=.02){rp.push(new THREE.Vector3(90*(1-t)*.86-1,-4.8+t*12.2,64*t*.86-1))}
-  const ramp=new THREE.Line(new THREE.BufferGeometry().setFromPoints(rp),new THREE.LineDashedMaterial({color:0xe2613b,dashSize:1.2,gapSize:.9}));ramp.computeLineDistances();env.add(ramp);
+  const lvG={B1:new THREE.Group(),GF:new THREE.Group(),'2F':new THREE.Group()};Object.values(lvG).forEach(g=>env.add(g));
+  const slabM=new THREE.MeshBasicMaterial({color:0xf2f2ee,transparent:true,opacity:.9,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2});
+  const ringShape=(outer,hole)=>{const sh=new THREE.Shape(outer.map(([x,z])=>new THREE.Vector2(x,-z)));if(hole){const hp=new THREE.Path(hole.map(([x,z])=>new THREE.Vector2(x,-z)));sh.holes.push(hp)}return sh};
+  const slab=(outer,hole,y)=>{const g=new THREE.ShapeGeometry(ringShape(outer,hole));g.rotateX(-Math.PI/2);g.translate(0,y,0);return new THREE.Mesh(g,slabM)};
+  lvG.B1.add(slab(RING.outB1,null,-5),loop(RING.outB1,-5,.7));
+  lvG.GF.add(slab(RING.out,RING.hole,0),loop(RING.out,0,.7),loop(RING.hole,0,.45));
+  lvG['2F'].add(slab(RING.out,RING.hole,5),loop(RING.out,5,.6),loop(RING.hole,5,.45));
+  // facade mullions on GF/2F outer edges (glass) + corner posts to the tilted roof
+  const roofY=(x,z)=>9.2+(54.2-z)/54.2*2.6; // single slope, high on the north side
+  {const v=[];const O=RING.out;for(let i=0;i<O.length;i++){const a=O[i],b=O[(i+1)%O.length];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);
+      for(let t=3;t<L-1;t+=3){const x=a[0]+(b[0]-a[0])*t/L,z=a[1]+(b[1]-a[1])*t/L;v.push(x,0,z,x,4.4,z,x,5,z,x,roofY(x,z)-.4,z)}}
+    env.add(seg(v,.12))}
+  {const v=[];for(const [x,z] of RING.out)v.push(x,0,z,x,roofY(x,z),z);for(const [x,z] of RING.outB1)v.push(x,-5,z,x,0,z);env.add(seg(v,.55))}
+  const roof=new THREE.Group();env.add(roof);
+  {const ro=RING.out.map(([x,z])=>new THREE.Vector3(x,roofY(x,z),z)),ri=RING.hole.map(([x,z])=>new THREE.Vector3(x,roofY(x,z),z));
+    roof.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([...ro,ro[0]]),lineM(.8)),new THREE.Line(new THREE.BufferGeometry().setFromPoints([...ri,ri[0]]),lineM(.5)));
+    const v=[];for(let i=0;i<4;i++){const a=RING.hole[i];v.push(a[0],5,a[1],a[0],roofY(a[0],a[1]),a[1])}roof.add(seg(v,.25))}
+  // sunken entry ramp on the west, ground → B1
+  {const v=[-30,0,3,0,-5,3, -30,0,13,0,-5,13, -30,0,3,-30,0,13, 0,-5,3,0,-5,13];for(let x=-27;x<0;x+=3){const y=-5*(x+30)/30;v.push(x,y,3,x,y,13)}env.add(seg(v,.35))}
+  // ramp loop around the atrium, B1 −5.00 → 2F +7.50
+  const rp=[];{const P=[[12,9.6],[47.6,9.6],[23.2,42.6],[12,42.6]];const per=[];let tot=0;for(let i=0;i<4;i++){const a=P[i],b=P[(i+1)%4];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);per.push(L);tot+=L}
+    const N=1.6*tot;for(let s=0;s<=N;s+=.8){let d=(s+per[0]+per[1]*.4)%tot,i=0;while(d>per[i]){d-=per[i];i=(i+1)%4}const a=P[i],b=P[(i+1)%4],t=d/per[i];rp.push(new THREE.Vector3(a[0]+(b[0]-a[0])*t,-5+12.5*s/N+.15,a[1]+(b[1]-a[1])*t))}}
+  const ramp=new THREE.Line(new THREE.BufferGeometry().setFromPoints(rp),new THREE.LineDashedMaterial({color:0xe2613b,dashSize:1.2,gapSize:.8}));ramp.computeLineDistances();env.add(ramp);
+  // rooms
   const groups=[];
   for(const r of ROOMS){
-    const [x0,z0,x1,z1]=r.r,w=x1-x0,d=z1-z0,y0=r.y,y1=r.y+r.h;
-    const geo=new THREE.BoxGeometry(w,r.h,d);geo.translate(x0+w/2,y0+r.h/2,z0+d/2);
+    const geo=prism(r.poly,r.y,r.h);
     const base=r.z==='garden'?0xdfe8d6:0xffffff;
     const mat=new THREE.MeshBasicMaterial({color:base,transparent:true,opacity:1,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
     const mesh=new THREE.Mesh(geo,mat);mesh.userData=r;
-    const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo),lineM(.8));
-    // facade mullions + floor line: drawing detail
-    const v=[];if(r.id!=='GARDEN'){for(let x=x0+3;x<x1-.5;x+=3){v.push(x,y0,z1,x,y1,z1,x,y0,z0,x,y1,z0)}for(let z=z0+3;z<z1-.5;z+=3){v.push(x1,y0,z,x1,y1,z,x0,y0,z,x0,y1,z)}
-      const ym=y0+r.h*.72;v.push(x0,ym,z1,x1,ym,z1,x1,ym,z0,x1,ym,z1)}
-    const det=seg(v,.18);
+    const ed=new THREE.LineSegments(new THREE.EdgesGeometry(geo,20),lineM(.8));
+    const v=[];
+    if(r.steps){const [a,b]=[r.poly[0],r.poly[1]];for(let k=1;k<6;k++){const t=k/6,y=r.y+r.h*(1-t);const p=r.poly;const z=p[0][1]+(p[3][1]-p[0][1])*t;const x0=p[0][0]+(p[3][0]-p[0][0])*t,x1=p[1][0]+(p[2][0]-p[1][0])*t;v.push(x0,r.y+r.h+.01,z,x1,r.y+r.h+.01,z)}}
+    else{const p=r.poly,ym=r.y+r.h*.7;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];v.push(a[0],ym,a[1],b[0],ym,b[1])}}
+    const det=seg(v,.2);
     const g=new THREE.Group();g.add(mesh,ed,det);g.userData={r,mesh,ed,det,base};root.add(g);groups.push(g);
   }
   let level='all',explode=false,sel=null,hov=null,interacted=false;
-  const off=lv=>explode?{B1:-9,GF:0,'2F':11}[lv]:0;
+  const off=lv=>explode?{B1:-10,GF:0,'2F':12}[lv]:0;
   function paint(){
     for(const g of groups){const r=g.userData.r,gid=r.alias||r.id,vis=level==='all'||r.lv===level,on=sel===gid,hv=hov===gid;
       g.position.y=off(r.lv);const m=g.userData.mesh.material;
       m.color.set(on?ZC[r.z]:hv?new THREE.Color(ZC[r.z]).lerp(new THREE.Color(0xffffff),.6):g.userData.base);
-      m.opacity=vis?1:.04;g.userData.ed.material.opacity=vis?(on?1:.75):.05;g.userData.det.material.opacity=vis?.18:0;g.userData.mesh.pickable=vis}
-    for(const [k,l] of Object.entries(lvLines))l.position.y=off(k);
-    ramp.visible=!explode&&level==='all';
+      m.opacity=vis?1:.04;g.userData.ed.material.opacity=vis?(on?1:.75):.05;g.userData.det.material.opacity=vis?.2:0;g.userData.mesh.pickable=vis}
+    for(const [k,g] of Object.entries(lvG)){g.position.y=off(k);g.visible=level==='all'||level===k}
+    const whole=!explode&&level==='all';roof.visible=whole;ramp.visible=whole;
   }
-  const tgt=new THREE.Vector3(34,1,22);let th=o.th??.7,ph=o.ph??.95,rad=190,rad0=190;
+  const tgt=new THREE.Vector3(34,0,27);let th=o.th??.7,ph=o.ph??.95,rad=190,rad0=190;
   const upd=()=>{ph=Math.max(.25,Math.min(1.45,ph));rad=Math.max(45,Math.min(360,rad));cam.position.set(tgt.x+rad*Math.sin(ph)*Math.sin(th),tgt.y+rad*Math.cos(ph),tgt.z+rad*Math.sin(ph)*Math.cos(th));cam.lookAt(tgt)};
-  // labels
   const L=(o.labels||[]).map(l=>{const b=document.createElement('button');b.className='xl';b.type='button';b.textContent=l.t;b.addEventListener('click',()=>{if(l.room)pickRoom(l.room)});o.labelsEl.appendChild(b);return {...l,el:b}});
   const v3=new THREE.Vector3();
   function placeLabels(){if(!L.length)return;const W=host.clientWidth,H=host.clientHeight;
@@ -1373,9 +1350,8 @@ function makeModel(host,o){
       const x=(v3.x+1)/2*W,y=(1-v3.y)/2*H;l.el.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;l.el.style.opacity=vis&&v3.z<1?1:0;l.el.style.pointerEvents=vis?'auto':'none';l.el.classList.toggle('on',l.room===sel)}}
   const draw=()=>{renderer.render(scene,cam);placeLabels()};
   let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
-  const size=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();rad0=(w/h<.75?340:w<600?250:w/h>1.6?170:200)*(o.zoom||1);if(!interacted)rad=rad0;upd();draw()};
+  const size=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();rad0=(w/h<.75?265:w<600?220:w/h>1.6?160:190)*(o.zoom||1);if(!interacted)rad=rad0;upd();draw()};
   new ResizeObserver(size).observe(host);
-  // idle rotation (explore only)
   if(o.auto&&!RM){let last=0;const spin=t=>{requestAnimationFrame(spin);if(interacted||!host.offsetParent)return;if(t-last<33)return;last=t;th+=.0025;upd();draw()};requestAnimationFrame(spin)}
   const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
   const pick=(cx,cy)=>{const b=renderer.domElement.getBoundingClientRect();mv.set((cx-b.left)/b.width*2-1,-(cy-b.top)/b.height*2+1);ray.setFromCamera(mv,cam);
@@ -1389,7 +1365,7 @@ function makeModel(host,o){
       upd();req();if(o.tip)o.tip.style.display='none';return}
     const r=pick(e.clientX,e.clientY),nh=r?(r.alias||r.id):null;if(nh!==hov){hov=nh;paint();req()}
     cv.style.cursor=r?'pointer':'grab';
-    if(o.tip){const t=o.tip;if(r){const b=host.getBoundingClientRect();t.style.display='block';t.style.left=(e.clientX-b.left)+'px';t.style.top=(e.clientY-b.top)+'px';t.textContent=`${r.n} · ${r.lv}${resOf(r.id).length?' · 예약 가능':''}`}else t.style.display='none'}
+    if(o.tip){const t=o.tip;if(r){const b=host.getBoundingClientRect();t.style.display='block';t.style.left=(e.clientX-b.left)+'px';t.style.top=(e.clientY-b.top)+'px';t.textContent=`${r.n} · ${r.lv}${resOf(r.alias||r.id).length?' · 예약 가능':''}`}else t.style.display='none'}
   });
   const end=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=0;if(down&&moved<6&&e.type==='pointerup'){const r=pick(e.clientX,e.clientY);if(r)pickRoom(r.id)}down=null};
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
@@ -1399,7 +1375,7 @@ function makeModel(host,o){
   return {
     setLevel(l){level=l;paint();req()},
     setExplode(b){explode=b;paint();req()},
-    select(id){sel=id;const r=RB[id];if(r&&level!=='all'&&r.lv!==level)level='all';paint();req();return level},
+    select(id){if(RB[id]&&RB[id].alias)id=RB[id].alias;sel=id;const r=RB[id];if(r&&level!=='all'&&r.lv!==level)level='all';paint();req();return level},
     reset(){interacted=false;th=o.th??.7;ph=o.ph??.95;rad=rad0;upd();req()}
   };
 }
@@ -1418,14 +1394,14 @@ function initModel(){
 let xModel=null,xInit=false;
 function initExplore(){
   if(xInit)return;xInit=true;
-  const top=r=>{const q=RB[r];return [(q.r[0]+q.r[2])/2,q.y+q.h+1.2,(q.r[1]+q.r[3])/2]};
+  const top=(id,dy)=>{const q=RB[id],c=cen(q.poly);return [c[0],q.y+q.h+(dy||1.2),c[1]]};
   const labels=[
-    {t:'B1 · −4.80',lv:'B1',exp:1,p:[78,-4.8,-2]},{t:'GF · ±0.00',lv:'GF',exp:1,p:[78,0,-2]},{t:'2F · +4.40',lv:'2F',exp:1,p:[78,4.4,-2]},
-    {t:'Digital Hub',lv:'B1',room:'CORE',p:top('CORE')},{t:'Town Hall',lv:'B1',room:'TOWNHALL',p:top('TOWNHALL')},{t:'sleep() · Garden',lv:'B1',room:'GARDEN',p:top('GARDEN')},
-    {t:'Demo Hall',lv:'GF',room:'DEMO',p:top('DEMO')},{t:'FAB LAB',lv:'GF',room:'LAB',p:top('LAB')},{t:'Test Field',lv:'GF',room:'TEST',p:top('TEST')},
-    {t:'Library Lounge',lv:'2F',room:'STUDIO',p:top('STUDIO')},{t:'Mentoring Room',lv:'B1',room:'MENTOR1',p:top('MENTOR2')}
+    {t:'B1 · −5.00',lv:'B1',exp:1,p:[76,-5,12]},{t:'GF · ±0.00',lv:'GF',exp:1,p:[76,0,12]},{t:'2F · +5.00',lv:'2F',exp:1,p:[76,5,12]},
+    {t:'Entry · LOG IN!',lv:'B1',room:'LOBBY',p:top('LOBBY')},{t:'Town Hall Hub',lv:'B1',room:'TOWNHALL',p:top('TOWNHALL')},{t:'Digital Hub',lv:'B1',room:'CORE',p:top('CORE')},{t:'Mentoring Room',lv:'B1',room:'MENTOR1',p:top('MENTOR2')},
+    {t:'FAB LAB',lv:'GF',room:'LAB',p:top('LAB')},{t:'Demo Hall',lv:'GF',room:'DEMO',p:top('DEMO')},{t:'Test Field',lv:'GF',room:'TEST',p:top('TEST')},
+    {t:'Meeting Pod',lv:'2F',room:'POD',p:top('POD3',2)},{t:'Library Lounge',lv:'2F',room:'STUDIO',p:top('STUDIO')},{t:'Cafeteria',lv:'2F',room:'CAFE',p:top('CAFE')},{t:'Gallery',lv:'2F',room:'GALLERY',p:top('GALLERY')}
   ];
-  xModel=makeModel($('#xhost'),{auto:true,labels,labelsEl:$('#xlabels'),th:.55,ph:1.02,zoom:.95,onPick:showX});
+  xModel=makeModel($('#xhost'),{auto:true,labels,labelsEl:$('#xlabels'),th:.45,ph:.95,zoom:.95,onPick:showX});
   if(!xModel){$('#xnogl').style.display='grid';return}
   let ex=false;
   $('#xexp').addEventListener('click',()=>{ex=!ex;$('#xexp').setAttribute('aria-pressed',String(ex));xModel.setExplode(ex)});
@@ -1442,90 +1418,6 @@ function show3D(id){
   showX(id);$('#xhost').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
 }
 $('#xcList').addEventListener('click',()=>{const id=$('#xcList').dataset.id;S.sf='all';S.sl='all';$$('#sf .chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.f==='all'||x.dataset.l==='all')));renderSpaces();const el=$('#sp-'+id);if(el){el.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});el.style.boxShadow='0 0 0 2px var(--ink)';setTimeout(()=>el.style.boxShadow='',1600)}});
-
-/* ================= FLOOR PLAN ================= */
-const PLAN={"view":[910.0,960.0],"pins":{"B1":[{"id":"LOBBY","z":"connect","label":"Check-in Lobby","area":157,"pts":[[28.11,51.51]]},{"id":"REST","z":"calm","label":"Rest Lounge","area":147,"pts":[[40.92,66.81]]},{"id":"MENTOR1","z":"connect","label":"Mentoring 1","area":22,"pts":[[38.61,43.36]]},{"id":"MENTOR2","z":"connect","label":"Mentoring 2","area":23,"pts":[[42.77,39.95]]},{"id":"SEMINAR","z":"calm","label":"Seminar Room","area":66,"pts":[[50.47,31.13]]},{"id":"MENTOR3","z":"connect","label":"Mentoring 3","area":28,"pts":[[58.47,27.16]]},{"id":"TOWNHALL","z":"connect","label":"Town Hall","area":299,"pts":[[58.53,45.39]]},{"id":"GARDEN","z":"garden","label":"Sunken Garden","area":71,"pts":[[54.38,57.52]]},{"id":"CORE","z":"connect","label":"Command Core","area":763,"pts":[[76.9,38.64]]},{"id":"STAFF","z":"support","label":"Staff Office","area":294,"pts":[[78.05,20.99]]}],"GF":[{"id":"CORNER","z":"connect","label":"Corner Lounge","area":132,"pts":[[35.25,50.15]]},{"id":"CLASSB","z":"calm","label":"Classroom B","area":75,"pts":[[36.63,59.35]]},{"id":"CLASSA","z":"calm","label":"Classroom A","area":113,"pts":[[43.81,68.45]]},{"id":"DEMO","z":"connect","label":"Demo Hall","area":269,"pts":[[60.86,83.14]]},{"id":"TEST","z":"boost","label":"Test Zone","area":141,"pts":[[78.46,70.26]]},{"id":"TOOL","z":"boost","label":"Tool & Material","area":140,"pts":[[79.56,58.59]]},{"id":"MAKER","z":"boost","label":"Maker Commons","area":58,"pts":[[79.84,50.26]]},{"id":"LAB","z":"boost","label":"LAB","area":266,"pts":[[80.35,35.59]]},{"id":"NELOUNGE","z":"connect","label":"NE Corner Lounge","area":215,"pts":[[80.94,20.94]]}],"2F":[{"id":"LOUNGE2","z":"connect","label":"Campfire Lounge","area":163,"pts":[[34.87,58.64]]},{"id":"MEETL","z":"boost","label":"Meeting Room L","area":38,"pts":[[24.64,51.1]]},{"id":"MEET","z":"boost","label":"Meeting Rooms","area":104,"pts":[[33.19,39.36],[42.56,31.8],[51.89,24.18],[62.93,27.14],[44.22,42.37],[53.58,34.77]]},{"id":"OFFICE","z":"calm","label":"Shared Office","area":104,"pts":[[43.89,69.13]]},{"id":"GALLERY","z":"connect","label":"Alumni Gallery","area":271,"pts":[[64.66,79.99]]},{"id":"PSTUDIO","z":"boost","label":"Project Studio","area":140,"pts":[[79.56,58.59]]},{"id":"STEPDINING","z":"connect","label":"Step Dining / Cafe","area":108,"pts":[[80.41,38.62]]},{"id":"KITCHEN","z":"support","label":"Kitchen","area":64,"pts":[[82.42,31.06]]},{"id":"CAFE","z":"connect","label":"Cafeteria","area":298,"pts":[[80.93,20.73]]}]},"studio":{"id":"STUDIO","z":"calm","label":"Open Studio","pts":[[49.29,64.93]]}};
-const PLAN_LV={B1:{fl:'FL −4.80 ~ −1.20'},GF:{fl:'FL −1.20 ~ +1.50'},'2F':{fl:'FL +2.20 ~ +6.40  ·  STUDIO +7.40'}};
-// spaces drawn on the plan that are not bookable rooms in ROOMS
-const PLAN_X={
- NELOUNGE:{n:'NE Corner Lounge',kr:'NE 코너 라운지 · 스태프 데스크',el:'−1.20',fn:'merge()'},
- TOOL:{n:'Tool & Material Room',kr:'공구 · 재료실',el:'−0.40',fn:'run.build'},
- CAFE:{n:'Cafeteria',kr:'카페테리아',el:'+3.60',fn:'merge()'},
- KITCHEN:{n:'Kitchen',kr:'주방',el:'+3.60',fn:'—'},
- STEPDINING:{n:'Step Dining / Cafe',kr:'스텝 다이닝 · 카페',el:'+4.30',fn:'merge()'},
- PSTUDIO:{n:'Project Studio',kr:'프로젝트 스튜디오',el:'+5.00',fn:'run.build',f:['팀 베이 A–D','이동식 핀업 파티션','랩 뷰 벤치']},
- GALLERY:{n:'Alumni Gallery',kr:'알럼나이 갤러리',el:'+6.40',fn:'commit',f:['졸업 작품 아카이브','코호트 01–05']},
- MEETL:{n:'Meeting Room L',kr:'미팅룸 L · 12인',el:'+5.60',fn:'call(team)'},
- MEET:{n:'Meeting Rooms ×6',kr:'미팅룸 6실 · 4–6인',el:'+2.20 ~ +3.60',fn:'call(team)'}
-};
-// net areas as noted on the 12W drawing
-const PLAN_AREA={LOBBY:168,STAFF:306,MENTOR1:45,MENTOR2:45,MENTOR3:53,SEMINAR:71,CORNER:98,CLASSB:80,CLASSA:120,DEMO:313,TEST:148,TOOL:145,MAKER:60,LAB:274,NELOUNGE:222};
-const PL={lv:'B1',sel:null,svg:{},init:false};
-const PLAN_NAME={MENTOR1:['Mentoring 1','멘토링룸 1'],MENTOR2:['Mentoring 2','멘토링룸 2'],MENTOR3:['Mentoring 3','멘토링룸 3'],LOUNGE2:['Upper Lounge','캠프파이어 라운지 · 보이드 조망']};
-function plMeta(id){const r=RB[id];if(r){const nm=PLAN_NAME[id];return{...r,...(nm?{n:nm[0],kr:nm[1]}:{}),book:true}}const x=PLAN_X[id];return x?{id,z:(plPin(id)||{}).z||'connect',lv:plLevelOf(id),...x}:null}
-function plPin(id){for(const lv in PLAN.pins){const p=PLAN.pins[lv].find(q=>q.id===id);if(p)return p}return null}
-function plLevelOf(id){if(id==='STUDIO')return '2F';for(const lv in PLAN.pins)if(PLAN.pins[lv].some(q=>q.id===id))return lv;return RB[id]?RB[id].lv:null}
-async function plSvg(name){
-  if(PL.svg[name])return PL.svg[name];
-  const t=await fetch(`plans/plan-${name.toLowerCase()}.svg`).then(r=>{if(!r.ok)throw r.status;return r.text()});
-  return PL.svg[name]=t;
-}
-function initPlan(){
-  if(PL.init||!PLAN)return;PL.init=true;
-  $('#planLv').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(b)planShow(b.dataset.lv)});
-  $('#planLv').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const L=['B1','GF','2F'];const i=(L.indexOf(PL.lv)+(e.key==='ArrowRight'?1:2))%3;planShow(L[i]);$(`#planLv [data-lv="${L[i]}"]`).focus()});
-  const hot=(id,on)=>{if(!id)return;$$(`#planArt .pl-rm[data-id="${id}"]`).forEach(p=>p.classList.toggle('hot',on));$$(`#planPins .pin[data-id="${id}"],#planList button[data-id="${id}"]`).forEach(p=>p.classList.toggle('hot',on))};
-  for(const sel of ['#planArt','#planPins','#planList']){
-    const el=$(sel);
-    el.addEventListener('mouseover',e=>{const t=e.target.closest('[data-id]');if(t)hot(t.dataset.id,true)});
-    el.addEventListener('mouseout',e=>{const t=e.target.closest('[data-id]');if(t)hot(t.dataset.id,false)});
-    el.addEventListener('click',e=>{const t=e.target.closest('[data-id]');if(t)planSelect(t.dataset.id)});
-  }
-  addEventListener('resize',plSb);
-  planShow('B1');
-  setTimeout(()=>['GF','2F','studio'].forEach(n=>plSvg(n).catch(()=>{})),1200);
-}
-function plSb(){const b=$('#planBox'),s=$('#planSb');if(b&&s)s.style.width=(b.clientWidth*200/PLAN.view[0])+'px'}
-async function planShow(lv,keepSel){
-  PL.lv=lv;$$('#planLv [data-lv]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.lv===lv)));
-  $('#planBig').textContent=lv;$('#planFl').textContent=PLAN_LV[lv].fl;
-  if(!keepSel){PL.sel=null;$('#planCard').hidden=true}
-  const pins=PLAN.pins[lv].slice();if(lv==='2F')pins.push(PLAN.studio);
-  $('#planPins').innerHTML=pins.map((p,i)=>{const m=plMeta(p.id)||{n:p.label};const big=(PLAN_AREA[p.id]||p.area||0)>=90||p.id==='STUDIO';
-    return p.pts.map(([x,y],k)=>`<button class="pin${big&&k===0?' big':''}${p.id==='STUDIO'?' up':''}" data-id="${p.id}" data-z="${p.z}" style="left:${x}%;top:${y}%" aria-label="${esc(m.n)}"><i>${p.id==='STUDIO'?'↑':String(i+1).padStart(2,'0')}</i><span>${esc(m.n)}</span></button>`).join('')}).join('');
-  $('#planList').innerHTML=pins.map((p,i)=>{const m=plMeta(p.id)||{n:p.label,kr:''};
-    return `<li><button data-id="${p.id}" aria-pressed="false"><span class="no">${p.id==='STUDIO'?'↑':String(i+1).padStart(2,'0')}</span><span><b><i class="zd z-${p.z}"></i>${esc(m.n)}</b><span class="kr">${esc(m.kr||'')}</span></span><span class="el">${esc(m.el||'')}</span></button></li>`}).join('');
-  try{const t=await plSvg(lv);if(PL.lv!==lv)return;$('#planArt').innerHTML=t}
-  catch(err){$('#planArt').innerHTML='<div class="plan-err">평면 파일을 불러오지 못했어요<br>plans/plan-'+lv.toLowerCase()+'.svg</div>'}
-  plSb();if(PL.sel)plMark(PL.sel);
-}
-function plMark(id){
-  $$('#planArt .pl-rm').forEach(p=>p.classList.toggle('sel',p.dataset.id===id));
-  $$('#planPins .pin').forEach(p=>p.classList.toggle('sel',p.dataset.id===id));
-  $$('#planList button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));
-}
-async function planSelect(id){
-  const m=plMeta(id);if(!m)return;PL.sel=id;plMark(id);
-  const book=m.book&&resOf(m.alias||id).length,area=PLAN_AREA[id];
-  const c=$('#planCard');c.hidden=false;
-  c.innerHTML=`<button class="xx" aria-label="닫기" id="planX">×</button>
-    <div style="display:flex;gap:6px"><span class="pill"><i class="zd z-${m.z}"></i>${m.z==='garden'?'open air':m.z}</span><span class="pill">${m.lv||PL.lv} · ${esc(m.el||'')}</span></div>
-    <h3>${esc(m.n)}</h3><p class="info">${esc(m.kr||'')}</p>${m.fn&&m.fn!=='—'?`<div class="fn">${esc(m.fn)}</div>`:''}
-    ${m.f&&m.f.length?`<ul>${m.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-    <div class="meta">${area?`<div><span>AREA</span><strong>${area} m²</strong></div>`:''}${m.cap?`<div><span>CAPACITY</span><strong>${esc(m.cap)}</strong></div>`:''}<div><span>LEVEL</span><strong>FL ${esc(m.el||'')}</strong></div></div>
-    ${id==='STUDIO'?'<div class="thumb" id="planThumb"></div>':''}
-    <div class="acts">${book?`<button class="btn" data-pbook="${id}">예약하기</button>`:m.book?`<span class="note" style="align-self:center">${m.nobook?'교육 일정에 따라 사용 · 개인 예약 불가':'예약 없이 이용 · drop-in'}</span>`:''}${m.book?`<button class="btn light" data-p3d="${m.alias||id}">3D에서 보기</button>`:''}</div>`;
-  $('#planX').onclick=()=>{c.hidden=true;PL.sel=null;plMark(null)};
-  const b=c.querySelector('[data-pbook]');if(b)b.onclick=()=>{if(m.alias){S.res=id;selectRoom(id,true)}else selectRoom(id);location.hash='book'};
-  const x=c.querySelector('[data-p3d]');if(x)x.onclick=()=>show3D(x.dataset.p3d);
-  if(id==='STUDIO')plSvg('studio').then(t=>{const th=$('#planThumb');if(th)th.innerHTML=t+'<p class="note" style="margin-top:8px">OPEN STUDIO PARTIAL PLAN · +7.40 · 1:250</p>'}).catch(()=>{});
-  if(matchMedia('(max-width:960px)').matches)c.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});
-}
-function planFocus(id){
-  const lv=plLevelOf(id);if(!lv)return;initPlan();
-  $('#plan').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
-  if(PL.lv!==lv){PL.sel=id;planShow(lv,true).then(()=>planSelect(id))}else planSelect(id);
-}
 
 /* ================= SPLASH ================= */
 let splashDone=false,splashRun=false;

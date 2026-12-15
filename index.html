@@ -337,6 +337,48 @@ body.isfull .top,body.isfull footer{display:none}
 @keyframes sh{25%{transform:translateX(-8px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 @media(max-width:720px){.login .hc.lg{font-size:clamp(26px,9vw,40px)}.login .hc.lg input{width:100%;order:3;margin:6px 0}}
 @media (prefers-reduced-motion:reduce){.login.shake .hc.lg{animation:none}}
+/* final deck additions */
+.ext{margin:0 0 14px;position:relative;border-radius:22px;overflow:hidden;background:var(--card)}
+.ext img{width:100%;height:auto;display:block;aspect-ratio:1744/902;object-fit:cover}
+.ext figcaption{position:absolute;left:18px;bottom:16px;right:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.ext figcaption b{font:800 clamp(28px,4vw,52px)/.9 var(--dot)}
+.ext figcaption span{font:12px var(--mono);background:rgba(17,17,17,.55);padding:4px 10px;border-radius:999px;text-shadow:none}
+.lms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.lms .card b{font:800 30px/1 var(--dot);display:block;margin:18px 0 6px}
+.lms ul{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.lms li{font-size:13px;background:var(--white);border-radius:8px;padding:3px 9px}
+.dl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.dl3 h3{font:600 20px var(--mono)}
+.dl3 .sub2{color:var(--mute);font-size:14px;margin:4px 0 12px}
+.dl3 ol{margin:0;padding:0;list-style:none;counter-reset:d}
+.dl3 li{counter-increment:d;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.55}
+.dl3 li b{display:block;font-weight:500;margin-bottom:2px}
+.dl3 li b:before{content:"0" counter(d) "  ";font:11px var(--mono);color:var(--mute)}
+.massg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.massg figure{margin:0;background:var(--white);border-radius:16px;padding:14px}
+.massg img{width:100%;height:auto;display:block;mix-blend-mode:multiply}
+.massg figcaption{font-size:14px;margin-top:8px}
+.massg figcaption b{display:block;font:500 13px var(--mono)}
+.massg figcaption span{color:var(--mute);font-size:13px}
+.zon{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px;align-items:start;margin-top:14px}
+.zon img{width:100%;height:auto;display:block;border-radius:12px;background:#fff}
+.zon .lvrow{padding:16px 0;border-top:1px solid var(--line)}
+.zon .lvrow b{font:800 34px/1 var(--dot);display:block;margin-bottom:6px}
+.area td.r{text-align:right;font-family:var(--mono);white-space:nowrap}
+.area tr.g td{font:500 12px var(--mono);color:var(--mute);padding-top:18px}
+.dw{margin-top:56px}
+.dw-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;align-items:start}
+.dw-plan{background:var(--white);border-radius:20px;padding:clamp(10px,2vw,24px);display:block}
+.dw-plan img{width:100%;height:auto;display:block}
+.dw-side{background:var(--card);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.dw-side .lvb{font:800 clamp(48px,6vw,72px)/.85 var(--dot)}
+.dw-side ol{margin:0;padding-left:20px;font-size:14px;line-height:1.8}
+.dw-r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.dw-r figure{margin:0;background:var(--card);border-radius:18px;overflow:hidden}
+.dw-r img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.dw-r figcaption{font:12px var(--mono);padding:10px 14px;color:var(--mute)}
+@media(max-width:960px){.dw-grid,.zon{grid-template-columns:minmax(0,1fr)}.lms,.dl3,.massg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.dw-r{grid-template-columns:minmax(0,1fr)}.massg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.view.on,.sub.on{animation:none}.cur{animation:none}.toast{transition:none}}
 @media(max-width:960px){.split,.bookg,.meg,.locg,.intro2,.head{grid-template-columns:minmax(0,1fr)}.side{position:static;flex-direction:row;overflow-x:auto}.side a{flex:none}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.viewer{height:460px}}
 @media(max-width:720px){.bar{grid-template-columns:auto minmax(0,1fr)}.nav{position:fixed;left:8px;right:8px;bottom:10px;margin:0;background:var(--white);border-radius:14px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.12);justify-content:space-between}.nav a{padding:8px 10px;font-size:13px}body{padding-bottom:70px}.stats,.feat,.g2,.g3,.sgrid,.occ{grid-template-columns:minmax(0,1fr)}.stats>div{border-right:0;border-bottom:1px solid var(--line);min-height:150px}.g4{grid-template-columns:minmax(0,1fr)}.tr{grid-template-columns:90px minmax(0,1fr) auto}.nodes{aspect-ratio:1060/420}.map{min-height:420px}.viewer .hint{display:none}}
@@ -511,6 +553,7 @@ body.isfull .top,body.isfull footer{display:none}
     <div class="asc"><canvas id="asc" aria-label="대지 형태와 중정을 문자로 그린 움직이는 평면"></canvas></div>
   </div>
 
+  <figure class="ext"><img src="img/final/exterior.jpg" alt="외관 투시도: 업무시설 타워 사이에 놓인 경사 지붕의 오각형 캠퍼스와 중정 천창, 앞쪽 광장" loading="lazy"><figcaption><b>EXTERIOR.</b><span>GCC Square 연계 업무시설 부지 · 양재</span></figcaption></figure>
   <div class="feat">
     <a href="#spaces"><span class="ar">01 / Spaces</span><div><h3>14개의 공간<br><span class="g">집중하고, 만나고, 만들고, 보여주는 곳</span></h3></div></a>
     <a href="#book"><span class="ar">02 / Book</span><div><h3>모형에서 바로 예약<br><span class="g">3D 매스를 눌러 공간과 시간을 고르세요</span></h3></div></a>
@@ -535,17 +578,23 @@ body.isfull .top,body.isfull footer{display:none}
       <a href="#intro-concept" data-s="concept">Concept <span>04</span></a>
       <a href="#intro-users" data-s="users">Users &amp; day <span>05</span></a>
       <a href="#intro-program" data-s="program">Program <span>06</span></a>
+      <a href="#intro-mass" data-s="mass">Mass &amp; zoning <span>07</span></a>
     </nav>
     <div>
       <!-- goal -->
       <div class="sub" id="s-goal">
-        <h2><span class="nw">A place to</span><br><span class="nw">learn, build, and show</span></h2>
+        <h2><span class="nw">국가가 제공하는</span><br><span class="g nw">프로젝트 기반 AI 교육 공공시설</span></h2>
         <p class="lead">여러 기업이 AI 교육과정을 운영할 수 있도록 교육·제작·테스트 공간을 갖춰 기업에 임대하는 공공 교육시설. 오피스나 연수원 한 층을 빌린 강의실이 아니라, 수개월 동안 전일제로 팀 프로젝트를 이어 가는 교육생의 하루에 맞춰 공간을 짠다.</p>
+        <div class="lms">
+          <div class="card"><span class="note">LEARN · 배우는 곳</span><b>LEARN.</b><ul><li>강의실</li><li>개인 워크스테이션</li></ul></div>
+          <div class="card"><span class="note">MAKE · 만드는 곳</span><b>MAKE.</b><ul><li>미팅룸</li><li>세미나룸</li><li>FAB LAB</li></ul></div>
+          <div class="card"><span class="note">SHOW · 시연하는 곳</span><b>SHOW.</b><ul><li>테스트존</li><li>데모홀</li><li>갤러리</li></ul></div>
+        </div>
         <div class="card w" style="margin-bottom:14px"><svg viewBox="0 0 900 230" width="100%" role="img" aria-label="운영 구조: 서울시 소유, 공공기관 운영, 기업 임차, 교육생 사용, 웹캠퍼스와 물리 캠퍼스 실시간 동기화" id="govSvg"></svg></div>
         <div class="g3">
           <div class="card"><span class="note">OPERATE</span><h3 style="margin-top:30px">서울시 소유, 공공기관 운영</h3><p class="small">교직원공제회 부지 개발의 공공기여 공간으로 확보.</p></div>
           <div class="card"><span class="note">LEASE</span><h3 style="margin-top:30px">기업이 과정 단위로 임차</h3><p class="small">삼성전자, SK하이닉스, SK AX, 현대자동차 등.</p></div>
-          <div class="card"><span class="note">USE</span><h3 style="margin-top:30px">교육생 · 멘토 · 산업전문가</h3><p class="small">취업준비생, 대학생, 예비 개발자와 현업 전문가.</p></div>
+          <div class="card"><span class="note">USE</span><h3 style="margin-top:30px">교육생 · 멘토 · 현업자</h3><p class="small">취업준비생, 대학생, 예비 개발자와 현업 전문가.</p></div>
         </div>
       </div>
       <!-- background -->
@@ -607,6 +656,20 @@ body.isfull .top,body.isfull footer{display:none}
     calm();
 }</div>
         <div class="g2 lex" id="lex"></div>
+        <div class="dl3">
+          <div class="card"><h3>loop</h3><p class="sub2">반복문 → 끊기지 않고 도는 경사로</p><ol>
+            <li><b>경사로 루프</b>층 안에서는 네 단의 스플릿 레벨로, 층 사이는 경사로로 이어 B1 −5.00에서 2F +7.50까지 한 줄로 순환한다.</li>
+            <li><b>보이드를 감싸는 동선</b>아트리움 보이드 둘레를 돌기 때문에 어느 참에서든 위아래 층의 활동이 보인다. 유리 난간으로 시선을 막지 않는다.</li>
+            <li><b>머무는 공간이 되는 참</b>참마다 세미나룸, 코너 라운지, 갤러리가 붙어 지나가는 길이 곧 머무는 공간이 된다.</li></ol></div>
+          <div class="card"><h3>merge</h3><p class="sub2">합치기 → 벽 대신 겹침으로 만든 경계</p><ol>
+            <li><b>Library Lounge / Open Workstation</b>혼자 집중하는 부스, 창가 바와 함께 쓰는 소파, 그룹 테이블이 한 판 위에 공존한다.</li>
+            <li><b>Town Hall Hub / Digital Hub</b>쉬어가는 계단과 발표·이벤트 무대가 하나의 바닥을 나눠 쓴다.</li>
+            <li><b>Test / Demo Hall</b>만들고 시험하는 무대(BOOST)와 지켜보는 객석(CALM)이 한 홀 안에서 겹친다.</li></ol></div>
+          <div class="card"><h3>indent</h3><p class="sub2">들여쓰기 → 튀어나오고 들어가는 단차와 깊이</p><ol>
+            <li><b>Town Hall</b>계단석이 단마다 들여 앉아 하나의 바닥 안에 깊이를 만든다.</li>
+            <li><b>천장</b>천장 패널을 랜덤한 높이로 내려, 천장면에서 자연스러운 들여쓰기가 된다.</li>
+            <li><b>Meeting Pod</b>미팅 포드를 일렬로 세우지 않고, 평면에서는 앞뒤로, 입면에서는 높낮이를 달리해 엇갈려 놓는다.</li></ol></div>
+        </div>
         <div class="card" style="margin-top:14px"><span class="note">NAMING</span>
           <table style="margin-top:8px"><tbody>
             <tr><td class="m">main()</td><td>메인 게이트 · 체크인 로비</td></tr>
@@ -636,9 +699,19 @@ body.isfull .top,body.isfull footer{display:none}
         <h2><span class="nw">One hub, three clusters</span><br><span class="g nw">사이 공간은 CONNECT</span></h2>
         <p class="lead">커먼즈를 중심에 두고 조용한 몰입 공간과 시끄러운 제작 공간을 반대편에 둔다. 둘 사이는 지나가는 복도가 아니라 머물고 만나는 CONNECT.</p>
         <div class="card w" style="margin-bottom:14px">
-          <span class="note">AREA RATIO</span>
-          <div class="bars"><div style="width:35%;background:var(--boost)">BOOST 35</div><div style="width:30%;background:var(--conn);color:#2a3300">CONNECT 30</div><div style="width:25%;background:var(--calm)">CALM 25</div><div style="width:10%;background:var(--soft)"></div></div>
-          <p class="note">나머지는 스태프 오피스·코어·설비 등 지원 공간</p>
+          <span class="note">TOTAL AREA · 7,200㎡</span>
+          <div class="bars"><div style="width:67%;background:var(--conn);color:#2a3300">CONNECT 4,829㎡</div><div style="width:13.5%;background:var(--boost)">BOOST</div><div style="width:6%;background:var(--calm)"></div><div style="width:13.5%;background:var(--soft)">SUPPORT</div></div>
+          <p class="note">CONNECT 67% (램프 · 복도 2,508㎡ 포함) · BOOST 13% · CALM 6% · SUPPORT 14% — 최종 면적표 기준</p>
+          <div style="overflow-x:auto;margin-top:10px"><table class="area" style="min-width:420px"><thead><tr><th>activity</th><th>program</th><th class="r" style="text-align:right">area</th></tr></thead><tbody>
+            <tr class="g"><td colspan="3"><i class="zd z-support"></i> SUPPORT · 973㎡</td></tr>
+            <tr><td class="m">ARRIVE</td><td>ENT</td><td class="r">168㎡</td></tr><tr><td class="m">RUN</td><td>Staff Office</td><td class="r">306㎡</td></tr><tr><td class="m">SERVE</td><td>Kitchen</td><td class="r">54㎡</td></tr><tr><td class="m">LIFT</td><td>Core</td><td class="r">340㎡</td></tr><tr><td class="m">WC</td><td>WC</td><td class="r">105㎡</td></tr>
+            <tr class="g"><td colspan="3"><i class="zd z-calm"></i> CALM · 433㎡</td></tr>
+            <tr><td class="m">LEARN</td><td>Classroom</td><td class="r">271㎡</td></tr><tr><td class="m">FOCUS</td><td>Open Workstation</td><td class="r">90㎡</td></tr><tr><td class="m">FOCUS</td><td>Workstation</td><td class="r">72㎡</td></tr>
+            <tr class="g"><td colspan="3"><i class="zd z-boost"></i> BOOST · 970㎡</td></tr>
+            <tr><td class="m">TEAM UP</td><td>Digital Hub</td><td class="r">205㎡</td></tr><tr><td class="m">MEET</td><td>Meeting Room</td><td class="r">198㎡</td></tr><tr><td class="m">MAKE</td><td>FAB LAB</td><td class="r">419㎡</td></tr><tr><td class="m">TEST</td><td>Test Zone</td><td class="r">148㎡</td></tr>
+            <tr class="g"><td colspan="3"><i class="zd z-connect"></i> CONNECT · 4,829㎡</td></tr>
+            <tr><td class="m">REST</td><td>Library / Corner Lounge</td><td class="r">1,080㎡</td></tr><tr><td class="m">REST</td><td>Private Lounge</td><td class="r">160㎡</td></tr><tr><td class="m">SHOW</td><td>Demo Hall</td><td class="r">313㎡</td></tr><tr><td class="m">SHOW</td><td>Gallery</td><td class="r">252㎡</td></tr><tr><td class="m">MENTOR</td><td>Mentoring Room</td><td class="r">143㎡</td></tr><tr><td class="m">EAT</td><td>Cafeteria</td><td class="r">373㎡</td></tr><tr><td class="m">MOVE</td><td>Ramp</td><td class="r">1,219㎡</td></tr><tr><td class="m">MOVE</td><td>Corridor</td><td class="r">1,289㎡</td></tr>
+          </tbody></table></div>
         </div>
         <figure class="card w fig" style="margin-bottom:14px">
           <span class="note">BETWEEN? CONNECT!</span>
@@ -646,6 +719,20 @@ body.isfull .top,body.isfull footer{display:none}
           <figcaption>지나가기만 하는 통로(CORRIDOR)를 머물고 만나는 사이 공간(CONNECT)으로 — 하루 9번의 전환이 모두 라운지 · 멘토링 · 데모홀을 지난다. 이 개념이 평면의 사잇공간으로 이어진다.</figcaption>
         </figure>
         <div class="card"><span class="note">NOISE × OPENNESS</span><svg viewBox="0 0 400 300" width="100%" style="margin:10px auto 0;max-width:460px;display:block" id="nxo" role="img" aria-label="소음과 개방도 매트릭스"></svg></div>
+      </div>
+      <!-- mass -->
+      <div class="sub" id="s-mass">
+        <h2><span class="nw">두 개의 축에서</span><br><span class="g nw">하나의 닫힌 루프로</span></h2>
+        <p class="lead">업무시설의 두 배치 축을 따라 매스를 놓고, 남측 모서리에서 합친 뒤 링으로 닫는다. 진입부는 램프로 내려앉히고 지붕은 하나의 경사면으로 묶었다.</p>
+        <div class="massg"><figure><img src="img/final/mass-0.jpg" alt="매스 다이어그램 Site" loading="lazy"><figcaption><b>Site</b><span>사이트 분석 결과 이 대지를 지나는 두 개의 주요 축이 읽힌다. 업무시설의 배치 축에 따라 이 대지 위에서도 업무시설의 축을 유지한다.</span></figcaption></figure><figure><img src="img/final/mass-1.jpg" alt="매스 다이어그램 01 · Two main axes" loading="lazy"><figcaption><b>01 · Two main axes</b><span>두 축을 따라 각각 매스를 배치하고 축이 교차하는 중심을 비운다.</span></figcaption></figure><figure><img src="img/final/mass-2.jpg" alt="매스 다이어그램 02 · Merge at the corner" loading="lazy"><figcaption><b>02 · Merge at the corner</b><span>두 매스를 남측 모서리에서 결합하고 대지 경계에 맞춰 외곽을 정리한다.</span></figcaption></figure><figure><img src="img/final/mass-3.jpg" alt="매스 다이어그램 03 · Close the loop" loading="lazy"><figcaption><b>03 · Close the loop</b><span>열린 형태의 매스를 연결해 링 형태의 닫힌 루프를 완성한다.</span></figcaption></figure><figure><img src="img/final/mass-4.jpg" alt="매스 다이어그램 04 · Sink the entry" loading="lazy"><figcaption><b>04 · Sink the entry</b><span>진입부를 램프로 낮춰 일상에서 학습 공간으로 전환되는 진입 시퀀스를 만든다.</span></figcaption></figure><figure><img src="img/final/mass-5.jpg" alt="매스 다이어그램 05 · Tilt the roof" loading="lazy"><figcaption><b>05 · Tilt the roof</b><span>지붕을 단일 경사면으로 연결하여 하나의 연속된 볼륨으로 통합한다.</span></figcaption></figure></div>
+        <div class="zon">
+          <figure class="card w fig"><span class="note">PROGRAM ZONING</span><img src="img/final/zoning.jpg" alt="층별 프로그램 조닝 액소노메트릭: B1 타운홀 허브와 디지털 허브, GF 교실·팹랩·테스트/데모홀, 2F 미팅 포드·라이브러리 라운지·카페테리아, 노란 램프 루프" loading="lazy" style="margin-top:12px"></figure>
+          <div class="card">
+            <div class="lvrow" style="border:0;padding-top:0"><b>2F</b>개인 작업 스튜디오, 아이디어 탐색, 카페테리아<p class="small">Meeting Pod · Library Lounge / Open Workstation · Gallery · Cafeteria · Workstation</p></div>
+            <div class="lvrow"><b>GF</b>교육, 기본 학습 공간 · 팀 스튜디오, 랩, 창작, 테스트, 시연<p class="small">Classroom A·B·C · Corner Lounge · Seminar Room · FAB LAB · Test / Demo Hall · Mentoring Room</p></div>
+            <div class="lvrow"><b>B1</b>하루의 시작과 끝 지점<p class="small">ENT (LOG IN!) · Town Hall Hub / Garden · Digital Hub · Staff Office · Private Lounge</p></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -667,6 +754,17 @@ body.isfull .top,body.isfull footer{display:none}
     </div>
     <div class="nogl" id="xnogl">3D 모형을 불러오지 못했어요. 아래 목록에서 공간을 볼 수 있어요.</div>
   </div>
+  <!-- FINAL DRAWINGS -->
+  <div class="dw" id="dw">
+    <div class="plan-hd"><div><span class="m mute">// drawing(level) · final</span><h2>Plan drawing <span class="g">최종 평면 · 실내 투시도</span></h2></div>
+      <div class="plan-lv" id="dwLv" role="tablist" aria-label="최종 평면 층 선택"><button role="tab" data-lv="B1" aria-selected="true"><b>B1</b><span>−5.00</span></button><button role="tab" data-lv="GF" aria-selected="false"><b>GF</b><span>±0.00</span></button><button role="tab" data-lv="2F" aria-selected="false"><b>2F</b><span>+5.00</span></button></div></div>
+    <div class="dw-grid">
+      <a class="dw-plan" id="dwPlanA" href="img/final/plan-b1.jpg" target="_blank" rel="noopener"><img id="dwPlan" src="img/final/plan-b1.jpg" alt="B1 최종 평면도" loading="lazy"></a>
+      <aside class="dw-side"><span class="lvb" id="dwBig">B1</span><span class="m mute" id="dwFl"></span><p id="dwTx"></p><div><span class="note">PROGRAM</span><ol id="dwPg" style="margin-top:6px"></ol></div><span class="note">도면을 누르면 크게 볼 수 있어요</span></aside>
+    </div>
+    <div class="dw-r" id="dwR"></div>
+  </div>
+
   <!-- FLOOR PLAN -->
   <div class="plan" id="plan">
     <div class="plan-hd">
@@ -699,7 +797,7 @@ body.isfull .top,body.isfull footer{display:none}
         <div class="plan-card" id="planCard" hidden></div>
       </aside>
     </div>
-    <p class="note plan-foot">평면은 Rhino 12W_PLAN_clean(2026.12.08) 기준이에요. 주황 띠는 B1 −4.80에서 2F +6.40까지 이어지는 램프 루프, 숫자는 랜딩 레벨(FL)이에요.</p>
+    <p class="note plan-foot">이 인터랙티브 평면은 작업 중이던 Rhino 12W_PLAN_clean(2026.12.08) 기준이에요. 최종 평면은 위의 Plan drawing을 보세요. 주황 띠는 B1 −4.80에서 2F +6.40까지 이어지는 램프 루프, 숫자는 랜딩 레벨(FL)이에요.</p>
   </div>
   <div class="filters" id="sf" style="margin-top:40px">
     <button class="chip" data-f="all" aria-pressed="true">All</button>
@@ -838,35 +936,35 @@ const ZC={calm:'#7e9cc8',connect:'#a7c23a',boost:'#3557e0',support:'#b8b7b1',gar
 /* ================= DATA ================= */
 // rooms: rect [x0,z0,x1,z1] in metres inside triangle (0,0)-(90,0)-(0,64); y = floor level; simplified from the B1/GF/2F plans
 const ROOMS=[
- {id:'LOBBY',n:'Check-in Lobby',kr:'체크인 로비',lv:'B1',el:'−3.30',z:'connect',cap:'게이트 4레인',fn:'main()',f:['4레인 스피드 게이트','인포 데스크','커튼월 출입구 3개소'],r:[2,2,14,11],y:-3.3,h:3},
- {id:'CORE',n:'Command Core',kr:'커맨드 코어 · 허브 라운지',lv:'B1',el:'−4.80',z:'connect',cap:'drop-in',fn:'log_in()',f:['체크인·예약 키오스크 링','팀 진행 현황 디스플레이','홀로그램 테이블','원형 라운지 좌석'],r:[16,2,42,16],y:-4.8,h:4.4},
+ {id:'LOBBY',n:'Entry',kr:'엔트리 · 출입 게이트 (LOG IN!)',lv:'B1',el:'−3.30',z:'connect',cap:'게이트 4레인',fn:'main()',f:['4레인 스피드 게이트','인포 데스크','커튼월 출입구 3개소'],r:[2,2,14,11],y:-3.3,h:3},
+ {id:'CORE',n:'Digital Hub',kr:'디지털 허브 · 체크인·예약 키오스크',lv:'B1',el:'−4.80',z:'connect',cap:'drop-in',fn:'log_in()',f:['체크인·예약 키오스크 링','팀 진행 현황 디스플레이','홀로그램 테이블','원형 라운지 좌석'],r:[16,2,42,16],y:-4.8,h:4.4},
  {id:'GARDEN',n:'Sunken Garden',kr:'선큰 중정',lv:'B1',el:'−4.80',z:'garden',cap:'open',fn:'sleep()',f:['타운홀 무대와 맞닿은 정원','채광·환기'],r:[4,14,14,28],y:-4.8,h:.4},
  {id:'TOWNHALL',n:'Town Hall',kr:'타운홀 · 메인 허브',lv:'B1',el:'−4.80',z:'connect',cap:'계단식 좌석',fn:'merge()',f:['계단식 좌석','LED 월 무대','휠체어석','선큰 가든 연결'],r:[16,18,34,30],y:-4.8,h:3.4},
  {id:'MENTOR1',n:'Mentoring Room',kr:'멘토링룸 1–3',lv:'B1',el:'−2.60',z:'connect',cap:'8인',fn:'call(mentor)',f:['8인 회의 테이블','월 스크린'],r:[2,31,9,37],y:-2.6,h:3},
  {id:'MENTOR2',alias:'MENTOR1',n:'Mentoring Room',kr:'멘토링룸 2',lv:'B1',el:'−2.60',z:'connect',cap:'8인',fn:'call(mentor)',f:['8인 회의 테이블','월 스크린'],r:[2,38,9,44],y:-2.6,h:3},
  {id:'MENTOR3',alias:'MENTOR1',n:'Mentoring Room',kr:'멘토링룸 3',lv:'B1',el:'−1.90',z:'connect',cap:'8인',fn:'call(mentor)',f:['8인 회의 테이블','월 스크린'],r:[2,45,9,51],y:-1.9,h:3},
  {id:'SEMINAR',n:'Seminar Room',kr:'세미나실',lv:'B1',el:'−1.90',z:'calm',cap:'16석',fn:'import',f:['스크린 정면 16석','강연대'],r:[11,32,21,42],y:-1.9,h:3},
- {id:'REST',n:'Rest Lounge',kr:'레스트 라운지 · 코트룸',lv:'B1',el:'−4.80',z:'calm',cap:'리클라이너 18',fn:'sleep()',f:['저조도 휴식','리클라이너 18석','코트룸·락커'],r:[44,2,58,12],y:-4.8,h:3.2},
+ {id:'REST',n:'Private Lounge',kr:'프라이빗 라운지 · 휴식',lv:'B1',el:'−4.80',z:'calm',cap:'리클라이너 18',fn:'sleep()',f:['저조도 휴식','리클라이너 18석','코트룸·락커'],r:[44,2,58,12],y:-4.8,h:3.2},
  {id:'STAFF',n:'Staff Office',kr:'스태프 오피스',lv:'B1',el:'−4.80',z:'support',cap:'staff',fn:'—',f:['스태프 데스크','소회의 테이블','수납'],r:[60,2,70,9],y:-4.8,h:3.2},
  {id:'CORNER',n:'Corner Lounge',kr:'코너 라운지 · 테라스',lv:'GF',el:'+1.50',z:'connect',cap:'drop-in',fn:'sleep()',f:['소파 그룹','6인 라운드 테이블','+1.5 외부 테라스'],r:[2,2,14,12],y:1.5,h:3},
  {id:'DEMO',n:'Demo Hall',kr:'데모홀',lv:'GF',el:'±0.00',z:'connect',cap:'가변 좌석',fn:'commit',f:['무대','적층식 가변 의자','서브 엔트리 인포 데스크'],r:[16,2,38,14],y:0,h:4.4},
- {id:'TEST',n:'Test Zone',kr:'테스트 존',lv:'GF',el:'±0.00',z:'boost',cap:'6×6m 필드',fn:'run.test',f:['1m 그리드 테스트 필드','유리면 테스트 벤치','보관 랙'],r:[40,2,52,12],y:0,h:4.4},
- {id:'LAB',n:'LAB',kr:'공작실',lv:'GF',el:'−0.80',z:'boost',cap:'24석',fn:'run.build',f:['레이저 커터 · CNC','3D 프린터 랙','전자 작업대','공구·재료실'],r:[54,2,68,10],y:-.8,h:4.4},
+ {id:'TEST',n:'Test Field',kr:'테스트 필드 · 테스트 존',lv:'GF',el:'±0.00',z:'boost',cap:'6×6m 필드',fn:'run.test',f:['1m 그리드 테스트 필드','유리면 테스트 벤치','보관 랙'],r:[40,2,52,12],y:0,h:4.4},
+ {id:'LAB',n:'FAB LAB',kr:'팹랩 · 공작실',lv:'GF',el:'−0.80',z:'boost',cap:'24석',fn:'run.build',f:['레이저 커터 · CNC','3D 프린터 랙','전자 작업대','공구·재료실'],r:[54,2,68,10],y:-.8,h:4.4},
  {id:'MAKER',n:'Maker Commons',kr:'메이커 커먼즈',lv:'GF',el:'−0.60',z:'boost',cap:'12석',fn:'merge()',f:['하이 테이블 2개','프로토타입 전시 선반'],r:[40,14,54,22],y:-.6,h:3.6},
  {id:'CLASSA',n:'Classroom A',kr:'가변형 교육실 A',lv:'GF',el:'+0.75',z:'calm',cap:'36석',nobook:1,fn:'learn()',f:['6인 그룹 테이블 6개','인터랙티브 스크린'],r:[16,18,28,28],y:.75,h:3.2},
  {id:'CLASSB',n:'Classroom B',kr:'가변형 교육실 B',lv:'GF',el:'+1.50',z:'calm',cap:'24석',nobook:1,fn:'learn()',f:['2인 책상 24석','화이트보드'],r:[2,32,12,40],y:1.5,h:3},
  {id:'OFFICE',n:'Shared Office',kr:'공유 오피스 · 워크스테이션',lv:'2F',el:'+4.40',z:'calm',cap:'개인석',fn:'calm()',f:['개인 워크스테이션','팀별 구역'],r:[16,2,40,14],y:4.4,h:3},
  {id:'LOUNGE2',n:'Upper Lounge',kr:'라운지',lv:'2F',el:'+5.60',z:'connect',cap:'drop-in',fn:'merge()',f:['보이드 너머 아래층 조망'],r:[42,2,54,10],y:5.6,h:3},
- {id:'STUDIO',n:'Open Studio',kr:'오픈 스튜디오 · 라이브러리 라운지',lv:'2F',el:'+7.40',z:'calm',cap:'62석',fn:'calm()',f:['윈도우 바 12','커뮤널 테이블 30','라운지 누크 5','암체어 8','뷰 바 7'],r:[20,4,36,12],y:7.4,h:3}
+ {id:'STUDIO',n:'Library Lounge',kr:'라이브러리 라운지 · 오픈 워크스테이션',lv:'2F',el:'+7.40',z:'calm',cap:'62석',fn:'calm()',f:['윈도우 바 12','커뮤널 테이블 30','라운지 누크 5','암체어 8','뷰 바 7'],r:[20,4,36,12],y:7.4,h:3}
 ];
 const RB=Object.fromEntries(ROOMS.map(r=>[r.id,r]));
 const RES=[
  {id:'TOWNHALL',room:'TOWNHALL',n:'Town Hall'},
  {id:'MENTOR1',room:'MENTOR1',n:'Mentoring 1'},{id:'MENTOR2',room:'MENTOR1',n:'Mentoring 2'},{id:'MENTOR3',room:'MENTOR1',n:'Mentoring 3'},
  {id:'SEMINAR',room:'SEMINAR',n:'Seminar Room'},
- {id:'DEMO',room:'DEMO',n:'Demo Hall'},{id:'TEST',room:'TEST',n:'Test Zone'},
+ {id:'DEMO',room:'DEMO',n:'Demo Hall'},{id:'TEST',room:'TEST',n:'Test Field'},
  {id:'LAB-3DP1',room:'LAB',n:'3D Printer 1'},{id:'LAB-3DP2',room:'LAB',n:'3D Printer 2'},{id:'LAB-LASER',room:'LAB',n:'Laser Cutter'},
- {id:'STUDIO',room:'STUDIO',n:'Open Studio 좌석',seat:62},
+ {id:'STUDIO',room:'STUDIO',n:'Library Lounge 좌석',seat:62},
  {id:'OFFICE',room:'OFFICE',n:'Shared Office 좌석',seat:40}
 ];
 const RESB=Object.fromEntries(RES.map(r=>[r.id,r]));
@@ -876,7 +974,7 @@ const TRI=[[0,0],[90,0],[0,64]];
 const LVY={B1:-4.8,GF:0,'2F':4.4};
 
 /* ================= ROUTER ================= */
-const SUBS=['goal','background','problem','concept','users','program'];
+const SUBS=['goal','background','problem','concept','users','program','mass'];
 function route(){
   let h=location.hash.replace('#','')||'start';let sub=null;
   if(h.startsWith('intro')){sub=h.split('-')[1]||'goal';if(!SUBS.includes(sub))sub='goal';h='intro'}
@@ -1030,12 +1128,19 @@ function setStatus(){
 
 /* ================= SPACES ================= */
 // static renders shipped with the site (an uploaded render from 'media' takes priority)
-const RENDERS={CORE:{src:'img/renders/command-core.jpg',alt:'Command Core 렌더링 초안: 타운홀 계단식 좌석 옆, 원형 라운지 좌석으로 둘러싼 체크인·예약 키오스크와 현황 디스플레이'}};
+const RENDERS={
+ CORE:{src:'img/final/townhall-digital-hub.jpg',alt:'타운홀 계단석과 디지털 허브: 계단식 좌석과 정원 옆으로 예약·현황 디스플레이 월이 이어지는 B1 아트리움'},
+ TOWNHALL:{src:'img/final/townhall-digital-hub.jpg',alt:'타운홀 계단석과 디지털 허브가 하나의 바닥을 나눠 쓰는 B1 아트리움'},
+ MENTOR1:{src:'img/final/ent-ramp-mentoring.jpg',alt:'진입 램프와 멘토링룸: 유리벽 멘토링룸을 따라 내려가는 진입 경사로'},
+ LAB:{src:'img/final/fab-lab.jpg',alt:'FAB LAB: 작업 테이블과 장비가 놓인 넓은 제작 공간을 위층 난간에서 내려다본 모습'},
+ DEMO:{src:'img/final/demo-hall.jpg',alt:'데모홀: 대형 스크린 앞 무대와 객석에서 시연을 보는 교육생들'},
+ STUDIO:{src:'img/final/library-lounge.jpg',alt:'라이브러리 라운지: 천창 아래 그룹 테이블과 라운지 좌석이 한 판 위에 놓인 2F 오픈 워크스테이션'}
+};
 function renderSpaces(){
   const list=ROOMS.filter(r=>r.z!=='support'&&!r.alias&&(S.sf==='all'||r.z===S.sf)&&(S.sl==='all'||r.lv===S.sl));
   $('#sgrid').innerHTML=list.length?list.map(r=>{
     const m=S.media[r.id]||{};const res=resOf(r.id);
-    const media=m.render?`<img src="/_blob/${encodeURIComponent(m.render)}" alt="${esc(r.n)} 렌더링" loading="lazy">`:RENDERS[r.id]?`<img src="${RENDERS[r.id].src}" alt="${esc(RENDERS[r.id].alt)}" loading="lazy"><span class="rtag m">render · draft</span>`:`<div class="ph">RENDER<br>이미지 준비 중</div>`;
+    const media=m.render?`<img src="/_blob/${encodeURIComponent(m.render)}" alt="${esc(r.n)} 렌더링" loading="lazy">`:RENDERS[r.id]?`<img src="${RENDERS[r.id].src}" alt="${esc(RENDERS[r.id].alt)}" loading="lazy"><span class="rtag m">render</span>`:`<div class="ph">RENDER<br>이미지 준비 중</div>`;
     return `<article class="sp" data-id="${r.id}" id="sp-${r.id}">
       <div class="media">${S.canEdit&&S.assets?`<button class="up" data-up="render">${m.render?'렌더링 바꾸기':'렌더링 올리기'}</button>`:''}${media}</div>
       <div class="body">
@@ -1204,7 +1309,7 @@ $('#log').addEventListener('click',async e=>{const b=e.target.closest('[data-del
   // site analysis modal
   const SA={
     macro:{k:'06 SITE ANALYSIS · MACRO',t:'양재 AI 미래융합혁신특구',img:'img/site-macro.png',b:'<p>서초구 바우뫼로12길 70 (구 더케이서울호텔 부지)</p><ul><li>서초구 양재·우면동 일대 약 40만㎡</li><li>삼성전자, 현대, LG, KT 등 대기업 연구소와 300여 개 중소기업 부설 연구소가 자생적으로 모인 R&amp;D 집적지</li><li>대지는 특구의 한가운데, 업무시설과 GCC Square 사이에 놓인다</li></ul>'},
-    micro:{k:'06 SITE ANALYSIS · MICRO',t:'걸어서 닿는 AI 거점',img:'img/site-micro.png',b:'<p>대지 중심에서의 직선거리</p><ul><li>서울AI허브 희경빌딩 280m</li><li>서울AI허브 메인센터 400m</li><li>서울AI허브 한국교총 420m</li><li>KT 우면 연구센터 580m</li><li>LG Data Factory 620m</li><li>서측 양재천, 북측 서초문화예술공원, 동측 경부고속도로 너머 매헌시민의숲과 양재시민의숲역</li></ul>'},
+    micro:{k:'06 SITE ANALYSIS · MICRO',t:'걸어서 닿는 AI 거점',img:'img/site-micro.png',b:'<p>대지 중심에서의 직선거리</p><ul><li>서울AI허브 희경빌딩 280m</li><li>서울AI허브 메인센터 400m</li><li>서울AI허브 한국교총 420m</li><li>KT 우면 연구센터 580m</li><li>LG Data Factory 620m</li><li><b>사잇공간</b> — 업무시설 두 구역 사이, 양쪽 현업자가 닿는 위치</li><li><b>두 개의 축</b> — 업무시설의 배치 축에 따라 매스의 기준 축을 나란히</li><li>서측 양재천, 북측 서초문화예술공원, 동측 경부고속도로 너머 매헌시민의숲과 양재시민의숲역</li></ul>'},
     anchor:{k:'ANCHOR · 공공 (서울시)',t:'앵커시설의 한계와 확장',img:'img/site-macro.png',b:'<ul><li>2024년 서울AI허브 개관</li><li>서울시는 해당 시설이 앵커 역할에 한계가 있다고 판단</li><li>허브의 10배 규모(연면적 27만㎡)인 ‘서울 AI 테크시티’ 건설 예정</li><li>AI ACADEMY CAMPUS는 흩어진 허브 거점 사이에서 교육·제작·시연을 맡는 실습 거점</li></ul>'},
     parcel:{k:'PARCEL · 민간 (교직원공제회) + 공공기여',t:'폐업 호텔 부지의 재개발',img:'img/site-micro.png',b:'<ul><li>폐업한 호텔 부지에 오피스, 호텔, 교육연구시설, 공동주택을 결합한 대규모 인프라 계획</li><li>서울시는 부지 중 일부를 ‘공공기여’로 분류해 공공 인프라 확보</li><li>‘도시 건축 디자인 혁신사업’에 따라 자유로운 디자인 제안 가능</li><li>대지: GCC Square 연계 업무시설 부지 (면적 추후 업데이트)</li></ul>'}
   };
@@ -1316,9 +1421,9 @@ function initExplore(){
   const top=r=>{const q=RB[r];return [(q.r[0]+q.r[2])/2,q.y+q.h+1.2,(q.r[1]+q.r[3])/2]};
   const labels=[
     {t:'B1 · −4.80',lv:'B1',exp:1,p:[78,-4.8,-2]},{t:'GF · ±0.00',lv:'GF',exp:1,p:[78,0,-2]},{t:'2F · +4.40',lv:'2F',exp:1,p:[78,4.4,-2]},
-    {t:'Command Core',lv:'B1',room:'CORE',p:top('CORE')},{t:'Town Hall',lv:'B1',room:'TOWNHALL',p:top('TOWNHALL')},{t:'sleep() · Garden',lv:'B1',room:'GARDEN',p:top('GARDEN')},
-    {t:'Demo Hall',lv:'GF',room:'DEMO',p:top('DEMO')},{t:'LAB',lv:'GF',room:'LAB',p:top('LAB')},{t:'Test Zone',lv:'GF',room:'TEST',p:top('TEST')},
-    {t:'Open Studio',lv:'2F',room:'STUDIO',p:top('STUDIO')},{t:'Mentoring Room',lv:'B1',room:'MENTOR1',p:top('MENTOR2')}
+    {t:'Digital Hub',lv:'B1',room:'CORE',p:top('CORE')},{t:'Town Hall',lv:'B1',room:'TOWNHALL',p:top('TOWNHALL')},{t:'sleep() · Garden',lv:'B1',room:'GARDEN',p:top('GARDEN')},
+    {t:'Demo Hall',lv:'GF',room:'DEMO',p:top('DEMO')},{t:'FAB LAB',lv:'GF',room:'LAB',p:top('LAB')},{t:'Test Field',lv:'GF',room:'TEST',p:top('TEST')},
+    {t:'Library Lounge',lv:'2F',room:'STUDIO',p:top('STUDIO')},{t:'Mentoring Room',lv:'B1',room:'MENTOR1',p:top('MENTOR2')}
   ];
   xModel=makeModel($('#xhost'),{auto:true,labels,labelsEl:$('#xlabels'),th:.55,ph:1.02,zoom:.95,onPick:showX});
   if(!xModel){$('#xnogl').style.display='grid';return}
@@ -1471,6 +1576,22 @@ $('#palQ').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='Arrow
 $('#palR').addEventListener('click',e=>{const l=e.target.closest('[data-i]');if(l)palGo(+l.dataset.i)});
 $('#pal').addEventListener('click',e=>{if(e.target.id==='pal')closePal()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-pal]'))openPal();const r=e.target.closest('#xcSp');if(r){S.sl='all';S.sf='all'}});
+
+/* ================= FINAL DRAWINGS ================= */
+{
+  const DW={
+    B1:{fl:'FL −5.00 ~ −2.50',tx:'출입 게이트를 지나 타운홀 계단석과 디지털 허브로 이어지는 진입층.',pg:['Entry','Town Hall Hub','Garden','Digital Hub','Staff Office','Mentoring / Seminar Room','Private Lounge'],r:[['townhall-digital-hub','1. Town Hall / Digital Hub'],['ent-ramp-mentoring','2. ENT Ramp – Mentoring Room']]},
+    GF:{fl:'FL +0.00 ~ +2.50',tx:'강의실, 제품 테스트 필드, 데모홀, 팹랩이 램프를 따라 이어지는 실습층.',pg:['Test Field','Classroom A, B, C','Corner Lounge','Meeting Room','FAB LAB','Demo Hall'],r:[['fab-lab','1. FAB LAB'],['demo-hall','2. Demo Hall']]},
+    '2F':{fl:'FL +5.00 ~ +7.50',tx:'미팅 포드와 워크스테이션, 라이브러리 라운지, 갤러리, 카페테리아가 이어지는 최상층.',pg:['Gallery','Workstation','Campfire Lounge','Pod Meeting Room','Cafeteria','Library Lounge','Library Lounge – Step Lounge'],r:[['meeting-pod','1. Meeting Pod'],['library-lounge','2. Library Lounge']]}
+  };
+  const show=lv=>{const d=DW[lv],f='img/final/plan-'+lv.toLowerCase()+'.jpg';
+    $('#dwPlan').src=f;$('#dwPlan').alt=lv+' 최종 평면도';$('#dwPlanA').href=f;$('#dwBig').textContent=lv;$('#dwFl').textContent=d.fl;$('#dwTx').textContent=d.tx;
+    $('#dwPg').innerHTML=d.pg.map(x=>`<li>${esc(x)}</li>`).join('');
+    $('#dwR').innerHTML=d.r.map(([k,c])=>`<figure><img src="img/final/${k}.jpg" alt="${esc(c)} 실내 투시도" loading="lazy"><figcaption>${esc(lv+' · '+c)}</figcaption></figure>`).join('');
+    $$('#dwLv [data-lv]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.lv===lv)))};
+  $('#dwLv').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(b)show(b.dataset.lv)});
+  show('B1');
+}
 
 /* ================= BOOKING DETAIL ================= */
 {
